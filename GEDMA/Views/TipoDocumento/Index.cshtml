@@ -1,0 +1,42 @@
+﻿@model IEnumerable<GEDMA.Models.TipoDocumento>
+@{
+    ViewBag.Title = "Tipos de Documento";
+}
+
+<h2>Tipos de Documento</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<p>
+    @Html.ActionLink("➕ Agregar Nuevo Tipo", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.NomTipo)</th>
+            <th>@Html.DisplayNameFor(model => model.Activo)</th>
+            <th>@Html.DisplayNameFor(model => model.DescTipoDoc)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NomTipo</td>
+                <td>@(item.Activo ? "Sí" : "No")</td>
+                <td>@item.DescTipoDoc</td>
+                <td>
+                    @Html.ActionLink("✏️ Editar", "Edit", new { id = item.TipoDocID }, new { @class = "btn btn-sm btn-warning" })
+                    @Html.ActionLink("🔍 Detalles", "Details", new { id = item.TipoDocID }, new { @class = "btn btn-sm btn-info" })
+                    @Html.ActionLink("🗑️ Eliminar", "Delete", new { id = item.TipoDocID }, new { @class = "btn btn-sm btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

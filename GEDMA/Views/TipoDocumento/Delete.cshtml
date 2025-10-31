@@ -1,0 +1,31 @@
+
+@model GEDMA.Models.TipoDocumento
+@{
+    ViewBag.Title = "Eliminar Tipo de Documento";
+}
+
+<h4 class="text-center">¿Está seguro que desea eliminar este tipo?</h4>
+<hr />
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3 text-center">
+            <div>
+                <p class="font-weight-bold">@Html.DisplayNameFor(model => model.NomTipo)</p>
+                <p>@Html.DisplayFor(model => model.NomTipo)</p>
+
+                <p class="font-weight-bold">@Html.DisplayNameFor(model => model.DescTipoDoc)</p>
+                <p>@Html.DisplayFor(model => model.DescTipoDoc)</p>
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-actions no-color text-center" style="margin-top:15px;">
+                    <input type="submit" value="Eliminar" class="btn btn-danger" />
+                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default", style = "margin-left:8px" })
+                </div>
+            }
+        </div>
+    </div>
+</div>

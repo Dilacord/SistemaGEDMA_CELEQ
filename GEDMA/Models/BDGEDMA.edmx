@@ -1,0 +1,2326 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BDGEDMAModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AdjuntoTiquete">
+          <Key>
+            <PropertyRef Name="AdjuntoID" />
+          </Key>
+          <Property Name="AdjuntoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomAdjunto" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="TipoAdjunto" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="TamanioAdjunto" Type="int" />
+          <Property Name="RutaAdjunto" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="TiqueteID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Bitacora">
+          <Key>
+            <PropertyRef Name="BitacoraID" />
+          </Key>
+          <Property Name="BitacoraID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="Modulo" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="TipoAccion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="FechaHora" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CategoriaTiquete">
+          <Key>
+            <PropertyRef Name="CatTiqueteID" />
+          </Key>
+          <Property Name="CatTiqueteID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomCategoria" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DescCategoria" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CodigoDobleFactor">
+          <Key>
+            <PropertyRef Name="CodDobleFactID" />
+          </Key>
+          <Property Name="CodDobleFactID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="CodigoHash" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="FechaEnvio" Type="datetime" Nullable="false" />
+          <Property Name="FechaUso" Type="datetime" />
+          <Property Name="Usado" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ComentarioEnDocumento">
+          <Key>
+            <PropertyRef Name="ComentarioID" />
+          </Key>
+          <Property Name="ComentarioID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DocumentoID" Type="int" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="Comentario" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="DespachoDocumento">
+          <Key>
+            <PropertyRef Name="DespachoDocID" />
+          </Key>
+          <Property Name="DespachoDocID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FechaDespacho" Type="datetime" Nullable="false" />
+          <Property Name="TipoDespacho" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Urgente" Type="bit" />
+          <Property Name="ConfirmacionEnvio" Type="bit" />
+          <Property Name="DocumentoID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DestinatarioDocumento">
+          <Key>
+            <PropertyRef Name="DestinatarioDocID" />
+          </Key>
+          <Property Name="DestinatarioDocID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DespachoDocID" Type="int" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="DocumentoID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Documento">
+          <Key>
+            <PropertyRef Name="DocumentoID" />
+          </Key>
+          <Property Name="DocumentoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TituloDoc" Type="varchar" MaxLength="100" />
+          <Property Name="EstadoDocID" Type="int" Nullable="false" />
+          <Property Name="FormatoDoc" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioAutorID" Type="int" Nullable="false" />
+          <Property Name="FechaModificacion" Type="datetime" />
+          <Property Name="Urgente" Type="bit" />
+          <Property Name="TipoDocID" Type="int" Nullable="false" />
+          <Property Name="FechaEliminacion" Type="datetime" />
+          <Property Name="FechaAprobacion" Type="datetime" />
+          <Property Name="CuerpoDoc" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="MotivoEliminacion" Type="varchar" MaxLength="5000" />
+          <Property Name="MotivoRechazo" Type="varchar" MaxLength="5000" />
+          <Property Name="Editable" Type="bit" />
+          <Property Name="Eliminado" Type="bit" />
+          <Property Name="Archivo" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="DocumentoColaborador">
+          <Key>
+            <PropertyRef Name="DocColabID" />
+          </Key>
+          <Property Name="DocColabID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="DocumentoID" Type="int" Nullable="false" />
+          <Property Name="PuedeComentar" Type="bit" />
+          <Property Name="PuedeEditar" Type="bit" />
+        </EntityType>
+        <EntityType Name="DocumentoFavorito">
+          <Key>
+            <PropertyRef Name="DocFavoritoID" />
+          </Key>
+          <Property Name="DocFavoritoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="DocumentoID" Type="int" Nullable="false" />
+          <Property Name="MarcadoFav" Type="bit" />
+        </EntityType>
+        <EntityType Name="EncuestaSatisfactoria">
+          <Key>
+            <PropertyRef Name="EncuestaID" />
+          </Key>
+          <Property Name="EncuestaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TiqueteID" Type="int" Nullable="false" />
+          <Property Name="Puntuacion" Type="int" Nullable="false" />
+          <Property Name="Comentario" Type="varchar" MaxLength="100" />
+          <Property Name="FechaRepuesta" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EstadoDocumento">
+          <Key>
+            <PropertyRef Name="EstadoDocID" />
+          </Key>
+          <Property Name="EstadoDocID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomEstado" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="DescEstado" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EsFinal" Type="bit" />
+        </EntityType>
+        <EntityType Name="EstadoTiquete">
+          <Key>
+            <PropertyRef Name="EstTiqueteID" />
+          </Key>
+          <Property Name="EstTiqueteID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomEstado" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DescEstado" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HistorialTiquete">
+          <Key>
+            <PropertyRef Name="HistorialTiqueteID" />
+          </Key>
+          <Property Name="HistorialTiqueteID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TiqueteID" Type="int" Nullable="false" />
+          <Property Name="EstTiqueteID" Type="int" Nullable="false" />
+          <Property Name="Comentario" Type="varchar" MaxLength="100" />
+          <Property Name="FechaCambio" Type="datetime" Nullable="false" />
+          <Property Name="HoraCambio" Type="datetime" Nullable="false" />
+          <Property Name="ResponsableID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="IntegracionAPI">
+          <Key>
+            <PropertyRef Name="IntegracionID" />
+          </Key>
+          <Property Name="IntegracionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="TipoAPI" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CedulaConsultada" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="200" />
+          <Property Name="Correo" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Telefono" Type="varchar" MaxLength="20" />
+          <Property Name="Direccion" Type="varchar" MaxLength="100" />
+          <Property Name="RespuestaAPI" Type="varchar(max)" />
+          <Property Name="FechaHoraConsultada" Type="datetime" Nullable="false" />
+          <Property Name="TipoPersona" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="Notificacion">
+          <Key>
+            <PropertyRef Name="NotificacionID" />
+          </Key>
+          <Property Name="NotificacionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FechaEnvio" Type="datetime" Nullable="false" />
+          <Property Name="Mensaje" Type="varchar" MaxLength="100" />
+          <Property Name="TiqueteID" Type="int" Nullable="false" />
+          <Property Name="UsuarioDestinatarioID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Permiso">
+          <Key>
+            <PropertyRef Name="PermisoID" />
+          </Key>
+          <Property Name="PermisoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomPermiso" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DescPermiso" Type="varchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PermisoDocumento">
+          <Key>
+            <PropertyRef Name="PermisoDocID" />
+          </Key>
+          <Property Name="PermisoDocID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="DocumentoID" Type="int" Nullable="false" />
+          <Property Name="PermisoID" Type="int" Nullable="false" />
+          <Property Name="FechaAsignacion" Type="datetime" Nullable="false" />
+          <Property Name="AsignadoPor" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Prioridad">
+          <Key>
+            <PropertyRef Name="PrioridadID" />
+          </Key>
+          <Property Name="PrioridadID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomPrioridad" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TiempoAtencionHoras" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Puesto">
+          <Key>
+            <PropertyRef Name="PuestoID" />
+          </Key>
+          <Property Name="PuestoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomPuesto" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DescrPuesto" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Rol">
+          <Key>
+            <PropertyRef Name="RolID" />
+          </Key>
+          <Property Name="RolID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombreRol" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="DescRol" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="UnidadID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RolPermiso">
+          <Key>
+            <PropertyRef Name="RolPermisoID" />
+          </Key>
+          <Property Name="RolPermisoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RolID" Type="int" Nullable="false" />
+          <Property Name="PermisoID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TipoDocumento">
+          <Key>
+            <PropertyRef Name="TipoDocID" />
+          </Key>
+          <Property Name="TipoDocID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomTipo" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+          <Property Name="DescTipoDoc" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="TipoSolicitud">
+          <Key>
+            <PropertyRef Name="TipoSoliID" />
+          </Key>
+          <Property Name="TipoSoliID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomTipoSoli" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DescSoli" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="CatTiqueteID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Tiquete">
+          <Key>
+            <PropertyRef Name="TiqueteID" />
+          </Key>
+          <Property Name="TiqueteID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Tipo" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="NumSeguimiento" Type="int" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="100" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="FechaCierre" Type="datetime" Nullable="false" />
+          <Property Name="EstTiqueteID" Type="int" Nullable="false" />
+          <Property Name="PrioridadID" Type="int" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="CatTiqueteID" Type="int" Nullable="false" />
+          <Property Name="TipoSoliID" Type="int" Nullable="false" />
+          <Property Name="FechaEstiResolucion" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Unidad">
+          <Key>
+            <PropertyRef Name="UnidadID" />
+          </Key>
+          <Property Name="UnidadID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomUnidad" Type="varchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="UsuarioID" />
+          </Key>
+          <Property Name="UsuarioID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomCompleto" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Cedula" Type="varchar" MaxLength="20" />
+          <Property Name="Correo" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Telefono" Type="int" />
+          <Property Name="Direccion" Type="varchar" MaxLength="100" />
+          <Property Name="RolID" Type="int" Nullable="false" />
+          <Property Name="PuestoID" Type="int" Nullable="false" />
+          <Property Name="EstadoUsuario" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="DobleFactorActivo" Type="bit" />
+          <Property Name="UltimoDobleFactor" Type="datetime" Nullable="false" />
+          <Property Name="ContraseniaHash" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="RequiereCamContra" Type="bit" />
+          <Property Name="FechaUltiCamContra" Type="datetime" Nullable="false" />
+          <Property Name="TipoEntidad" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="TipoUsuario" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="CorreoMostrar" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UsuarioPermiso">
+          <Key>
+            <PropertyRef Name="UsuarioID" />
+            <PropertyRef Name="PermisoID" />
+          </Key>
+          <Property Name="UsuarioPermisoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UsuarioID" Type="int" Nullable="false" />
+          <Property Name="PermisoID" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FKAdjuntoTiqueteTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="AdjuntoTiquete" Type="Self.AdjuntoTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="AdjuntoTiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKCategoriaTiquete">
+          <End Role="CategoriaTiquete" Type="Self.CategoriaTiquete" Multiplicity="1" />
+          <End Role="TipoSolicitud" Type="Self.TipoSolicitud" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriaTiquete">
+              <PropertyRef Name="CatTiqueteID" />
+            </Principal>
+            <Dependent Role="TipoSolicitud">
+              <PropertyRef Name="CatTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKCodigoDobleFactorUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="CodigoDobleFactor" Type="Self.CodigoDobleFactor" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="CodigoDobleFactor">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDespachoDocumentoDocumento">
+          <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
+          <End Role="DespachoDocumento" Type="Self.DespachoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DespachoDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDestDocDespachoDocumento">
+          <End Role="DespachoDocumento" Type="Self.DespachoDocumento" Multiplicity="1" />
+          <End Role="DestinatarioDocumento" Type="Self.DestinatarioDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DespachoDocumento">
+              <PropertyRef Name="DespachoDocID" />
+            </Principal>
+            <Dependent Role="DestinatarioDocumento">
+              <PropertyRef Name="DespachoDocID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDestDocDocumento">
+          <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
+          <End Role="DestinatarioDocumento" Type="Self.DestinatarioDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DestinatarioDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumento">
+          <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
+          <End Role="ComentarioEnDocumento" Type="Self.ComentarioEnDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="ComentarioEnDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoColaboradorDocumento">
+          <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
+          <End Role="DocumentoColaborador" Type="Self.DocumentoColaborador" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DocumentoColaborador">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoColaboradorUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="DocumentoColaborador" Type="Self.DocumentoColaborador" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="DocumentoColaborador">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoFavoritoDocumento">
+          <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
+          <End Role="DocumentoFavorito" Type="Self.DocumentoFavorito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DocumentoFavorito">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoFavoritoUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="DocumentoFavorito" Type="Self.DocumentoFavorito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="DocumentoFavorito">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKEncuestaSatisfactoriaTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="EncuestaSatisfactoria" Type="Self.EncuestaSatisfactoria" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="EncuestaSatisfactoria">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKEstadoDoc">
+          <End Role="EstadoDocumento" Type="Self.EstadoDocumento" Multiplicity="1" />
+          <End Role="Documento" Type="Self.Documento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoDocumento">
+              <PropertyRef Name="EstadoDocID" />
+            </Principal>
+            <Dependent Role="Documento">
+              <PropertyRef Name="EstadoDocID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKHistorialTiqueteEstadoTiquete">
+          <End Role="EstadoTiquete" Type="Self.EstadoTiquete" Multiplicity="1" />
+          <End Role="HistorialTiquete" Type="Self.HistorialTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoTiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Principal>
+            <Dependent Role="HistorialTiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKHistorialTiqueteTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="HistorialTiquete" Type="Self.HistorialTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="HistorialTiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKHistorialTiqueteUsuaario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="HistorialTiquete" Type="Self.HistorialTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="HistorialTiquete">
+              <PropertyRef Name="ResponsableID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKIntegracionAPIUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="IntegracionAPI" Type="Self.IntegracionAPI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="IntegracionAPI">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKNotificacionTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="Notificacion" Type="Self.Notificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="Notificacion">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKNotificacionUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Notificacion" Type="Self.Notificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="Notificacion">
+              <PropertyRef Name="UsuarioDestinatarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoAsignadoPor">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="AsignadoPor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoDocumento">
+          <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
+          <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoPermiso">
+          <End Role="Permiso" Type="Self.Permiso" Multiplicity="1" />
+          <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permiso">
+              <PropertyRef Name="PermisoID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="PermisoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKRolPermisoPermiso">
+          <End Role="Permiso" Type="Self.Permiso" Multiplicity="1" />
+          <End Role="RolPermiso" Type="Self.RolPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permiso">
+              <PropertyRef Name="PermisoID" />
+            </Principal>
+            <Dependent Role="RolPermiso">
+              <PropertyRef Name="PermisoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKRolPermisoRol">
+          <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+          <End Role="RolPermiso" Type="Self.RolPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="RolID" />
+            </Principal>
+            <Dependent Role="RolPermiso">
+              <PropertyRef Name="RolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKRolUnidad">
+          <End Role="Unidad" Type="Self.Unidad" Multiplicity="1" />
+          <End Role="Rol" Type="Self.Rol" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Unidad">
+              <PropertyRef Name="UnidadID" />
+            </Principal>
+            <Dependent Role="Rol">
+              <PropertyRef Name="UnidadID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTipoDocumento">
+          <End Role="TipoDocumento" Type="Self.TipoDocumento" Multiplicity="1" />
+          <End Role="Documento" Type="Self.Documento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TipoDocumento">
+              <PropertyRef Name="TipoDocID" />
+            </Principal>
+            <Dependent Role="Documento">
+              <PropertyRef Name="TipoDocID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteCategoria">
+          <End Role="CategoriaTiquete" Type="Self.CategoriaTiquete" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriaTiquete">
+              <PropertyRef Name="CatTiqueteID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="CatTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteEstadoTiquete">
+          <End Role="EstadoTiquete" Type="Self.EstadoTiquete" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoTiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiquetePrioridad">
+          <End Role="Prioridad" Type="Self.Prioridad" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Prioridad">
+              <PropertyRef Name="PrioridadID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="PrioridadID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteTipoSolicitud">
+          <End Role="TipoSolicitud" Type="Self.TipoSolicitud" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TipoSolicitud">
+              <PropertyRef Name="TipoSoliID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="TipoSoliID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="ComentarioEnDocumento" Type="Self.ComentarioEnDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="ComentarioEnDocumento">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioAutor">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Documento" Type="Self.Documento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="Documento">
+              <PropertyRef Name="UsuarioAutorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioPermisoPermiso">
+          <End Role="Permiso" Type="Self.Permiso" Multiplicity="1" />
+          <End Role="UsuarioPermiso" Type="Self.UsuarioPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permiso">
+              <PropertyRef Name="PermisoID" />
+            </Principal>
+            <Dependent Role="UsuarioPermiso">
+              <PropertyRef Name="PermisoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioPermisoUsuario">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="UsuarioPermiso" Type="Self.UsuarioPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="UsuarioPermiso">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioPuesto">
+          <End Role="Puesto" Type="Self.Puesto" Multiplicity="1" />
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Puesto">
+              <PropertyRef Name="PuestoID" />
+            </Principal>
+            <Dependent Role="Usuario">
+              <PropertyRef Name="PuestoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioRol">
+          <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="RolID" />
+            </Principal>
+            <Dependent Role="Usuario">
+              <PropertyRef Name="RolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BDGEDMAModelStoreContainer">
+          <EntitySet Name="AdjuntoTiquete" EntityType="Self.AdjuntoTiquete" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Bitacora" EntityType="Self.Bitacora" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CategoriaTiquete" EntityType="Self.CategoriaTiquete" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CodigoDobleFactor" EntityType="Self.CodigoDobleFactor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ComentarioEnDocumento" EntityType="Self.ComentarioEnDocumento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DespachoDocumento" EntityType="Self.DespachoDocumento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DestinatarioDocumento" EntityType="Self.DestinatarioDocumento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Documento" EntityType="Self.Documento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DocumentoColaborador" EntityType="Self.DocumentoColaborador" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DocumentoFavorito" EntityType="Self.DocumentoFavorito" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EncuestaSatisfactoria" EntityType="Self.EncuestaSatisfactoria" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EstadoDocumento" EntityType="Self.EstadoDocumento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EstadoTiquete" EntityType="Self.EstadoTiquete" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HistorialTiquete" EntityType="Self.HistorialTiquete" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="IntegracionAPI" EntityType="Self.IntegracionAPI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Notificacion" EntityType="Self.Notificacion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Permiso" EntityType="Self.Permiso" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PermisoDocumento" EntityType="Self.PermisoDocumento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Prioridad" EntityType="Self.Prioridad" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Puesto" EntityType="Self.Puesto" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Rol" EntityType="Self.Rol" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RolPermiso" EntityType="Self.RolPermiso" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TipoDocumento" EntityType="Self.TipoDocumento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TipoSolicitud" EntityType="Self.TipoSolicitud" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tiquete" EntityType="Self.Tiquete" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Unidad" EntityType="Self.Unidad" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Usuario" EntityType="Self.Usuario" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UsuarioPermiso" EntityType="Self.UsuarioPermiso" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FKAdjuntoTiqueteTiquete" Association="Self.FKAdjuntoTiqueteTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="AdjuntoTiquete" EntitySet="AdjuntoTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKCategoriaTiquete" Association="Self.FKCategoriaTiquete">
+            <End Role="CategoriaTiquete" EntitySet="CategoriaTiquete" />
+            <End Role="TipoSolicitud" EntitySet="TipoSolicitud" />
+          </AssociationSet>
+          <AssociationSet Name="FKCodigoDobleFactorUsuario" Association="Self.FKCodigoDobleFactorUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="CodigoDobleFactor" EntitySet="CodigoDobleFactor" />
+          </AssociationSet>
+          <AssociationSet Name="FKDespachoDocumentoDocumento" Association="Self.FKDespachoDocumentoDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DespachoDocumento" EntitySet="DespachoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDestDocDespachoDocumento" Association="Self.FKDestDocDespachoDocumento">
+            <End Role="DespachoDocumento" EntitySet="DespachoDocumento" />
+            <End Role="DestinatarioDocumento" EntitySet="DestinatarioDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDestDocDocumento" Association="Self.FKDestDocDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DestinatarioDocumento" EntitySet="DestinatarioDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumento" Association="Self.FKDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="ComentarioEnDocumento" EntitySet="ComentarioEnDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoColaboradorDocumento" Association="Self.FKDocumentoColaboradorDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DocumentoColaborador" EntitySet="DocumentoColaborador" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoColaboradorUsuario" Association="Self.FKDocumentoColaboradorUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="DocumentoColaborador" EntitySet="DocumentoColaborador" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoFavoritoDocumento" Association="Self.FKDocumentoFavoritoDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DocumentoFavorito" EntitySet="DocumentoFavorito" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoFavoritoUsuario" Association="Self.FKDocumentoFavoritoUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="DocumentoFavorito" EntitySet="DocumentoFavorito" />
+          </AssociationSet>
+          <AssociationSet Name="FKEncuestaSatisfactoriaTiquete" Association="Self.FKEncuestaSatisfactoriaTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="EncuestaSatisfactoria" EntitySet="EncuestaSatisfactoria" />
+          </AssociationSet>
+          <AssociationSet Name="FKEstadoDoc" Association="Self.FKEstadoDoc">
+            <End Role="EstadoDocumento" EntitySet="EstadoDocumento" />
+            <End Role="Documento" EntitySet="Documento" />
+          </AssociationSet>
+          <AssociationSet Name="FKHistorialTiqueteEstadoTiquete" Association="Self.FKHistorialTiqueteEstadoTiquete">
+            <End Role="EstadoTiquete" EntitySet="EstadoTiquete" />
+            <End Role="HistorialTiquete" EntitySet="HistorialTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKHistorialTiqueteTiquete" Association="Self.FKHistorialTiqueteTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="HistorialTiquete" EntitySet="HistorialTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKHistorialTiqueteUsuaario" Association="Self.FKHistorialTiqueteUsuaario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="HistorialTiquete" EntitySet="HistorialTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKIntegracionAPIUsuario" Association="Self.FKIntegracionAPIUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="IntegracionAPI" EntitySet="IntegracionAPI" />
+          </AssociationSet>
+          <AssociationSet Name="FKNotificacionTiquete" Association="Self.FKNotificacionTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="Notificacion" EntitySet="Notificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FKNotificacionUsuario" Association="Self.FKNotificacionUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Notificacion" EntitySet="Notificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoAsignadoPor" Association="Self.FKPermisoDocumentoAsignadoPor">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoDocumento" Association="Self.FKPermisoDocumentoDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoPermiso" Association="Self.FKPermisoDocumentoPermiso">
+            <End Role="Permiso" EntitySet="Permiso" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoUsuario" Association="Self.FKPermisoDocumentoUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKRolPermisoPermiso" Association="Self.FKRolPermisoPermiso">
+            <End Role="Permiso" EntitySet="Permiso" />
+            <End Role="RolPermiso" EntitySet="RolPermiso" />
+          </AssociationSet>
+          <AssociationSet Name="FKRolPermisoRol" Association="Self.FKRolPermisoRol">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="RolPermiso" EntitySet="RolPermiso" />
+          </AssociationSet>
+          <AssociationSet Name="FKRolUnidad" Association="Self.FKRolUnidad">
+            <End Role="Unidad" EntitySet="Unidad" />
+            <End Role="Rol" EntitySet="Rol" />
+          </AssociationSet>
+          <AssociationSet Name="FKTipoDocumento" Association="Self.FKTipoDocumento">
+            <End Role="TipoDocumento" EntitySet="TipoDocumento" />
+            <End Role="Documento" EntitySet="Documento" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteCategoria" Association="Self.FKTiqueteCategoria">
+            <End Role="CategoriaTiquete" EntitySet="CategoriaTiquete" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteEstadoTiquete" Association="Self.FKTiqueteEstadoTiquete">
+            <End Role="EstadoTiquete" EntitySet="EstadoTiquete" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiquetePrioridad" Association="Self.FKTiquetePrioridad">
+            <End Role="Prioridad" EntitySet="Prioridad" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteTipoSolicitud" Association="Self.FKTiqueteTipoSolicitud">
+            <End Role="TipoSolicitud" EntitySet="TipoSolicitud" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteUsuario" Association="Self.FKTiqueteUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuario" Association="Self.FKUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="ComentarioEnDocumento" EntitySet="ComentarioEnDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioAutor" Association="Self.FKUsuarioAutor">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Documento" EntitySet="Documento" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioPermisoPermiso" Association="Self.FKUsuarioPermisoPermiso">
+            <End Role="Permiso" EntitySet="Permiso" />
+            <End Role="UsuarioPermiso" EntitySet="UsuarioPermiso" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioPermisoUsuario" Association="Self.FKUsuarioPermisoUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="UsuarioPermiso" EntitySet="UsuarioPermiso" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioPuesto" Association="Self.FKUsuarioPuesto">
+            <End Role="Puesto" EntitySet="Puesto" />
+            <End Role="Usuario" EntitySet="Usuario" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioRol" Association="Self.FKUsuarioRol">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="Usuario" EntitySet="Usuario" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BDGEDMAModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AdjuntoTiquete">
+          <Key>
+            <PropertyRef Name="AdjuntoID" />
+          </Key>
+          <Property Name="AdjuntoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomAdjunto" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TipoAdjunto" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TamanioAdjunto" Type="Int32" />
+          <Property Name="RutaAdjunto" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TiqueteID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKAdjuntoTiqueteTiquete" FromRole="AdjuntoTiquete" ToRole="Tiquete" />
+        </EntityType>
+        <EntityType Name="Bitacora">
+          <Key>
+            <PropertyRef Name="BitacoraID" />
+          </Key>
+          <Property Name="BitacoraID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="Modulo" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TipoAccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaHora" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="CategoriaTiquete">
+          <Key>
+            <PropertyRef Name="CatTiqueteID" />
+          </Key>
+          <Property Name="CatTiqueteID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomCategoria" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescCategoria" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="TipoSolicitud" Relationship="Self.FKCategoriaTiquete" FromRole="CategoriaTiquete" ToRole="TipoSolicitud" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKTiqueteCategoria" FromRole="CategoriaTiquete" ToRole="Tiquete" />
+        </EntityType>
+        <EntityType Name="CodigoDobleFactor">
+          <Key>
+            <PropertyRef Name="CodDobleFactID" />
+          </Key>
+          <Property Name="CodDobleFactID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="CodigoHash" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaEnvio" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FechaUso" Type="DateTime" Precision="3" />
+          <Property Name="Usado" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKCodigoDobleFactorUsuario" FromRole="CodigoDobleFactor" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="ComentarioEnDocumento">
+          <Key>
+            <PropertyRef Name="ComentarioID" />
+          </Key>
+          <Property Name="ComentarioID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DocumentoID" Type="Int32" Nullable="false" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="Comentario" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKUsuario" FromRole="ComentarioEnDocumento" ToRole="Usuario" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKDocumento" FromRole="ComentarioEnDocumento" ToRole="Documento" />
+        </EntityType>
+        <EntityType Name="DespachoDocumento">
+          <Key>
+            <PropertyRef Name="DespachoDocID" />
+          </Key>
+          <Property Name="DespachoDocID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FechaDespacho" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TipoDespacho" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Urgente" Type="Boolean" />
+          <Property Name="ConfirmacionEnvio" Type="Boolean" />
+          <Property Name="DocumentoID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="DestinatarioDocumento" Relationship="Self.FKDestDocDespachoDocumento" FromRole="DespachoDocumento" ToRole="DestinatarioDocumento" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKDespachoDocumentoDocumento" FromRole="DespachoDocumento" ToRole="Documento" />
+        </EntityType>
+        <EntityType Name="DestinatarioDocumento">
+          <Key>
+            <PropertyRef Name="DestinatarioDocID" />
+          </Key>
+          <Property Name="DestinatarioDocID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DespachoDocID" Type="Int32" Nullable="false" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentoID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="DespachoDocumento" Relationship="Self.FKDestDocDespachoDocumento" FromRole="DestinatarioDocumento" ToRole="DespachoDocumento" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKDestDocDocumento" FromRole="DestinatarioDocumento" ToRole="Documento" />
+        </EntityType>
+        <EntityType Name="DocumentoColaborador">
+          <Key>
+            <PropertyRef Name="DocColabID" />
+          </Key>
+          <Property Name="DocColabID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentoID" Type="Int32" Nullable="false" />
+          <Property Name="PuedeComentar" Type="Boolean" />
+          <Property Name="PuedeEditar" Type="Boolean" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKDocumentoColaboradorUsuario" FromRole="DocumentoColaborador" ToRole="Usuario" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKDocumentoColaboradorDocumento" FromRole="DocumentoColaborador" ToRole="Documento" />
+        </EntityType>
+        <EntityType Name="DocumentoFavorito">
+          <Key>
+            <PropertyRef Name="DocFavoritoID" />
+          </Key>
+          <Property Name="DocFavoritoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentoID" Type="Int32" Nullable="false" />
+          <Property Name="MarcadoFav" Type="Boolean" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKDocumentoFavoritoUsuario" FromRole="DocumentoFavorito" ToRole="Usuario" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKDocumentoFavoritoDocumento" FromRole="DocumentoFavorito" ToRole="Documento" />
+        </EntityType>
+        <EntityType Name="EncuestaSatisfactoria">
+          <Key>
+            <PropertyRef Name="EncuestaID" />
+          </Key>
+          <Property Name="EncuestaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TiqueteID" Type="Int32" Nullable="false" />
+          <Property Name="Puntuacion" Type="Int32" Nullable="false" />
+          <Property Name="Comentario" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FechaRepuesta" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKEncuestaSatisfactoriaTiquete" FromRole="EncuestaSatisfactoria" ToRole="Tiquete" />
+        </EntityType>
+        <EntityType Name="EstadoDocumento">
+          <Key>
+            <PropertyRef Name="EstadoDocID" />
+          </Key>
+          <Property Name="EstadoDocID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomEstado" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescEstado" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="EsFinal" Type="Boolean" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKEstadoDoc" FromRole="EstadoDocumento" ToRole="Documento" />
+        </EntityType>
+        <EntityType Name="EstadoTiquete">
+          <Key>
+            <PropertyRef Name="EstTiqueteID" />
+          </Key>
+          <Property Name="EstTiqueteID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomEstado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescEstado" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="HistorialTiquete" Relationship="Self.FKHistorialTiqueteEstadoTiquete" FromRole="EstadoTiquete" ToRole="HistorialTiquete" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKTiqueteEstadoTiquete" FromRole="EstadoTiquete" ToRole="Tiquete" />
+        </EntityType>
+        <EntityType Name="HistorialTiquete">
+          <Key>
+            <PropertyRef Name="HistorialTiqueteID" />
+          </Key>
+          <Property Name="HistorialTiqueteID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TiqueteID" Type="Int32" Nullable="false" />
+          <Property Name="EstTiqueteID" Type="Int32" Nullable="false" />
+          <Property Name="Comentario" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCambio" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="HoraCambio" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ResponsableID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="EstadoTiquete" Relationship="Self.FKHistorialTiqueteEstadoTiquete" FromRole="HistorialTiquete" ToRole="EstadoTiquete" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKHistorialTiqueteTiquete" FromRole="HistorialTiquete" ToRole="Tiquete" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKHistorialTiqueteUsuaario" FromRole="HistorialTiquete" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="IntegracionAPI">
+          <Key>
+            <PropertyRef Name="IntegracionID" />
+          </Key>
+          <Property Name="IntegracionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="TipoAPI" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CedulaConsultada" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Correo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Direccion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="RespuestaAPI" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FechaHoraConsultada" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TipoPersona" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKIntegracionAPIUsuario" FromRole="IntegracionAPI" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Notificacion">
+          <Key>
+            <PropertyRef Name="NotificacionID" />
+          </Key>
+          <Property Name="NotificacionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FechaEnvio" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Mensaje" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TiqueteID" Type="Int32" Nullable="false" />
+          <Property Name="UsuarioDestinatarioID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKNotificacionTiquete" FromRole="Notificacion" ToRole="Tiquete" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKNotificacionUsuario" FromRole="Notificacion" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Permiso">
+          <Key>
+            <PropertyRef Name="PermisoID" />
+          </Key>
+          <Property Name="PermisoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomPermiso" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescPermiso" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="PermisoDocumento" Relationship="Self.FKPermisoDocumentoPermiso" FromRole="Permiso" ToRole="PermisoDocumento" />
+          <NavigationProperty Name="RolPermiso" Relationship="Self.FKRolPermisoPermiso" FromRole="Permiso" ToRole="RolPermiso" />
+          <NavigationProperty Name="UsuarioPermiso" Relationship="Self.FKUsuarioPermisoPermiso" FromRole="Permiso" ToRole="UsuarioPermiso" />
+        </EntityType>
+        <EntityType Name="PermisoDocumento">
+          <Key>
+            <PropertyRef Name="PermisoDocID" />
+          </Key>
+          <Property Name="PermisoDocID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="DocumentoID" Type="Int32" Nullable="false" />
+          <Property Name="PermisoID" Type="Int32" Nullable="false" />
+          <Property Name="FechaAsignacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AsignadoPor" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Permiso" Relationship="Self.FKPermisoDocumentoPermiso" FromRole="PermisoDocumento" ToRole="Permiso" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKPermisoDocumentoAsignadoPor" FromRole="PermisoDocumento" ToRole="Usuario" />
+          <NavigationProperty Name="Usuario1" Relationship="BDGEDMAModel.FKPermisoDocumentoUsuario" FromRole="PermisoDocumento" ToRole="Usuario" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKPermisoDocumentoDocumento" FromRole="PermisoDocumento" ToRole="Documento" />
+          </EntityType>
+        <EntityType Name="Prioridad">
+          <Key>
+            <PropertyRef Name="PrioridadID" />
+          </Key>
+          <Property Name="PrioridadID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomPrioridad" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TiempoAtencionHoras" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKTiquetePrioridad" FromRole="Prioridad" ToRole="Tiquete" />
+        </EntityType>
+        <EntityType Name="Puesto">
+          <Key>
+            <PropertyRef Name="PuestoID" />
+          </Key>
+          <Property Name="PuestoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomPuesto" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescrPuesto" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKUsuarioPuesto" FromRole="Puesto" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Rol">
+          <Key>
+            <PropertyRef Name="RolID" />
+          </Key>
+          <Property Name="RolID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombreRol" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescRol" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UnidadID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="RolPermiso" Relationship="Self.FKRolPermisoRol" FromRole="Rol" ToRole="RolPermiso" />
+          <NavigationProperty Name="Unidad" Relationship="Self.FKRolUnidad" FromRole="Rol" ToRole="Unidad" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKUsuarioRol" FromRole="Rol" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="RolPermiso">
+          <Key>
+            <PropertyRef Name="RolPermisoID" />
+          </Key>
+          <Property Name="RolPermisoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RolID" Type="Int32" Nullable="false" />
+          <Property Name="PermisoID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Permiso" Relationship="Self.FKRolPermisoPermiso" FromRole="RolPermiso" ToRole="Permiso" />
+          <NavigationProperty Name="Rol" Relationship="Self.FKRolPermisoRol" FromRole="RolPermiso" ToRole="Rol" />
+        </EntityType>
+        <EntityType Name="TipoDocumento">
+          <Key>
+            <PropertyRef Name="TipoDocID" />
+          </Key>
+          <Property Name="TipoDocID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomTipo" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <Property Name="DescTipoDoc" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKTipoDocumento" FromRole="TipoDocumento" ToRole="Documento" />
+        </EntityType>
+        <EntityType Name="TipoSolicitud">
+          <Key>
+            <PropertyRef Name="TipoSoliID" />
+          </Key>
+          <Property Name="TipoSoliID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomTipoSoli" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DescSoli" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CatTiqueteID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CategoriaTiquete" Relationship="Self.FKCategoriaTiquete" FromRole="TipoSolicitud" ToRole="CategoriaTiquete" />
+          <NavigationProperty Name="Tiquete" Relationship="Self.FKTiqueteTipoSolicitud" FromRole="TipoSolicitud" ToRole="Tiquete" />
+        </EntityType>
+        <EntityType Name="Tiquete">
+          <Key>
+            <PropertyRef Name="TiqueteID" />
+          </Key>
+          <Property Name="TiqueteID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Tipo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NumSeguimiento" Type="Int32" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FechaCierre" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EstTiqueteID" Type="Int32" Nullable="false" />
+          <Property Name="PrioridadID" Type="Int32" Nullable="false" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="CatTiqueteID" Type="Int32" Nullable="false" />
+          <Property Name="TipoSoliID" Type="Int32" Nullable="false" />
+          <Property Name="FechaEstiResolucion" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="AdjuntoTiquete" Relationship="Self.FKAdjuntoTiqueteTiquete" FromRole="Tiquete" ToRole="AdjuntoTiquete" />
+          <NavigationProperty Name="CategoriaTiquete" Relationship="Self.FKTiqueteCategoria" FromRole="Tiquete" ToRole="CategoriaTiquete" />
+          <NavigationProperty Name="EncuestaSatisfactoria" Relationship="Self.FKEncuestaSatisfactoriaTiquete" FromRole="Tiquete" ToRole="EncuestaSatisfactoria" />
+          <NavigationProperty Name="EstadoTiquete" Relationship="Self.FKTiqueteEstadoTiquete" FromRole="Tiquete" ToRole="EstadoTiquete" />
+          <NavigationProperty Name="HistorialTiquete" Relationship="Self.FKHistorialTiqueteTiquete" FromRole="Tiquete" ToRole="HistorialTiquete" />
+          <NavigationProperty Name="Notificacion" Relationship="Self.FKNotificacionTiquete" FromRole="Tiquete" ToRole="Notificacion" />
+          <NavigationProperty Name="Prioridad" Relationship="Self.FKTiquetePrioridad" FromRole="Tiquete" ToRole="Prioridad" />
+          <NavigationProperty Name="TipoSolicitud" Relationship="Self.FKTiqueteTipoSolicitud" FromRole="Tiquete" ToRole="TipoSolicitud" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKTiqueteUsuario" FromRole="Tiquete" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Unidad">
+          <Key>
+            <PropertyRef Name="UnidadID" />
+          </Key>
+          <Property Name="UnidadID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomUnidad" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Rol" Relationship="Self.FKRolUnidad" FromRole="Unidad" ToRole="Rol" />
+        </EntityType>
+        <EntityType Name="UsuarioPermiso">
+          <Key>
+            <PropertyRef Name="UsuarioID" />
+            <PropertyRef Name="PermisoID" />
+          </Key>
+          <Property Name="UsuarioPermisoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" />
+          <Property Name="PermisoID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Permiso" Relationship="Self.FKUsuarioPermisoPermiso" FromRole="UsuarioPermiso" ToRole="Permiso" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKUsuarioPermisoUsuario" FromRole="UsuarioPermiso" ToRole="Usuario" />
+        </EntityType>
+        <Association Name="FKAdjuntoTiqueteTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="AdjuntoTiquete" Type="Self.AdjuntoTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="AdjuntoTiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKCategoriaTiquete">
+          <End Role="CategoriaTiquete" Type="Self.CategoriaTiquete" Multiplicity="1" />
+          <End Role="TipoSolicitud" Type="Self.TipoSolicitud" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriaTiquete">
+              <PropertyRef Name="CatTiqueteID" />
+            </Principal>
+            <Dependent Role="TipoSolicitud">
+              <PropertyRef Name="CatTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteCategoria">
+          <End Role="CategoriaTiquete" Type="Self.CategoriaTiquete" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriaTiquete">
+              <PropertyRef Name="CatTiqueteID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="CatTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDestDocDespachoDocumento">
+          <End Role="DespachoDocumento" Type="Self.DespachoDocumento" Multiplicity="1" />
+          <End Role="DestinatarioDocumento" Type="Self.DestinatarioDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DespachoDocumento">
+              <PropertyRef Name="DespachoDocID" />
+            </Principal>
+            <Dependent Role="DestinatarioDocumento">
+              <PropertyRef Name="DespachoDocID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKEncuestaSatisfactoriaTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="EncuestaSatisfactoria" Type="Self.EncuestaSatisfactoria" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="EncuestaSatisfactoria">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKHistorialTiqueteEstadoTiquete">
+          <End Role="EstadoTiquete" Type="Self.EstadoTiquete" Multiplicity="1" />
+          <End Role="HistorialTiquete" Type="Self.HistorialTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoTiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Principal>
+            <Dependent Role="HistorialTiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteEstadoTiquete">
+          <End Role="EstadoTiquete" Type="Self.EstadoTiquete" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoTiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="EstTiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKHistorialTiqueteTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="HistorialTiquete" Type="Self.HistorialTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="HistorialTiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKNotificacionTiquete">
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="1" />
+          <End Role="Notificacion" Type="Self.Notificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tiquete">
+              <PropertyRef Name="TiqueteID" />
+            </Principal>
+            <Dependent Role="Notificacion">
+              <PropertyRef Name="TiqueteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoPermiso">
+          <End Role="Permiso" Type="Self.Permiso" Multiplicity="1" />
+          <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permiso">
+              <PropertyRef Name="PermisoID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="PermisoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKRolPermisoPermiso">
+          <End Role="Permiso" Type="Self.Permiso" Multiplicity="1" />
+          <End Role="RolPermiso" Type="Self.RolPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permiso">
+              <PropertyRef Name="PermisoID" />
+            </Principal>
+            <Dependent Role="RolPermiso">
+              <PropertyRef Name="PermisoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioPermisoPermiso">
+          <End Role="Permiso" Type="Self.Permiso" Multiplicity="1" />
+          <End Role="UsuarioPermiso" Type="Self.UsuarioPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permiso">
+              <PropertyRef Name="PermisoID" />
+            </Principal>
+            <Dependent Role="UsuarioPermiso">
+              <PropertyRef Name="PermisoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiquetePrioridad">
+          <End Role="Prioridad" Type="Self.Prioridad" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Prioridad">
+              <PropertyRef Name="PrioridadID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="PrioridadID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKRolPermisoRol">
+          <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+          <End Role="RolPermiso" Type="Self.RolPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="RolID" />
+            </Principal>
+            <Dependent Role="RolPermiso">
+              <PropertyRef Name="RolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKRolUnidad">
+          <End Role="Unidad" Type="Self.Unidad" Multiplicity="1" />
+          <End Role="Rol" Type="Self.Rol" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Unidad">
+              <PropertyRef Name="UnidadID" />
+            </Principal>
+            <Dependent Role="Rol">
+              <PropertyRef Name="UnidadID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteTipoSolicitud">
+          <End Role="TipoSolicitud" Type="Self.TipoSolicitud" Multiplicity="1" />
+          <End Role="Tiquete" Type="Self.Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TipoSolicitud">
+              <PropertyRef Name="TipoSoliID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="TipoSoliID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BDGEDMAEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AdjuntoTiquete" EntityType="Self.AdjuntoTiquete" />
+          <EntitySet Name="Bitacora" EntityType="Self.Bitacora" />
+          <EntitySet Name="CategoriaTiquete" EntityType="Self.CategoriaTiquete" />
+          <EntitySet Name="CodigoDobleFactor" EntityType="Self.CodigoDobleFactor" />
+          <EntitySet Name="ComentarioEnDocumento" EntityType="Self.ComentarioEnDocumento" />
+          <EntitySet Name="DespachoDocumento" EntityType="Self.DespachoDocumento" />
+          <EntitySet Name="DestinatarioDocumento" EntityType="Self.DestinatarioDocumento" />
+          <EntitySet Name="DocumentoColaborador" EntityType="Self.DocumentoColaborador" />
+          <EntitySet Name="DocumentoFavorito" EntityType="Self.DocumentoFavorito" />
+          <EntitySet Name="EncuestaSatisfactoria" EntityType="Self.EncuestaSatisfactoria" />
+          <EntitySet Name="EstadoDocumento" EntityType="Self.EstadoDocumento" />
+          <EntitySet Name="EstadoTiquete" EntityType="Self.EstadoTiquete" />
+          <EntitySet Name="HistorialTiquete" EntityType="Self.HistorialTiquete" />
+          <EntitySet Name="IntegracionAPI" EntityType="Self.IntegracionAPI" />
+          <EntitySet Name="Notificacion" EntityType="Self.Notificacion" />
+          <EntitySet Name="Permiso" EntityType="Self.Permiso" />
+          <EntitySet Name="PermisoDocumento" EntityType="Self.PermisoDocumento" />
+          <EntitySet Name="Prioridad" EntityType="Self.Prioridad" />
+          <EntitySet Name="Puesto" EntityType="Self.Puesto" />
+          <EntitySet Name="Rol" EntityType="Self.Rol" />
+          <EntitySet Name="RolPermiso" EntityType="Self.RolPermiso" />
+          <EntitySet Name="TipoDocumento" EntityType="Self.TipoDocumento" />
+          <EntitySet Name="TipoSolicitud" EntityType="Self.TipoSolicitud" />
+          <EntitySet Name="Tiquete" EntityType="Self.Tiquete" />
+          <EntitySet Name="Unidad" EntityType="Self.Unidad" />
+          <EntitySet Name="UsuarioPermiso" EntityType="Self.UsuarioPermiso" />
+          <AssociationSet Name="FKAdjuntoTiqueteTiquete" Association="Self.FKAdjuntoTiqueteTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="AdjuntoTiquete" EntitySet="AdjuntoTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKCategoriaTiquete" Association="Self.FKCategoriaTiquete">
+            <End Role="CategoriaTiquete" EntitySet="CategoriaTiquete" />
+            <End Role="TipoSolicitud" EntitySet="TipoSolicitud" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteCategoria" Association="Self.FKTiqueteCategoria">
+            <End Role="CategoriaTiquete" EntitySet="CategoriaTiquete" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKDestDocDespachoDocumento" Association="Self.FKDestDocDespachoDocumento">
+            <End Role="DespachoDocumento" EntitySet="DespachoDocumento" />
+            <End Role="DestinatarioDocumento" EntitySet="DestinatarioDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKEncuestaSatisfactoriaTiquete" Association="Self.FKEncuestaSatisfactoriaTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="EncuestaSatisfactoria" EntitySet="EncuestaSatisfactoria" />
+          </AssociationSet>
+          <AssociationSet Name="FKHistorialTiqueteEstadoTiquete" Association="Self.FKHistorialTiqueteEstadoTiquete">
+            <End Role="EstadoTiquete" EntitySet="EstadoTiquete" />
+            <End Role="HistorialTiquete" EntitySet="HistorialTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteEstadoTiquete" Association="Self.FKTiqueteEstadoTiquete">
+            <End Role="EstadoTiquete" EntitySet="EstadoTiquete" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKHistorialTiqueteTiquete" Association="Self.FKHistorialTiqueteTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="HistorialTiquete" EntitySet="HistorialTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKNotificacionTiquete" Association="Self.FKNotificacionTiquete">
+            <End Role="Tiquete" EntitySet="Tiquete" />
+            <End Role="Notificacion" EntitySet="Notificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoPermiso" Association="Self.FKPermisoDocumentoPermiso">
+            <End Role="Permiso" EntitySet="Permiso" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKRolPermisoPermiso" Association="Self.FKRolPermisoPermiso">
+            <End Role="Permiso" EntitySet="Permiso" />
+            <End Role="RolPermiso" EntitySet="RolPermiso" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioPermisoPermiso" Association="Self.FKUsuarioPermisoPermiso">
+            <End Role="Permiso" EntitySet="Permiso" />
+            <End Role="UsuarioPermiso" EntitySet="UsuarioPermiso" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiquetePrioridad" Association="Self.FKTiquetePrioridad">
+            <End Role="Prioridad" EntitySet="Prioridad" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKRolPermisoRol" Association="Self.FKRolPermisoRol">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="RolPermiso" EntitySet="RolPermiso" />
+          </AssociationSet>
+          <AssociationSet Name="FKRolUnidad" Association="Self.FKRolUnidad">
+            <End Role="Unidad" EntitySet="Unidad" />
+            <End Role="Rol" EntitySet="Rol" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteTipoSolicitud" Association="Self.FKTiqueteTipoSolicitud">
+            <End Role="TipoSolicitud" EntitySet="TipoSolicitud" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <EntitySet Name="Usuario" EntityType="BDGEDMAModel.Usuario" />
+          <AssociationSet Name="FKCodigoDobleFactorUsuario" Association="BDGEDMAModel.FKCodigoDobleFactorUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="CodigoDobleFactor" EntitySet="CodigoDobleFactor" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuario" Association="BDGEDMAModel.FKUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="ComentarioEnDocumento" EntitySet="ComentarioEnDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoColaboradorUsuario" Association="BDGEDMAModel.FKDocumentoColaboradorUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="DocumentoColaborador" EntitySet="DocumentoColaborador" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoFavoritoUsuario" Association="BDGEDMAModel.FKDocumentoFavoritoUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="DocumentoFavorito" EntitySet="DocumentoFavorito" />
+          </AssociationSet>
+          <AssociationSet Name="FKHistorialTiqueteUsuaario" Association="BDGEDMAModel.FKHistorialTiqueteUsuaario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="HistorialTiquete" EntitySet="HistorialTiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKIntegracionAPIUsuario" Association="BDGEDMAModel.FKIntegracionAPIUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="IntegracionAPI" EntitySet="IntegracionAPI" />
+          </AssociationSet>
+          <AssociationSet Name="FKNotificacionUsuario" Association="BDGEDMAModel.FKNotificacionUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Notificacion" EntitySet="Notificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoAsignadoPor" Association="BDGEDMAModel.FKPermisoDocumentoAsignadoPor">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoUsuario" Association="BDGEDMAModel.FKPermisoDocumentoUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioPuesto" Association="BDGEDMAModel.FKUsuarioPuesto">
+            <End Role="Puesto" EntitySet="Puesto" />
+            <End Role="Usuario" EntitySet="Usuario" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioRol" Association="BDGEDMAModel.FKUsuarioRol">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="Usuario" EntitySet="Usuario" />
+          </AssociationSet>
+          <AssociationSet Name="FKTiqueteUsuario" Association="BDGEDMAModel.FKTiqueteUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Tiquete" EntitySet="Tiquete" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioPermisoUsuario" Association="BDGEDMAModel.FKUsuarioPermisoUsuario">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="UsuarioPermiso" EntitySet="UsuarioPermiso" />
+          </AssociationSet>
+          <EntitySet Name="Documento" EntityType="BDGEDMAModel.Documento" />
+          <AssociationSet Name="FKDocumento" Association="BDGEDMAModel.FKDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="ComentarioEnDocumento" EntitySet="ComentarioEnDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDespachoDocumentoDocumento" Association="BDGEDMAModel.FKDespachoDocumentoDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DespachoDocumento" EntitySet="DespachoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDestDocDocumento" Association="BDGEDMAModel.FKDestDocDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DestinatarioDocumento" EntitySet="DestinatarioDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoColaboradorDocumento" Association="BDGEDMAModel.FKDocumentoColaboradorDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DocumentoColaborador" EntitySet="DocumentoColaborador" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocumentoFavoritoDocumento" Association="BDGEDMAModel.FKDocumentoFavoritoDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="DocumentoFavorito" EntitySet="DocumentoFavorito" />
+          </AssociationSet>
+          <AssociationSet Name="FKEstadoDoc" Association="BDGEDMAModel.FKEstadoDoc">
+            <End Role="EstadoDocumento" EntitySet="EstadoDocumento" />
+            <End Role="Documento" EntitySet="Documento" />
+          </AssociationSet>
+          <AssociationSet Name="FKPermisoDocumentoDocumento" Association="BDGEDMAModel.FKPermisoDocumentoDocumento">
+            <End Role="Documento" EntitySet="Documento" />
+            <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+          </AssociationSet>
+          <AssociationSet Name="FKTipoDocumento" Association="BDGEDMAModel.FKTipoDocumento">
+            <End Role="TipoDocumento" EntitySet="TipoDocumento" />
+            <End Role="Documento" EntitySet="Documento" />
+          </AssociationSet>
+          <AssociationSet Name="FKUsuarioAutor" Association="BDGEDMAModel.FKUsuarioAutor">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Documento" EntitySet="Documento" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="UsuarioID" />
+          </Key>
+          <Property Name="UsuarioID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomCompleto" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Cedula" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Correo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Telefono" Type="Int32" />
+          <Property Name="Direccion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="RolID" Type="Int32" Nullable="false" />
+          <Property Name="PuestoID" Type="Int32" Nullable="false" />
+          <Property Name="EstadoUsuario" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DobleFactorActivo" Type="Boolean" />
+          <Property Name="UltimoDobleFactor" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ContraseniaHash" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="RequiereCamContra" Type="Boolean" />
+          <Property Name="FechaUltiCamContra" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TipoEntidad" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TipoUsuario" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CorreoMostrar" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CodigoDobleFactor" Relationship="BDGEDMAModel.FKCodigoDobleFactorUsuario" FromRole="Usuario" ToRole="CodigoDobleFactor" />
+          <NavigationProperty Name="ComentarioEnDocumento" Relationship="BDGEDMAModel.FKUsuario" FromRole="Usuario" ToRole="ComentarioEnDocumento" />
+          <NavigationProperty Name="DocumentoColaborador" Relationship="BDGEDMAModel.FKDocumentoColaboradorUsuario" FromRole="Usuario" ToRole="DocumentoColaborador" />
+          <NavigationProperty Name="DocumentoFavorito" Relationship="BDGEDMAModel.FKDocumentoFavoritoUsuario" FromRole="Usuario" ToRole="DocumentoFavorito" />
+          <NavigationProperty Name="HistorialTiquete" Relationship="BDGEDMAModel.FKHistorialTiqueteUsuaario" FromRole="Usuario" ToRole="HistorialTiquete" />
+          <NavigationProperty Name="IntegracionAPI" Relationship="BDGEDMAModel.FKIntegracionAPIUsuario" FromRole="Usuario" ToRole="IntegracionAPI" />
+          <NavigationProperty Name="Notificacion" Relationship="BDGEDMAModel.FKNotificacionUsuario" FromRole="Usuario" ToRole="Notificacion" />
+          <NavigationProperty Name="PermisoDocumento" Relationship="BDGEDMAModel.FKPermisoDocumentoAsignadoPor" FromRole="Usuario" ToRole="PermisoDocumento" />
+          <NavigationProperty Name="PermisoDocumento1" Relationship="BDGEDMAModel.FKPermisoDocumentoUsuario" FromRole="Usuario" ToRole="PermisoDocumento" />
+          <NavigationProperty Name="Puesto" Relationship="BDGEDMAModel.FKUsuarioPuesto" FromRole="Usuario" ToRole="Puesto" />
+          <NavigationProperty Name="Rol" Relationship="BDGEDMAModel.FKUsuarioRol" FromRole="Usuario" ToRole="Rol" />
+          <NavigationProperty Name="Tiquete" Relationship="BDGEDMAModel.FKTiqueteUsuario" FromRole="Usuario" ToRole="Tiquete" />
+          <NavigationProperty Name="UsuarioPermiso" Relationship="BDGEDMAModel.FKUsuarioPermisoUsuario" FromRole="Usuario" ToRole="UsuarioPermiso" />
+          <NavigationProperty Name="Documento" Relationship="BDGEDMAModel.FKUsuarioAutor" FromRole="Usuario" ToRole="Documento" />
+        </EntityType>
+        <Association Name="FKCodigoDobleFactorUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.CodigoDobleFactor" Role="CodigoDobleFactor" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="CodigoDobleFactor">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.ComentarioEnDocumento" Role="ComentarioEnDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="ComentarioEnDocumento">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoColaboradorUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.DocumentoColaborador" Role="DocumentoColaborador" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="DocumentoColaborador">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoFavoritoUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.DocumentoFavorito" Role="DocumentoFavorito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="DocumentoFavorito">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKHistorialTiqueteUsuaario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.HistorialTiquete" Role="HistorialTiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="HistorialTiquete">
+              <PropertyRef Name="ResponsableID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKIntegracionAPIUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.IntegracionAPI" Role="IntegracionAPI" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="IntegracionAPI">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKNotificacionUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.Notificacion" Role="Notificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="Notificacion">
+              <PropertyRef Name="UsuarioDestinatarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoAsignadoPor">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.PermisoDocumento" Role="PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="AsignadoPor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.PermisoDocumento" Role="PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioPuesto">
+          <End Type="BDGEDMAModel.Puesto" Role="Puesto" Multiplicity="1" />
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Puesto">
+              <PropertyRef Name="PuestoID" />
+            </Principal>
+            <Dependent Role="Usuario">
+              <PropertyRef Name="PuestoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioRol">
+          <End Type="BDGEDMAModel.Rol" Role="Rol" Multiplicity="1" />
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="RolID" />
+            </Principal>
+            <Dependent Role="Usuario">
+              <PropertyRef Name="RolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTiqueteUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.Tiquete" Role="Tiquete" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="Tiquete">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioPermisoUsuario">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.UsuarioPermiso" Role="UsuarioPermiso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="UsuarioPermiso">
+              <PropertyRef Name="UsuarioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Documento">
+          <Key>
+            <PropertyRef Name="DocumentoID" />
+          </Key>
+          <Property Name="DocumentoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TituloDoc" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EstadoDocID" Type="Int32" Nullable="false" />
+          <Property Name="FormatoDoc" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioAutorID" Type="Int32" Nullable="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="3" />
+          <Property Name="Urgente" Type="Boolean" />
+          <Property Name="TipoDocID" Type="Int32" Nullable="false" />
+          <Property Name="FechaEliminacion" Type="DateTime" Precision="3" />
+          <Property Name="FechaAprobacion" Type="DateTime" Precision="3" />
+          <Property Name="CuerpoDoc" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MotivoEliminacion" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="MotivoRechazo" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="Editable" Type="Boolean" />
+          <Property Name="Eliminado" Type="Boolean" />
+          <Property Name="Archivo" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <NavigationProperty Name="ComentarioEnDocumento" Relationship="BDGEDMAModel.FKDocumento" FromRole="Documento" ToRole="ComentarioEnDocumento" />
+          <NavigationProperty Name="DespachoDocumento" Relationship="BDGEDMAModel.FKDespachoDocumentoDocumento" FromRole="Documento" ToRole="DespachoDocumento" />
+          <NavigationProperty Name="DestinatarioDocumento" Relationship="BDGEDMAModel.FKDestDocDocumento" FromRole="Documento" ToRole="DestinatarioDocumento" />
+          <NavigationProperty Name="DocumentoColaborador" Relationship="BDGEDMAModel.FKDocumentoColaboradorDocumento" FromRole="Documento" ToRole="DocumentoColaborador" />
+          <NavigationProperty Name="DocumentoFavorito" Relationship="BDGEDMAModel.FKDocumentoFavoritoDocumento" FromRole="Documento" ToRole="DocumentoFavorito" />
+          <NavigationProperty Name="EstadoDocumento" Relationship="BDGEDMAModel.FKEstadoDoc" FromRole="Documento" ToRole="EstadoDocumento" />
+          <NavigationProperty Name="PermisoDocumento" Relationship="BDGEDMAModel.FKPermisoDocumentoDocumento" FromRole="Documento" ToRole="PermisoDocumento" />
+          <NavigationProperty Name="TipoDocumento" Relationship="BDGEDMAModel.FKTipoDocumento" FromRole="Documento" ToRole="TipoDocumento" />
+          <NavigationProperty Name="Usuario" Relationship="BDGEDMAModel.FKUsuarioAutor" FromRole="Documento" ToRole="Usuario" />
+        </EntityType>
+        <Association Name="FKDocumento">
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.ComentarioEnDocumento" Role="ComentarioEnDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="ComentarioEnDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDespachoDocumentoDocumento">
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.DespachoDocumento" Role="DespachoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DespachoDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDestDocDocumento">
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.DestinatarioDocumento" Role="DestinatarioDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DestinatarioDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoColaboradorDocumento">
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.DocumentoColaborador" Role="DocumentoColaborador" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DocumentoColaborador">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocumentoFavoritoDocumento">
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.DocumentoFavorito" Role="DocumentoFavorito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="DocumentoFavorito">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKEstadoDoc">
+          <End Type="BDGEDMAModel.EstadoDocumento" Role="EstadoDocumento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoDocumento">
+              <PropertyRef Name="EstadoDocID" />
+            </Principal>
+            <Dependent Role="Documento">
+              <PropertyRef Name="EstadoDocID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKPermisoDocumentoDocumento">
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.PermisoDocumento" Role="PermisoDocumento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Documento">
+              <PropertyRef Name="DocumentoID" />
+            </Principal>
+            <Dependent Role="PermisoDocumento">
+              <PropertyRef Name="DocumentoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKTipoDocumento">
+          <End Type="BDGEDMAModel.TipoDocumento" Role="TipoDocumento" Multiplicity="1" />
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TipoDocumento">
+              <PropertyRef Name="TipoDocID" />
+            </Principal>
+            <Dependent Role="Documento">
+              <PropertyRef Name="TipoDocID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKUsuarioAutor">
+          <End Type="BDGEDMAModel.Usuario" Role="Usuario" Multiplicity="1" />
+          <End Type="BDGEDMAModel.Documento" Role="Documento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="UsuarioID" />
+            </Principal>
+            <Dependent Role="Documento">
+              <PropertyRef Name="UsuarioAutorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BDGEDMAModelStoreContainer" CdmEntityContainer="BDGEDMAEntities">
+          <EntitySetMapping Name="AdjuntoTiquete">
+            <EntityTypeMapping TypeName="BDGEDMAModel.AdjuntoTiquete">
+              <MappingFragment StoreEntitySet="AdjuntoTiquete">
+                <ScalarProperty Name="AdjuntoID" ColumnName="AdjuntoID" />
+                <ScalarProperty Name="NomAdjunto" ColumnName="NomAdjunto" />
+                <ScalarProperty Name="TipoAdjunto" ColumnName="TipoAdjunto" />
+                <ScalarProperty Name="TamanioAdjunto" ColumnName="TamanioAdjunto" />
+                <ScalarProperty Name="RutaAdjunto" ColumnName="RutaAdjunto" />
+                <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Bitacora">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Bitacora">
+              <MappingFragment StoreEntitySet="Bitacora">
+                <ScalarProperty Name="BitacoraID" ColumnName="BitacoraID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="Modulo" ColumnName="Modulo" />
+                <ScalarProperty Name="TipoAccion" ColumnName="TipoAccion" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="FechaHora" ColumnName="FechaHora" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CategoriaTiquete">
+            <EntityTypeMapping TypeName="BDGEDMAModel.CategoriaTiquete">
+              <MappingFragment StoreEntitySet="CategoriaTiquete">
+                <ScalarProperty Name="CatTiqueteID" ColumnName="CatTiqueteID" />
+                <ScalarProperty Name="NomCategoria" ColumnName="NomCategoria" />
+                <ScalarProperty Name="DescCategoria" ColumnName="DescCategoria" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CodigoDobleFactor">
+            <EntityTypeMapping TypeName="BDGEDMAModel.CodigoDobleFactor">
+              <MappingFragment StoreEntitySet="CodigoDobleFactor">
+                <ScalarProperty Name="CodDobleFactID" ColumnName="CodDobleFactID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="CodigoHash" ColumnName="CodigoHash" />
+                <ScalarProperty Name="FechaEnvio" ColumnName="FechaEnvio" />
+                <ScalarProperty Name="FechaUso" ColumnName="FechaUso" />
+                <ScalarProperty Name="Usado" ColumnName="Usado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ComentarioEnDocumento">
+            <EntityTypeMapping TypeName="BDGEDMAModel.ComentarioEnDocumento">
+              <MappingFragment StoreEntitySet="ComentarioEnDocumento">
+                <ScalarProperty Name="ComentarioID" ColumnName="ComentarioID" />
+                <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="Comentario" ColumnName="Comentario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DespachoDocumento">
+            <EntityTypeMapping TypeName="BDGEDMAModel.DespachoDocumento">
+              <MappingFragment StoreEntitySet="DespachoDocumento">
+                <ScalarProperty Name="DespachoDocID" ColumnName="DespachoDocID" />
+                <ScalarProperty Name="FechaDespacho" ColumnName="FechaDespacho" />
+                <ScalarProperty Name="TipoDespacho" ColumnName="TipoDespacho" />
+                <ScalarProperty Name="Urgente" ColumnName="Urgente" />
+                <ScalarProperty Name="ConfirmacionEnvio" ColumnName="ConfirmacionEnvio" />
+                <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DestinatarioDocumento">
+            <EntityTypeMapping TypeName="BDGEDMAModel.DestinatarioDocumento">
+              <MappingFragment StoreEntitySet="DestinatarioDocumento">
+                <ScalarProperty Name="DestinatarioDocID" ColumnName="DestinatarioDocID" />
+                <ScalarProperty Name="DespachoDocID" ColumnName="DespachoDocID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocumentoColaborador">
+            <EntityTypeMapping TypeName="BDGEDMAModel.DocumentoColaborador">
+              <MappingFragment StoreEntitySet="DocumentoColaborador">
+                <ScalarProperty Name="DocColabID" ColumnName="DocColabID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+                <ScalarProperty Name="PuedeComentar" ColumnName="PuedeComentar" />
+                <ScalarProperty Name="PuedeEditar" ColumnName="PuedeEditar" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocumentoFavorito">
+            <EntityTypeMapping TypeName="BDGEDMAModel.DocumentoFavorito">
+              <MappingFragment StoreEntitySet="DocumentoFavorito">
+                <ScalarProperty Name="DocFavoritoID" ColumnName="DocFavoritoID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+                <ScalarProperty Name="MarcadoFav" ColumnName="MarcadoFav" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EncuestaSatisfactoria">
+            <EntityTypeMapping TypeName="BDGEDMAModel.EncuestaSatisfactoria">
+              <MappingFragment StoreEntitySet="EncuestaSatisfactoria">
+                <ScalarProperty Name="EncuestaID" ColumnName="EncuestaID" />
+                <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+                <ScalarProperty Name="Puntuacion" ColumnName="Puntuacion" />
+                <ScalarProperty Name="Comentario" ColumnName="Comentario" />
+                <ScalarProperty Name="FechaRepuesta" ColumnName="FechaRepuesta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EstadoDocumento">
+            <EntityTypeMapping TypeName="BDGEDMAModel.EstadoDocumento">
+              <MappingFragment StoreEntitySet="EstadoDocumento">
+                <ScalarProperty Name="EstadoDocID" ColumnName="EstadoDocID" />
+                <ScalarProperty Name="NomEstado" ColumnName="NomEstado" />
+                <ScalarProperty Name="DescEstado" ColumnName="DescEstado" />
+                <ScalarProperty Name="EsFinal" ColumnName="EsFinal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EstadoTiquete">
+            <EntityTypeMapping TypeName="BDGEDMAModel.EstadoTiquete">
+              <MappingFragment StoreEntitySet="EstadoTiquete">
+                <ScalarProperty Name="EstTiqueteID" ColumnName="EstTiqueteID" />
+                <ScalarProperty Name="NomEstado" ColumnName="NomEstado" />
+                <ScalarProperty Name="DescEstado" ColumnName="DescEstado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HistorialTiquete">
+            <EntityTypeMapping TypeName="BDGEDMAModel.HistorialTiquete">
+              <MappingFragment StoreEntitySet="HistorialTiquete">
+                <ScalarProperty Name="HistorialTiqueteID" ColumnName="HistorialTiqueteID" />
+                <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+                <ScalarProperty Name="EstTiqueteID" ColumnName="EstTiqueteID" />
+                <ScalarProperty Name="Comentario" ColumnName="Comentario" />
+                <ScalarProperty Name="FechaCambio" ColumnName="FechaCambio" />
+                <ScalarProperty Name="HoraCambio" ColumnName="HoraCambio" />
+                <ScalarProperty Name="ResponsableID" ColumnName="ResponsableID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IntegracionAPI">
+            <EntityTypeMapping TypeName="BDGEDMAModel.IntegracionAPI">
+              <MappingFragment StoreEntitySet="IntegracionAPI">
+                <ScalarProperty Name="IntegracionID" ColumnName="IntegracionID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="TipoAPI" ColumnName="TipoAPI" />
+                <ScalarProperty Name="CedulaConsultada" ColumnName="CedulaConsultada" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="RespuestaAPI" ColumnName="RespuestaAPI" />
+                <ScalarProperty Name="FechaHoraConsultada" ColumnName="FechaHoraConsultada" />
+                <ScalarProperty Name="TipoPersona" ColumnName="TipoPersona" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Notificacion">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Notificacion">
+              <MappingFragment StoreEntitySet="Notificacion">
+                <ScalarProperty Name="NotificacionID" ColumnName="NotificacionID" />
+                <ScalarProperty Name="FechaEnvio" ColumnName="FechaEnvio" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+                <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+                <ScalarProperty Name="UsuarioDestinatarioID" ColumnName="UsuarioDestinatarioID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Permiso">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Permiso">
+              <MappingFragment StoreEntitySet="Permiso">
+                <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+                <ScalarProperty Name="NomPermiso" ColumnName="NomPermiso" />
+                <ScalarProperty Name="DescPermiso" ColumnName="DescPermiso" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PermisoDocumento">
+            <EntityTypeMapping TypeName="BDGEDMAModel.PermisoDocumento">
+              <MappingFragment StoreEntitySet="PermisoDocumento">
+                <ScalarProperty Name="PermisoDocID" ColumnName="PermisoDocID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+                <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+                <ScalarProperty Name="FechaAsignacion" ColumnName="FechaAsignacion" />
+                <ScalarProperty Name="AsignadoPor" ColumnName="AsignadoPor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Prioridad">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Prioridad">
+              <MappingFragment StoreEntitySet="Prioridad">
+                <ScalarProperty Name="PrioridadID" ColumnName="PrioridadID" />
+                <ScalarProperty Name="NomPrioridad" ColumnName="NomPrioridad" />
+                <ScalarProperty Name="TiempoAtencionHoras" ColumnName="TiempoAtencionHoras" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Puesto">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Puesto">
+              <MappingFragment StoreEntitySet="Puesto">
+                <ScalarProperty Name="PuestoID" ColumnName="PuestoID" />
+                <ScalarProperty Name="NomPuesto" ColumnName="NomPuesto" />
+                <ScalarProperty Name="DescrPuesto" ColumnName="DescrPuesto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Rol">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Rol">
+              <MappingFragment StoreEntitySet="Rol">
+                <ScalarProperty Name="RolID" ColumnName="RolID" />
+                <ScalarProperty Name="NombreRol" ColumnName="NombreRol" />
+                <ScalarProperty Name="DescRol" ColumnName="DescRol" />
+                <ScalarProperty Name="UnidadID" ColumnName="UnidadID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RolPermiso">
+            <EntityTypeMapping TypeName="BDGEDMAModel.RolPermiso">
+              <MappingFragment StoreEntitySet="RolPermiso">
+                <ScalarProperty Name="RolPermisoID" ColumnName="RolPermisoID" />
+                <ScalarProperty Name="RolID" ColumnName="RolID" />
+                <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TipoDocumento">
+            <EntityTypeMapping TypeName="BDGEDMAModel.TipoDocumento">
+              <MappingFragment StoreEntitySet="TipoDocumento">
+                <ScalarProperty Name="TipoDocID" ColumnName="TipoDocID" />
+                <ScalarProperty Name="NomTipo" ColumnName="NomTipo" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="DescTipoDoc" ColumnName="DescTipoDoc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TipoSolicitud">
+            <EntityTypeMapping TypeName="BDGEDMAModel.TipoSolicitud">
+              <MappingFragment StoreEntitySet="TipoSolicitud">
+                <ScalarProperty Name="TipoSoliID" ColumnName="TipoSoliID" />
+                <ScalarProperty Name="NomTipoSoli" ColumnName="NomTipoSoli" />
+                <ScalarProperty Name="DescSoli" ColumnName="DescSoli" />
+                <ScalarProperty Name="CatTiqueteID" ColumnName="CatTiqueteID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tiquete">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Tiquete">
+              <MappingFragment StoreEntitySet="Tiquete">
+                <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="NumSeguimiento" ColumnName="NumSeguimiento" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="FechaCierre" ColumnName="FechaCierre" />
+                <ScalarProperty Name="EstTiqueteID" ColumnName="EstTiqueteID" />
+                <ScalarProperty Name="PrioridadID" ColumnName="PrioridadID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="CatTiqueteID" ColumnName="CatTiqueteID" />
+                <ScalarProperty Name="TipoSoliID" ColumnName="TipoSoliID" />
+                <ScalarProperty Name="FechaEstiResolucion" ColumnName="FechaEstiResolucion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Unidad">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Unidad">
+              <MappingFragment StoreEntitySet="Unidad">
+                <ScalarProperty Name="UnidadID" ColumnName="UnidadID" />
+                <ScalarProperty Name="NomUnidad" ColumnName="NomUnidad" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UsuarioPermiso">
+            <EntityTypeMapping TypeName="BDGEDMAModel.UsuarioPermiso">
+              <MappingFragment StoreEntitySet="UsuarioPermiso">
+                <ScalarProperty Name="UsuarioPermisoID" ColumnName="UsuarioPermisoID" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+                <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuario">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Usuario">
+              <MappingFragment StoreEntitySet="Usuario">
+                <ScalarProperty Name="CorreoMostrar" ColumnName="CorreoMostrar" />
+                <ScalarProperty Name="TipoUsuario" ColumnName="TipoUsuario" />
+                <ScalarProperty Name="TipoEntidad" ColumnName="TipoEntidad" />
+                <ScalarProperty Name="FechaUltiCamContra" ColumnName="FechaUltiCamContra" />
+                <ScalarProperty Name="RequiereCamContra" ColumnName="RequiereCamContra" />
+                <ScalarProperty Name="ContraseniaHash" ColumnName="ContraseniaHash" />
+                <ScalarProperty Name="UltimoDobleFactor" ColumnName="UltimoDobleFactor" />
+                <ScalarProperty Name="DobleFactorActivo" ColumnName="DobleFactorActivo" />
+                <ScalarProperty Name="EstadoUsuario" ColumnName="EstadoUsuario" />
+                <ScalarProperty Name="PuestoID" ColumnName="PuestoID" />
+                <ScalarProperty Name="RolID" ColumnName="RolID" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Cedula" ColumnName="Cedula" />
+                <ScalarProperty Name="NomCompleto" ColumnName="NomCompleto" />
+                <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Documento">
+            <EntityTypeMapping TypeName="BDGEDMAModel.Documento">
+              <MappingFragment StoreEntitySet="Documento">
+                <ScalarProperty Name="Archivo" ColumnName="Archivo" />
+                <ScalarProperty Name="Eliminado" ColumnName="Eliminado" />
+                <ScalarProperty Name="Editable" ColumnName="Editable" />
+                <ScalarProperty Name="MotivoRechazo" ColumnName="MotivoRechazo" />
+                <ScalarProperty Name="MotivoEliminacion" ColumnName="MotivoEliminacion" />
+                <ScalarProperty Name="CuerpoDoc" ColumnName="CuerpoDoc" />
+                <ScalarProperty Name="FechaAprobacion" ColumnName="FechaAprobacion" />
+                <ScalarProperty Name="FechaEliminacion" ColumnName="FechaEliminacion" />
+                <ScalarProperty Name="TipoDocID" ColumnName="TipoDocID" />
+                <ScalarProperty Name="Urgente" ColumnName="Urgente" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioAutorID" ColumnName="UsuarioAutorID" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="FormatoDoc" ColumnName="FormatoDoc" />
+                <ScalarProperty Name="EstadoDocID" ColumnName="EstadoDocID" />
+                <ScalarProperty Name="TituloDoc" ColumnName="TituloDoc" />
+                <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

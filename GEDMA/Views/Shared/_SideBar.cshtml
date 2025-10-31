@@ -1,0 +1,77 @@
+﻿<aside class="main-sidebar sidebar-primary elevation-4" style="height: 100% !important">
+    <!-- Brand Logo -->
+    <header>
+        <style>
+            .nav-sidebar .nav-treeview {
+                display: none;
+            }
+
+                .nav-sidebar .nav-treeview.show {
+                    display: block;
+                }
+        </style>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- Sidebar Menu -->
+        @{
+            var tipoUsuario = Session["TipoUsuario"] != null ? Session["TipoUsuario"].ToString() : null;
+            var recursosDisponibles = Session["listadoRecursos"] as List<int>;
+        }
+        <nav class="mt-2">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Home")">
+                        <i class="fa-solid fa-house me-2"></i><span class="sidebar-text">Inicio</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="@Url.Action("ListaUsuarios", "Usuario")">
+                        <i class="fa-solid fa-user me-2"></i><span class="sidebar-text">Usuarios</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Puesto")">
+                        <i class="fa-solid fa-user-tie me-2"></i><span class="sidebar-text">Puestos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Rol")">
+                        <i class="fa-solid fa-user-tie me-2"></i><span class="sidebar-text">Roles</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "TipoDocumento")">
+                        <i class="fa-solid fa-file-lines me-2"></i><span class="sidebar-text">Tipos de Documentos </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "RedactarDocumento")">
+                        <i class="fa-solid fa-file-lines me-2"></i><span class="sidebar-text">Documentos</span>
+                    </a>
+                </li>
+                @*<li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Tiquete")">
+                        <i class="fa-solid fa-ticket me-2"></i><span class="sidebar-text">Tiquetes</span>
+                    </a>
+                </li>*@
+            </ul>
+        </nav>
+        <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+</aside>
+
+<script src="~/Content/JS/Jquery/jquery-3.5.1.js"></script>
+<script>
+    $(document).ready(function () {
+        // Al hacer clic en el botón de menú (navbar)
+        $('#sidebar-toggle').on('click', function (e) {
+            e.preventDefault();
+
+            // Alterna la clase para colapsar o expandir el sidebar
+            $('body').toggleClass('sidebar-collapse');
+        });
+    });
+</script>

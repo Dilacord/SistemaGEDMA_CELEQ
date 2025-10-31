@@ -1,0 +1,50 @@
+﻿@model GEDMA.Models.Login
+@{
+    ViewBag.Title = "Iniciar sesión";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <h3 style="text-align:center">Iniciar Sesión</h3>
+
+        @using (Html.BeginForm("Login", "Autenticacion", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <div class="input-group">
+                    <div class="input-group-addon">
+                        <a href="#" id="mostrarPassword"><i class="fa fa-user" aria-hidden="true" id="iconoMostrarPass"></i></a>
+                    </div>
+                    @Html.TextBoxFor(m => m.Usuario, new { @class = "form-control", placeholder = "Usuario (cédula)" })
+                </div>
+                @Html.ValidationMessageFor(m => m.Usuario, "", new { @class = "text-danger" })
+            </div>
+            <div class="mb-3">
+                <div class="input-group">
+                    <div class="input-group-addon">
+                        <a href="#" id="pass"><i class="fa fa-lock" aria-hidden="true" id="icoPass"></i></a>
+                    </div>
+                    @Html.PasswordFor(m => m.Contrasenia, new { @class = "form-control", placeholder = "Contraseña" })
+                </div>
+                @Html.ValidationMessageFor(m => m.Contrasenia, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+
+            @*<div class="text-center mt-3">
+                <a href="#">¿Ha olvidado su contraseña?</a>
+            </div>*@
+        }
+    </div>
+</div>
+
+@section ViewSpecificJavascript {
+    @if (ViewBag.Mensaje != null)
+    {
+        <script>
+            alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
+    }
+}

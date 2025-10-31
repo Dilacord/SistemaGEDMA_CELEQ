@@ -1,0 +1,58 @@
+﻿@{
+    ViewBag.Title = "Lista de usuarios";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>Lista de usuarios</h2>
+<div class="container-fluid">
+    <div class="row">
+        <div class="row">
+            <div class="form-group col-md-12">
+                <div class="col-md-3 ml-2">
+                    <br />
+                    <p>
+                        @Html.ActionLink("Registrar", "Registrar", null, new { @class = "btn btn-success", @id = "btn-registrar-usuario" })
+                    </p>
+                </div>
+            </div>
+            <br />
+            <div class="form-group col-md-12">
+                <div class="form-horizontal col-md-12">
+                    <div id="divUsuarios"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section ViewSpecificJavascript {
+    <script src="~/Content/JS/Js-Vistas/Usuario/Listado.js"></script>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <script>
+            alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
+    }
+
+    <script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+            switch (urlSolicitado) {
+                case "urlObtenerUsuarios":
+                    url = '@Url.Action("ObtenerUsuarios", "Usuario")';
+                    break;
+                case "urlEditar":
+                    url = '@Url.Action("Editar", "Usuario", new { id = "__id__" })'
+                    break;
+                case "urlActualizarEstado":
+                    url = '@Url.Action("ActualizarEstado", "Usuario")'
+                    break;
+                case "urlListaUsuarios":
+                    url = '@Url.Action("ListaUsuarios", "Usuario")'
+                    break;
+            }
+            return url;
+        }
+    </script>
+}

@@ -1,0 +1,26 @@
+ @model GEDMA.Models.Puesto
+
+@{
+    ViewBag.Title = "Detalles del Puesto";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>Detalles del Puesto</h2>
+
+<div>
+    <dl class="dl-horizontal">
+        <dt>ID</dt>
+        <dd>@Model.PuestoID</dd>
+
+        <dt>Nombre</dt>
+        <dd>@Model.NomPuesto</dd>
+
+        <dt>Descripción</dt>
+        <dd>@Model.DescrPuesto</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Editar", "Edit", new { id = Model.PuestoID }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-default" })
+</p>

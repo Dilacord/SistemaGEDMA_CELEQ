@@ -1,0 +1,31 @@
+﻿@model GEDMA.Models.Documento
+@{
+    ViewBag.Title = "Aprobar Documento";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>¿Está seguro de aprobar este documento?</h2>
+
+<div>
+    <dl class="dl-horizontal">
+        <dt>ID</dt>
+        <dd>@Model.DocumentoID</dd>
+
+        <dt>Nombre</dt>
+        <dd>@Model.TituloDoc</dd>
+
+        <dt>Autor</dt>
+        <dd>@Model.Usuario</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm("Aprobar", "Documento", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.DocumentoID)
+    <p>
+        <input type="submit" value="Aprobar" class="btn btn-danger" />
+        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default" })
+    </p>
+}
+

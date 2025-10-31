@@ -1,0 +1,149 @@
+﻿
+@model GEDMA.Controllers.PassRenovController.CambioContraseniaViewModel
+@{
+    ViewBag.Title = "Cambiar Contraseña";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>Modificar Contraseña</h2>
+
+@using (Html.BeginForm("Cambiar", "PassRenov", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group" style="margin-bottom: 25px;">
+            @Html.Label("Contraseña Actual", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="input-container" style="display: flex; align-items: center;">
+                    @Html.PasswordFor(model => model.ContraseniaActual, new { @class = "form-control", id = "ContraseniaActual", style = "border: 1px solid #ced4da; border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" })
+                    <button type="button" class="btn btn-default toggle-password" data-target="ContraseniaActual" style="border: 1px solid #ced4da; border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; height: 38px; background-color: #f8f9fa;">
+                        <img src="@Url.Content("~/Content/Images/view.png")" alt="Ver contraseña" class="eye-icon" id="eyeIconContraseniaActual" style="width: 20px; height: 20px;" />
+                    </button>
+                </div>
+                @Html.ValidationMessageFor(model => model.ContraseniaActual, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 25px;">
+            @Html.Label("Nueva Contraseña", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="input-container" style="display: flex; align-items: center;">
+                    @Html.PasswordFor(model => model.NuevaContrasenia, new { @class = "form-control", id = "NuevaContrasenia", style = "border: 1px solid #ced4da; border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" })
+                    <button type="button" class="btn btn-default toggle-password" data-target="NuevaContrasenia" style="border: 1px solid #ced4da; border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; height: 38px; background-color: #f8f9fa;">
+                        <img src="@Url.Content("~/Content/Images/view.png")" alt="Ver contraseña" class="eye-icon" id="eyeIconNuevaContrasenia" style="width: 20px; height: 20px;" />
+                    </button>
+                </div>
+                @Html.ValidationMessageFor(model => model.NuevaContrasenia, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 30px;">
+            @Html.Label("Nueva Contraseña (Digitar de nuevo)", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="input-container" style="display: flex; align-items: center;">
+                    @Html.PasswordFor(model => model.ConfirmarContrasenia, new { @class = "form-control", id = "ConfirmarContrasenia", style = "border: 1px solid #ced4da; border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" })
+                    <button type="button" class="btn btn-default toggle-password" data-target="ConfirmarContrasenia" style="border: 1px solid #ced4da; border-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; height: 38px; background-color: #f8f9fa;">
+                        <img src="@Url.Content("~/Content/Images/view.png")" alt="Ver contraseña" class="eye-icon" id="eyeIconConfirmarContrasenia" style="width: 20px; height: 20px;" />
+                    </button>
+                </div>
+                @Html.ValidationMessageFor(model => model.ConfirmarContrasenia, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10" style="margin-top: 20px;">
+                <input type="submit" value="Cambiar Contraseña" class="btn btn-success" style="background-color: #4CAF50; color: white; padding: 10px 20px;" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Volver al inicio", "Index", "Home")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            // Función para alternar entre mostrar y ocultar contraseña
+            $('.toggle-password').click(function() {
+                var targetId = $(this).data('target');
+                var input = $('#' + targetId);
+                var eyeIcon = $('#eyeIcon' + targetId);
+
+                if (input.attr('type') === 'password') {
+                    input.attr('type', 'text');
+                    eyeIcon.attr('src', '@Url.Content("~/Content/Images/hide.png")');
+                    eyeIcon.attr('alt', 'Ocultar contraseña');
+                } else {
+                    input.attr('type', 'password');
+                    eyeIcon.attr('src', '@Url.Content("~/Content/Images/view.png")');
+                    eyeIcon.attr('alt', 'Ver contraseña');
+                }
+            });
+
+            // Validación adicional para requisitos de contraseña
+            $("form").submit(function () {
+                var nuevaContrasenia = $("#NuevaContrasenia").val();
+
+                // Validar que tenga al menos una mayúscula, una minúscula y un número
+                var tieneMayuscula = /[A-Z]/.test(nuevaContrasenia);
+                var tieneMinuscula = /[a-z]/.test(nuevaContrasenia);
+                var tieneNumero = /[0-9]/.test(nuevaContrasenia);
+
+                if (!tieneMayuscula || !tieneMinuscula || !tieneNumero) {
+                    alert("La contraseña debe contener al menos una letra mayúscula, una minúscula y un número.");
+                    return false;
+                }
+
+                return true;
+            });
+        });
+    </script>
+}
+
+<style>
+    .input-container {
+        display: flex;
+        align-items: center;
+        max-width: 100%;
+    }
+
+    .form-control {
+        border: 1px solid #ced4da;
+        border-right: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        flex: 1;
+    }
+
+    .toggle-password {
+        border: 1px solid #ced4da;
+        border-left: 0;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        height: 38px;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        cursor: pointer;
+    }
+
+        .toggle-password:hover {
+            background-color: #e9ecef;
+        }
+
+    /* Ocultar el icono nativo de mostrar contraseña en algunos navegadores */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-webkit-credentials-auto-fill-button {
+        display: none;
+    }
+</style>

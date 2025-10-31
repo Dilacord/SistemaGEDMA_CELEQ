@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Title = "Lista de documentos";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2 class="ml-2 d-flex">Lista de documentos</h2>
+<div class="container-fluid">
+    <div class="row">
+        <div class="row">
+            <div class="form-group col-md-12">
+                <div class="col-md-3 ml-2">
+                    <br />
+                    <p>
+                        @Html.ActionLink("Redactar documento", "Redactar", null, new { @class = "btn btn-success", @id = "btn-registrar-rol" })
+                    </p>
+                </div>
+                <div class="ml-2 mt-3">
+                    <button id="btn-despachar-documentos" class="btn btn-primary">Despachar</button>
+                </div>
+            </div>
+
+        </div>
+            <br />
+            <div class="form-group col-md-12">
+                <div class="form-horizontal col-md-12">
+                    <!--<div class="row mb-3">
+                        <input type="text" id="filtroTexto" placeholder="Buscar por contenido o título" class="form-control col-md-2" />
+                        <select id="filtroTipo" class="form-control col-md-2">--><!-- Opciones de tipo --><!--</select>
+                        <input type="date" id="filtroFechaDesde" class="form-control col-md-2" />
+                        <input type="date" id="filtroFechaHasta" class="form-control col-md-2" />
+                        <select id="filtroEstado" class="form-control col-md-2">--><!-- Opciones de estado --><!--</select>
+                        <button id="btnFiltrar" class="btn btn-primary col-md-2">Buscar</button>
+                    </div>-->
+                    <div id="divDocumentos"></div>
+                    @*<div class="form-group col-md-12">
+                        <div class="text-center mt-5">
+                            <button id="btn-despachar-documentos" class="btn btn-primary">Despachar</button>
+                        </div>
+
+                    </div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section ViewSpecificJavascript {
+    <script src="~/Content/JS/Js-Vistas/RedactarDocumento/Index.js"></script>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <script>
+            alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
+    }
+
+    <script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+            switch (urlSolicitado) {
+                case "urlObtenerDocumentos":
+                    url = '@Url.Action("ObtengaDocumentosPorUsuario", "RedactarDocumento")';
+                    break;
+            }
+            return url;
+        }
+    </script>
+}

@@ -1,0 +1,78 @@
+﻿@model GEDMA.Models.Usuario
+
+@{
+    ViewBag.Title = "Registrar";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h3 class="text-center mb-4" style="color: #41ADE7; font-weight:600;">Registrar Usuario</h3>
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4 register-card" style="width: 50%;">
+
+        @using (Html.BeginForm("Registrar", "Usuario", FormMethod.Post, new { @class = "needs-validation", role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Nombre completo -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nombre completo</label>
+                @Html.TextBoxFor(m => m.NomCompleto, new { @class = "form-control w-100", placeholder = "Ingrese el nombre completo" })
+                @Html.ValidationMessageFor(m => m.NomCompleto, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Cédula -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Cédula</label>
+                @Html.TextBoxFor(m => m.Cedula, new { @class = "form-control w-100", placeholder = "Ingrese la cédula" })
+                @Html.ValidationMessageFor(m => m.Cedula, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Correo -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Correo electrónico</label>
+                @Html.TextBoxFor(m => m.Correo, new { @class = "form-control w-100", placeholder = "usuario@ucr.ac.cr", type = "email" })
+                @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Teléfono -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Teléfono</label>
+                @Html.TextBoxFor(m => m.Telefono, new { @class = "form-control w-100", placeholder = "Ingrese el número de teléfono" })
+                @Html.ValidationMessageFor(m => m.Telefono, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Dirección -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Dirección</label>
+                @Html.TextBoxFor(m => m.Direccion, new { @class = "form-control w-100", placeholder = "Dirección del usuario" })
+                @Html.ValidationMessageFor(m => m.Direccion, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Rol -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Rol</label>
+                @Html.DropDownListFor(m => m.RolID,
+                    new SelectList(ViewBag.Roles, "RolID", "NombreRol"),
+                    "-- Seleccione un rol --",
+                    new { @class = "form-control w-100", @id = "roles" })
+                @Html.ValidationMessageFor(m => m.RolID, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Puesto -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Puesto</label>
+                @Html.DropDownListFor(m => m.PuestoID,
+                    new SelectList(ViewBag.Puestos, "PuestoID", "NomPuesto"),
+                    "-- Seleccione un puesto --",
+                    new { @class = "form-control w-100" })
+                @Html.ValidationMessageFor(m => m.PuestoID, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <a href="@Url.Action("ListaUsuarios", "Usuario")" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn" style="background-color: #41ADE7; color: white;">Registrar</button>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@model IEnumerable<GEDMA.Models.Usuario>
+
+@{
+    ViewBag.Title = "Administrar Usuarios";
+}
+
+<h2>Administrar Usuarios</h2>
+
+<a class="btn btn-primary mb-3" href="@Url.Action("Crear")">Crear Usuario</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nombre Completo</th>
+            <th>Cédula</th>
+            <th>Correo</th>
+            <th>Puesto</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@usuario.NomCompleto</td>
+                <td>@usuario.Cedula</td>
+                <td>@usuario.Correo</td>
+                <td>@usuario.Puesto?.Descripcion ?? "No asignado"</td>
+                <td>@usuario.Rol.NombreRol</td>
+                <td>
+                    @if (usuario.EstadoUsuario == "Activo")
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="@Url.Action("Detalles", new { id = usuario.UsuarioID })">Detalles</a>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Editar", new { id = usuario.UsuarioID })">Editar</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Eliminar", new { id = usuario.UsuarioID })"
+                       onclick="return confirm('¿Está seguro que desea eliminar este usuario?');">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

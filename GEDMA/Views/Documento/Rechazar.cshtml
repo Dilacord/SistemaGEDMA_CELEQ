@@ -1,0 +1,30 @@
+﻿@model GEDMA.Models.Documento
+@{
+    ViewBag.Title = "Rechazar Documento";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>¿Está seguro de rechazar este documento?</h2>
+
+<div>
+    <dl class="dl-horizontal">
+        <dt>ID</dt>
+        <dd>@Model.DocumentoID</dd>
+
+        <dt>Nombre</dt>
+        <dd>@Model.TituloDoc</dd>
+
+        <dt>Autor</dt>
+        <dd>@Model.Usuario</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm("Rechazar", "Documento", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.DocumentoID)
+    <p>
+        <input type="submit" value="Rechazar" class="btn btn-danger" />
+        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default" })
+    </p>
+}

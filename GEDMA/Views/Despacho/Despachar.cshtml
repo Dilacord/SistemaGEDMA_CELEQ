@@ -1,0 +1,136 @@
+﻿@{
+    ViewBag.Title = "Despachar Documento";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<style>
+    #form-despachar .form-control {
+        max-width: 100% !important;
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-8 col-lg-6">
+
+            <h2 class="text-primary">Despachar Documento</h2>
+
+            <form id="form-despachar" method="post" action="@Url.Action("Despachar", "Despacho")" class="mt-4" novalidate>
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="documentoId" name="documentoId" value="@ViewBag.DocumentoId" />
+
+                <div class="form-group">
+                    <label for="destinatarios">Destinatarios (correos separados por ;)</label>
+                    <input type="text" class="form-control" id="destinatarios" name="destinatarios" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea class="form-control" id="mensaje" name="mensaje" rows="4"></textarea>
+                </div>
+
+                <div class="form-group form-check">
+                    <input type="checkbox" class="form-check-input" id="urgente" name="urgente" />
+                    <label class="form-check-label" for="urgente">¿Urgente?</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoDespacho">Tipo de despacho</label>
+                    <select class="form-control" id="tipoDespacho" name="tipoDespacho">
+                        <option value="Aprobacion">Aprobación</option>
+                        <option value="Revision">Revisión</option>
+                        <option value="Todos">Todos</option>
+                    </select>
+                </div>
+
+                @*<div class="form-group mt-4 d-flex justify-content-center">*@
+                <div class="form-group mt-4 d-flex justify-content-center align-items-center gap-2">
+                    <button id="btn-despachar" type="submit" class="btn btn-primary">Despachar</button>
+                    <button id="btn-cancel" type="button" class="btn btn-secondary" onclick="window.location.href='@Url.Action("Index","RedactarDocumento")'">Cancelar</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section ViewSpecificJavascript {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        (function () {
+            var $form = $('#form-despachar');
+            if (!$form.length) return;
+
+            $form.on('submit', function (e) {
+                e.preventDefault();
+
+                var $btn = $('#btn-despachar');
+                $btn.prop('disabled', true);
+
+                var documentoId = $('#documentoId').val() || '';
+                var destinatarios = $('#destinatarios').val() || '';
+                var mensaje = $('#mensaje').val() || '';
+                var urgente = $('#urgente').is(':checked');
+                var tipoDespacho = $('#tipoDespacho').val() || '';
+
+                var token = $('input[name="__RequestVerificationToken"]').val();
+
+                $.ajax({
+                    url: $form.attr('action'),
+                    method: 'POST',
+                    data: {
+                        __RequestVerificationToken: token,
+                        documentoId: documentoId,
+                        destinatarios: destinatarios,
+                        mensaje: mensaje,
+                        urgente: urgente,
+                        tipoDespacho: tipoDespacho
+                    },
+                    success: function (response) {
+
+                        var ids = documentoId ? documentoId.split(';').filter(function (x) { return x && x.trim(); }) : [];
+                        var defaultText = ids.length > 1
+                            ? 'Los documentos fueron despachados correctamente.'
+                            : 'El documento fue despachado correctamente.';
+
+                        var textToShow = (response && response.mensaje) ? response.mensaje : defaultText;
+                        var icon = (response && response.success) ? 'success' : 'info';
+
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({
+                                icon: icon,
+                                title: 'Listo',
+                                text: textToShow,
+                                timer: 1200,
+                                showConfirmButton: false,
+                                willClose: function () {
+
+                                    window.location.href = '@Url.Action("Index", "RedactarDocumento")';
+                                }
+                            }).then(function () {
+
+                                window.location.href = '@Url.Action("Index", "RedactarDocumento")';
+                            });
+                        } else {
+
+                            alert(textToShow);
+                            window.location.href = '@Url.Action("Index", "RedactarDocumento")';
+                        }
+                    },
+                    error: function () {
+                        var err = 'Ocurrió un error al intentar despachar. Intenta de nuevo.';
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({ icon: 'error', title: 'Error', text: err, confirmButtonText: 'Aceptar' });
+                        } else {
+                            alert(err);
+                        }
+                    },
+                    complete: function () {
+                        $btn.prop('disabled', false);
+                    }
+                });
+            });
+        })();
+    </script>
+}

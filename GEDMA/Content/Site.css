@@ -1,0 +1,138 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/* ===== Estilo UCR ===== */
+.btn-ucr {
+    background-color: #41ADE7; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: 0.3s ease;
+}
+
+    .btn-ucr:hover {
+        background-color: #0D6EFD; /* Azul más oscuro para hover */
+        color: white;
+    }
+
+.card-ucr {
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #0033A0;
+    font-weight: 600;
+}
+
+.register-card {
+    width: 650px;
+    max-width: 95%;
+    border-radius: 12px;
+}
+
+.bg-ucr {
+    background-color: #00C0F3 !important;
+}
+
+/*sdfsdfsd*/
+
+    /* Forzar que los controles dentro del card ocupen todo el ancho del card */
+    .register-card,
+    .register-card .card-body {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        /* Inputs y selects: 100% del ancho del contenedor inmediato */
+        .register-card .form-control,
+        .register-card .form-select,
+        .register-card input,
+        .register-card textarea {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important; /* importante cuando el padre es flex */
+            display: block !important;
+            box-sizing: border-box;
+        }
+
+        /* Si estás usando .row dentro del card, evita los gutters por defecto */
+        .register-card .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .register-card .mb-3 {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+/* Controla ancho del propio card: 100% del contenedor pero con un máximo */
+.register-card {
+    width: 100%;
+    max-width: 700px; /* ajusta según prefieras */
+    margin: 0 auto;
+}
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+main.flex-grow-1 {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.login-container {
+    display: flex;
+    justify-content: center; /* Centra horizontal */
+    align-items: center; /* Centra vertical */
+    height: 84vh; /* Ocupa toda la altura de la ventana */
+    background-color: #f5f5f5; /* Color de fondo opcional */
+}
+
+.login-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-size: 1rem; /* Ajusta el tamaño a tu gusto */
+    width: 18%;
+}
+
+/*SELECTs*/
+
+.select2-custom-height {
+    height: 3.45rem !important;
+}

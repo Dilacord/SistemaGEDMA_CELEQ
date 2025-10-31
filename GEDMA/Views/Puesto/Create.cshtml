@@ -1,0 +1,44 @@
+
+
+        @model GEDMA.Models.Puesto
+
+        @{
+            ViewBag.Title = "Crear Puesto";
+            Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+        }
+
+        <h2 class="text-center mb-4">Crear Puesto</h2>
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    @using (Html.BeginForm("Create", "Puesto", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group row">
+                            @Html.LabelFor(m => m.NomPuesto, htmlAttributes: new { @class = "col-sm-4 col-form-label font-weight-bold" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(m => m.NomPuesto, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.NomPuesto, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            @Html.LabelFor(m => m.DescrPuesto, htmlAttributes: new { @class = "col-sm-4 col-form-label font-weight-bold" })
+                            <div class="col-sm-8">
+                                @Html.TextAreaFor(m => m.DescrPuesto, new { @class = "form-control", rows = 6 })
+                                @Html.ValidationMessageFor(m => m.DescrPuesto, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-sm-8 offset-sm-4">
+                                <button type="submit" class="btn btn-success">Guardar</button>
+                                @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-light ml-2" })
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>

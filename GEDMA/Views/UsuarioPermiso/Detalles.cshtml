@@ -1,0 +1,21 @@
+@model GEDMA.Models.UsuarioPermiso
+
+@{
+    ViewBag.Title = "Detalles de la Asignación";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>Detalles de la Asignación</h2>
+
+<dl class="dl-horizontal">
+    <dt>Usuario</dt>
+    <dd>@Model.Usuario.NomCompleto</dd>
+
+    <dt>Permiso</dt>
+    <dd>@Model.Permiso.NomPermiso</dd>
+</dl>
+
+<p>
+    @Html.ActionLink("Editar", "Editar", new { id = Model.UsuarioPermisoID }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+</p>

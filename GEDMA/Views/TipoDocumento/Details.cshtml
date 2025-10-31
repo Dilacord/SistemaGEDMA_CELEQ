@@ -1,0 +1,31 @@
+@model GEDMA.Models.TipoDocumento
+@{
+    ViewBag.Title = "Detalles del Tipo de Documento";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <h2>Detalles del Tipo de Documento</h2>
+
+            <div>
+                <hr />
+                <dl class="dl-horizontal">
+                    <dt>@Html.DisplayNameFor(model => model.NomTipo)</dt>
+                    <dd>@Html.DisplayFor(model => model.NomTipo)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.Activo)</dt>
+                    <dd>@(Model.Activo ? "Sí" : "No")</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.DescTipoDoc)</dt>
+                    <dd>@Html.DisplayFor(model => model.DescTipoDoc)</dd>
+                </dl>
+            </div>
+
+            <p class="text-center">
+                @Html.ActionLink("Editar", "Edit", new { id = Model.TipoDocID }, new { @class = "btn btn-warning" }) 
+                @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-default" })
+            </p>
+        </div>
+    </div>
+</div>

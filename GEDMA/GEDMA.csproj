@@ -1,0 +1,720 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4300D889-24DD-400D-90FD-779123748F10}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GEDMA</RootNamespace>
+    <AssemblyName>GEDMA</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44329</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DocumentFormat.OpenXml, Version=3.3.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.3.3.0\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.3.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.Framework.3.3.0\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=3.3.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.3.3.0\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.3.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.Framework.3.3.0\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=8.2.1.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.8.2.1\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=8.1.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.Interfaces.8.1.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenXmlPowerTools, Version=4.5.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\OpenXmlPowerTools.4.5.3.2\lib\net45\OpenXmlPowerTools.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management.Automation, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\System.Management.Automation.dll.10.0.10586.0\lib\net40\System.Management.Automation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Security.Cryptography.Xml.8.0.2\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AutenticacionController.cs" />
+    <Compile Include="Controllers\CrearDocController.cs" />
+    <Compile Include="Controllers\DespachoController.cs" />
+    <Compile Include="Controllers\DobleFactorController.cs" />
+    <Compile Include="Controllers\DocumentoController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\PermisoController.cs" />
+    <Compile Include="Controllers\PuestoController.cs" />
+    <Compile Include="Controllers\RedactarDocumentoController.cs" />
+    <Compile Include="Controllers\RolController.cs" />
+    <Compile Include="Controllers\TipoDocumentoController.cs" />
+    <Compile Include="Controllers\UsuarioController.cs" />
+    <Compile Include="Controllers\PassRenovController.cs" />
+    <Compile Include="Controllers\PermisosDocController.cs" />
+    <Compile Include="Controllers\UsuarioPermisoController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\HashHelper.cs" />
+    <Compile Include="Models\AdjuntoTiquete.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BDGEDMA.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BDGEDMA.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BDGEDMA.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BDGEDMA.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BDGEDMA.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Bitacora.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CategoriaTiquete.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CodigoDobleFactor.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ComentarioEnDocumento.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DespachoDocumento.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DestinatarioDocumento.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Documento.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DocumentoColaborador.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DocumentoFavorito.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DocumentoListado.cs" />
+    <Compile Include="Models\DocumentoPartial.cs" />
+    <Compile Include="Models\EncuestaSatisfactoria.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EstadoDocumento.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EstadoTiquete.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HistorialTiquete.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IntegracionAPI.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\IUsuarioDbContext.cs" />
+    <Compile Include="Models\LogBitacora.cs" />
+    <Compile Include="Models\Login.cs" />
+    <Compile Include="Models\Notificacion.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Permiso.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PermisoDocumento.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Prioridad.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Puesto.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RedactarDocumento.cs" />
+    <Compile Include="Models\Rol.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RolListar.cs" />
+    <Compile Include="Models\RolPermiso.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TipoDocumento.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TipoSolicitud.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tiquete.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Unidad.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Usuario.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UsuarioCambiarContraseniaViewModel.cs" />
+    <Compile Include="Models\UsuarioEditarViewModel.cs" />
+    <Compile Include="Models\UsuarioListado.cs" />
+    <Compile Include="Models\UsuarioPermiso.cs">
+      <DependentUpon>BDGEDMA.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\DobleFactorService.cs" />
+    <Compile Include="Service\PermisoDocService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Css\AdminLTE\adminlte.css" />
+    <Content Include="Content\Css\AdminLTE\adminlte.min.css" />
+    <Content Include="Content\Css\Bootstrap\bootstrap-multiselect.css" />
+    <Content Include="Content\Css\Bootstrap\bootstrap-select.css" />
+    <Content Include="Content\Css\Bootstrap\bootstrap-select.min.css" />
+    <Content Include="Content\Css\Bootstrap\bootstrap.css" />
+    <Content Include="Content\Css\Bootstrap\tempusdominus-bootstrap-4.min.css" />
+    <Content Include="Content\Css\Daterangepicker\daterangepicker.css" />
+    <Content Include="Content\Css\Dx\bootstrap.css" />
+    <Content Include="Content\Css\Dx\bootstrap.min.css" />
+    <Content Include="Content\Css\Dx\dx-diagram.css" />
+    <Content Include="Content\Css\Dx\dx-diagram.min.css" />
+    <Content Include="Content\Css\Dx\dx-gantt.css" />
+    <Content Include="Content\Css\Dx\dx-gantt.min.css" />
+    <Content Include="Content\Css\Dx\dx.carmine.compact.css" />
+    <Content Include="Content\Css\Dx\dx.carmine.css" />
+    <Content Include="Content\Css\Dx\dx.common.css" />
+    <Content Include="Content\Css\Dx\dx.contrast.compact.css" />
+    <Content Include="Content\Css\Dx\dx.contrast.css" />
+    <Content Include="Content\Css\Dx\dx.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.dark.css" />
+    <Content Include="Content\Css\Dx\dx.darkmoon.compact.css" />
+    <Content Include="Content\Css\Dx\dx.darkmoon.css" />
+    <Content Include="Content\Css\Dx\dx.darkviolet.compact.css" />
+    <Content Include="Content\Css\Dx\dx.darkviolet.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.blue.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.blue.dark.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.blue.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.blue.light.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.saas.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.saas.dark.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.saas.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.fluent.saas.light.css" />
+    <Content Include="Content\Css\Dx\dx.generic.custom-scheme.css" />
+    <Content Include="Content\Css\Dx\dx.greenmist.compact.css" />
+    <Content Include="Content\Css\Dx\dx.greenmist.css" />
+    <Content Include="Content\Css\Dx\dx.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.light.css" />
+    <Content Include="Content\Css\Dx\dx.material.blue.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.blue.dark.css" />
+    <Content Include="Content\Css\Dx\dx.material.blue.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.blue.light.css" />
+    <Content Include="Content\Css\Dx\dx.material.lime.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.lime.dark.css" />
+    <Content Include="Content\Css\Dx\dx.material.lime.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.lime.light.css" />
+    <Content Include="Content\Css\Dx\dx.material.orange.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.orange.dark.css" />
+    <Content Include="Content\Css\Dx\dx.material.orange.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.orange.light.css" />
+    <Content Include="Content\Css\Dx\dx.material.purple.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.purple.dark.css" />
+    <Content Include="Content\Css\Dx\dx.material.purple.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.purple.light.css" />
+    <Content Include="Content\Css\Dx\dx.material.teal.dark.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.teal.dark.css" />
+    <Content Include="Content\Css\Dx\dx.material.teal.light.compact.css" />
+    <Content Include="Content\Css\Dx\dx.material.teal.light.css" />
+    <Content Include="Content\Css\Dx\dx.softblue.compact.css" />
+    <Content Include="Content\Css\Dx\dx.softblue.css" />
+    <Content Include="Content\Css\fontawesome\css\all.css" />
+    <Content Include="Content\Css\fontawesome\css\all.min.css" />
+    <Content Include="Content\Css\fontawesome\css\brands.css" />
+    <Content Include="Content\Css\fontawesome\css\brands.min.css" />
+    <Content Include="Content\Css\fontawesome\css\fontawesome.css" />
+    <Content Include="Content\Css\fontawesome\css\fontawesome.min.css" />
+    <Content Include="Content\Css\fontawesome\css\regular.css" />
+    <Content Include="Content\Css\fontawesome\css\regular.min.css" />
+    <Content Include="Content\Css\fontawesome\css\solid.css" />
+    <Content Include="Content\Css\fontawesome\css\solid.min.css" />
+    <Content Include="Content\Css\fontawesome\css\svg-with-js.css" />
+    <Content Include="Content\Css\fontawesome\css\svg-with-js.min.css" />
+    <Content Include="Content\Css\fontawesome\css\v4-shims.css" />
+    <Content Include="Content\Css\fontawesome\css\v4-shims.min.css" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-brands-400.svg" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-regular-400.svg" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-solid-900.svg" />
+    <Content Include="Content\Css\Login\Login.css" />
+    <Content Include="Content\Css\Select2\select2-bootstrap-5-theme.min.css" />
+    <Content Include="Content\Css\Select2\select2.min.css" />
+    <Content Include="Content\Css\SweetAlert2\sweetalert2.css" />
+    <Content Include="Content\Images\Logo con aro.jpeg" />
+    <Content Include="Content\JS\AdminLTE\adminlte.js" />
+    <Content Include="Content\JS\AdminLTE\adminlte.min.js" />
+    <Content Include="Content\JS\Ajax\ajax-call.js" />
+    <Content Include="Content\JS\Bootstrap\bootstrap-filestyle.min.js" />
+    <Content Include="Content\JS\Bootstrap\bootstrap-multiselect.js" />
+    <Content Include="Content\JS\Bootstrap\bootstrap-select.js" />
+    <Content Include="Content\JS\Bootstrap\bootstrap-select.min.js" />
+    <Content Include="Content\JS\Bootstrap\bootstrap.bundle.js" />
+    <Content Include="Content\JS\Bootstrap\bootstrap.bundle.min.js" />
+    <Content Include="Content\JS\Bootstrap\bootstrap.js" />
+    <Content Include="Content\JS\Bootstrap\tempusdominus-bootstrap-4.min.js" />
+    <Content Include="Content\JS\Daterangepicker\daterangepicker.min.js" />
+    <Content Include="Content\JS\Dx\cldr.min.js" />
+    <Content Include="Content\JS\Dx\cldr\event.js" />
+    <Content Include="Content\JS\Dx\cldr\supplemental.js" />
+    <Content Include="Content\JS\Dx\cldr\unresolved.js" />
+    <Content Include="Content\JS\Dx\dx.all.js" />
+    <Content Include="Content\JS\Dx\globalize.min.js" />
+    <Content Include="Content\JS\Dx\globalize\currency.js" />
+    <Content Include="Content\JS\Dx\globalize\date.js" />
+    <Content Include="Content\JS\Dx\globalize\message.js" />
+    <Content Include="Content\JS\Dx\globalize\number.js" />
+    <Content Include="Content\JS\Dx\jquery-3.1.0.min.js" />
+    <Content Include="Content\JS\Dx\jquery.js" />
+    <Content Include="Content\JS\Dx\jquery.min.js" />
+    <Content Include="Content\JS\Dx\jspdf.js" />
+    <Content Include="Content\JS\Dx\jspdf.min.js" />
+    <Content Include="Content\JS\Dx\jspdf.plugin.autotable.min.js" />
+    <Content Include="Content\JS\Dx\jspdf.umd.min.js" />
+    <Content Include="Content\JS\Dx\jszip.min.js" />
+    <Content Include="Content\JS\Dx\knockout-3.4.0.js" />
+    <Content Include="Content\JS\Dx\knockout-latest.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.ar.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.ca.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.cs.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.de.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.el.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.en.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.es.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.fa.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.fi.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.fr.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.hu.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.it.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.ja.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.lt.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.lv.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.nb.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.nl.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.pl.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.pt.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.ro.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.ru.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.sl.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.sv.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.tr.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.vi.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.zh-tw.js" />
+    <Content Include="Content\JS\Dx\localization\dx.messages.zh.js" />
+    <Content Include="Content\JS\Dx\moment-with-locales.js" />
+    <Content Include="Content\JS\ExcelJS\exceljs.min.js" />
+    <Content Include="Content\JS\Jquery\jquery-3.1.1.js" />
+    <Content Include="Content\JS\Jquery\jquery-3.5.1.js" />
+    <Content Include="Content\JS\Jquery\jquery.js" />
+    <Content Include="Content\JS\Jquery\jquery.validate.js" />
+    <Content Include="Content\JS\Jquery\jquery.validate.min.js" />
+    <Content Include="Content\JS\Jquery\localization\messages_es.js" />
+    <Content Include="Content\JS\Jquery\localization\messages_es.min.js" />
+    <Content Include="Content\JS\Jquery\select2.min.js" />
+    <Content Include="Content\JS\Js-Vistas\Funciones_Globales.js" />
+    <Content Include="Content\JS\Js-Vistas\RedactarDocumento\Index.js" />
+    <Content Include="Content\JS\Js-Vistas\RedactarDocumento\Redactar.js" />
+    <Content Include="Content\JS\Js-Vistas\Rol\Administrar.js" />
+    <Content Include="Content\JS\Js-Vistas\Rol\Index.js" />
+    <Content Include="Content\JS\Js-Vistas\Usuario\Listado.js" />
+    <Content Include="Content\JS\Moment\moment-with-locales.js" />
+    <Content Include="Content\JS\Moment\moment-with-locales.min.js" />
+    <Content Include="Content\JS\Moment\moment.js" />
+    <Content Include="Content\JS\Moment\moment.min.js" />
+    <Content Include="Content\JS\Respond\respond.js" />
+    <Content Include="Content\JS\Select2\es.min.js" />
+    <Content Include="Content\JS\Select2\select2.min.js" />
+    <Content Include="Content\JS\SweetAlert2\sweetalert2.js" />
+    <Content Include="Content\JS\xlsx\xlsx.full.min.js" />
+    <Content Include="Content\Images\CerrarSesion_Icon.png" />
+    <Content Include="Content\Images\Documentos_Icon.png" />
+    <Content Include="Content\Images\Escudo_UCR.png" />
+    <Content Include="Content\Images\Home_Icon.png" />
+    <Content Include="Content\Images\Icono_CELEQ.png" />
+    <Content Include="Content\Images\Icono_Perfil.png" />
+    <Content Include="Content\Images\Tiquete_Icon.png" />
+    <Content Include="Content\Images\UCR_Letras.png" />
+    <Content Include="Content\hide.png" />
+    <Content Include="Content\Images\hide.png" />
+    <Content Include="Content\Images\view.png" />
+    <Content Include="Content\view.png" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Models\BDGEDMA.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>BDGEDMA.Context.cs</LastGenOutput>
+      <DependentUpon>BDGEDMA.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\BDGEDMA.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BDGEDMA.edmx</DependentUpon>
+      <LastGenOutput>BDGEDMA.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <EntityDeploy Include="Models\BDGEDMA.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>BDGEDMA.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\BDGEDMA.edmx.diagram">
+      <DependentUpon>BDGEDMA.edmx</DependentUpon>
+    </Content>
+    <Content Include="Content\Css\Dx\fonts\Roboto-300.ttf" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-300.woff" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-300.woff2" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-400.ttf" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-400.woff" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-400.woff2" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-500.ttf" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-500.woff" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-500.woff2" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-700.ttf" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-700.woff" />
+    <Content Include="Content\Css\Dx\fonts\Roboto-700.woff2" />
+    <Content Include="Content\Css\Dx\icons\dxicons.ttf" />
+    <Content Include="Content\Css\Dx\icons\dxicons.woff" />
+    <Content Include="Content\Css\Dx\icons\dxicons.woff2" />
+    <Content Include="Content\Css\Dx\icons\dxiconsfluent.ttf" />
+    <Content Include="Content\Css\Dx\icons\dxiconsfluent.woff" />
+    <Content Include="Content\Css\Dx\icons\dxiconsfluent.woff2" />
+    <Content Include="Content\Css\Dx\icons\dxiconsmaterial.ttf" />
+    <Content Include="Content\Css\Dx\icons\dxiconsmaterial.woff" />
+    <Content Include="Content\Css\Dx\icons\dxiconsmaterial.woff2" />
+    <Content Include="Content\Css\AdminLTE\adminlte.min.css.map" />
+    <Content Include="Content\Css\Bootstrap\bootstrap-select.css.map" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-brands-400.eot" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-brands-400.woff" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-regular-400.eot" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-regular-400.woff" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-solid-900.eot" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-solid-900.woff" />
+    <Content Include="Content\Css\fontawesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="Content\JS\Bootstrap\bootstrap-select.js.map" />
+    <Content Include="Content\JS\Bootstrap\bootstrap.bundle.min.js.map" />
+    <Content Include="Models\Machotes\informe_técnico_bienes.docx" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\site.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Autenticacion\Login.cshtml" />
+    <Content Include="Views\Shared\_LayoutGEDMA.cshtml" />
+    <Content Include="Views\Usuario\Registrar.cshtml" />
+    <Content Include="Views\Usuario\ListaUsuarios.cshtml" />
+    <Content Include="Views\Usuario\Editar.cshtml" />
+    <Content Include="Views\PassRenov\Cambiar.cshtml" />
+    <Content Include="Views\PassRenov\Confirmacion.cshtml" />
+    <Content Include="Views\Permiso\Crear.cshtml" />
+    <Content Include="Views\Permiso\Detalles.cshtml" />
+    <Content Include="Views\Permiso\Editar.cshtml" />
+    <Content Include="Views\Permiso\Eliminar.cshtml" />
+    <Content Include="Views\Permiso\Index.cshtml" />
+    <Content Include="Views\Puesto\Create.cshtml" />
+    <Content Include="Views\Puesto\Delete.cshtml" />
+    <Content Include="Views\Puesto\Details.cshtml" />
+    <Content Include="Views\Puesto\Edit.cshtml" />
+    <Content Include="Views\Puesto\Index.cshtml" />
+    <Content Include="Views\UsuarioPermiso\Crear.cshtml" />
+    <Content Include="Views\UsuarioPermiso\Detalles.cshtml" />
+    <Content Include="Views\UsuarioPermiso\Editar.cshtml" />
+    <Content Include="Views\UsuarioPermiso\Eliminar.cshtml" />
+    <Content Include="Views\UsuarioPermiso\Index.cshtml" />
+    <Content Include="Views\Documento\Create.cshtml" />
+    <Content Include="Views\Shared\_NavBar.cshtml" />
+    <Content Include="Views\Shared\_SideBar.cshtml" />
+    <Content Include="Views\Rol\Index.cshtml" />
+    <Content Include="Views\Rol\Administrar.cshtml" />
+    <Content Include="Views\RedactarDocumento\Index.cshtml" />
+    <Content Include="Views\RedactarDocumento\Redactar.cshtml" />
+    <Content Include="Views\TipoDocumento\Index.cshtml" />
+    <Content Include="Views\TipoDocumento\Create.cshtml" />
+    <Content Include="Views\TipoDocumento\Edit.cshtml" />
+    <Content Include="Views\TipoDocumento\Details.cshtml" />
+    <Content Include="Views\TipoDocumento\Delete.cshtml" />
+    <Content Include="Views\Documento\Index.cshtml" />
+    <Content Include="Views\Documento\Aprobar.cshtml" />
+    <Content Include="Views\Documento\Rechazar.cshtml" />
+    <Content Include="Views\Documento\Detalles.cshtml" />
+    <Content Include="Views\Despacho\Despachar.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\CrearDoc\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>57882</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44329/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

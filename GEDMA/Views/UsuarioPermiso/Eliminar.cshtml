@@ -1,0 +1,29 @@
+@model GEDMA.Models.UsuarioPermiso
+
+@{
+    ViewBag.Title = "Eliminar Asignación";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>Eliminar Asignación</h2>
+
+<h3>¿Está seguro que desea eliminar esta asignación?</h3>
+
+<dl class="dl-horizontal">
+    <dt>Usuario</dt>
+    <dd>@Model.Usuario.NomCompleto</dd>
+
+    <dt>Permiso</dt>
+    <dd>@Model.Permiso.NomPermiso</dd>
+</dl>
+
+@using (Html.BeginForm("Eliminar", "UsuarioPermisos", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.UsuarioPermisoID)
+
+    <div class="form-actions no-color">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+}

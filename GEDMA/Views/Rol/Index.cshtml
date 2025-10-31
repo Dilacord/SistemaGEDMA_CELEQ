@@ -1,0 +1,56 @@
+﻿@{
+    ViewBag.Title = "Lista de roles";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2 class="ml-2 d-flex">Lista de roles </h2>
+<div class="container-fluid">
+    <div class="row">
+        <div class="row">
+            <div class="form-group col-md-12">
+                <div class="col-md-3 ml-2">
+                    <br />
+                    <p>
+                        @Html.ActionLink("Agregar", "Administrar", null, new { @class = "btn btn-success", @id = "btn-registrar-rol" })
+                    </p>
+                </div>
+            </div>
+            <br />
+            <div class="form-group col-md-12">
+                <div class="form-horizontal col-md-12">
+                    <div id="divRoles"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section ViewSpecificJavascript {
+    <script src="~/Content/JS/Js-Vistas/Rol/Index.js"></script>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <script>
+            alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
+    }
+
+    <script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+            switch (urlSolicitado) {
+                case "urlObtenerRoles":
+                    url = '@Url.Action("ObtenerRoles", "Rol")';
+                    break;
+                case "urlAdministrar":
+                    url = '@Url.Action("Administrar", "Rol", new { rolID = "__id__" })'
+                    break;
+                case "urlEliminar":
+                    url = '@Url.Action("Eliminar", "Rol", new { rolID = "__id__" })'
+                    break;
+            }
+            return url;
+        }
+    </script>
+}
+

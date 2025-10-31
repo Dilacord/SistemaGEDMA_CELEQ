@@ -1,0 +1,33 @@
+@model IEnumerable<GEDMA.Models.Permiso>
+
+@{
+    ViewBag.Title = "Lista de Permisos";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>Lista de Permisos</h2>
+
+<p>
+    @Html.ActionLink("Crear nuevo permiso", "Crear", null, new { @class = "btn btn-success" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Nombre del Permiso</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.NomPermiso</td>
+            <td>@item.DescPermiso</td>
+            <td>
+                @Html.ActionLink("Detalles", "Detalles", new { id = item.PermisoID }, new { @class = "btn btn-info btn-sm" }) |
+                @Html.ActionLink("Editar", "Editar", new { id = item.PermisoID }, new { @class = "btn btn-warning btn-sm" }) |
+                @Html.ActionLink("Eliminar", "Eliminar", new { id = item.PermisoID }, new { @class = "btn btn-danger btn-sm" })
+            </td>
+        </tr>
+    }
+</table>

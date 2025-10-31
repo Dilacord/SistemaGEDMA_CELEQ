@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="BDGEDMAModelStoreContainer" CdmEntityContainer="BDGEDMAEntities">
+    <EntitySetMapping Name="AdjuntoTiquete">
+      <EntityTypeMapping TypeName="BDGEDMAModel.AdjuntoTiquete">
+        <MappingFragment StoreEntitySet="AdjuntoTiquete">
+          <ScalarProperty Name="AdjuntoID" ColumnName="AdjuntoID" />
+          <ScalarProperty Name="NomAdjunto" ColumnName="NomAdjunto" />
+          <ScalarProperty Name="TipoAdjunto" ColumnName="TipoAdjunto" />
+          <ScalarProperty Name="TamanioAdjunto" ColumnName="TamanioAdjunto" />
+          <ScalarProperty Name="RutaAdjunto" ColumnName="RutaAdjunto" />
+          <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Bitacora">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Bitacora">
+        <MappingFragment StoreEntitySet="Bitacora">
+          <ScalarProperty Name="BitacoraID" ColumnName="BitacoraID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="Modulo" ColumnName="Modulo" />
+          <ScalarProperty Name="TipoAccion" ColumnName="TipoAccion" />
+          <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+          <ScalarProperty Name="FechaHora" ColumnName="FechaHora" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CategoriaTiquete">
+      <EntityTypeMapping TypeName="BDGEDMAModel.CategoriaTiquete">
+        <MappingFragment StoreEntitySet="CategoriaTiquete">
+          <ScalarProperty Name="CatTiqueteID" ColumnName="CatTiqueteID" />
+          <ScalarProperty Name="NomCategoria" ColumnName="NomCategoria" />
+          <ScalarProperty Name="DescCategoria" ColumnName="DescCategoria" />
+          <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CodigoDobleFactor">
+      <EntityTypeMapping TypeName="BDGEDMAModel.CodigoDobleFactor">
+        <MappingFragment StoreEntitySet="CodigoDobleFactor">
+          <ScalarProperty Name="CodDobleFactID" ColumnName="CodDobleFactID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="CodigoHash" ColumnName="CodigoHash" />
+          <ScalarProperty Name="FechaEnvio" ColumnName="FechaEnvio" />
+          <ScalarProperty Name="FechaUso" ColumnName="FechaUso" />
+          <ScalarProperty Name="Usado" ColumnName="Usado" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ComentarioEnDocumento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.ComentarioEnDocumento">
+        <MappingFragment StoreEntitySet="ComentarioEnDocumento">
+          <ScalarProperty Name="ComentarioID" ColumnName="ComentarioID" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="Comentario" ColumnName="Comentario" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DespachoDocumento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.DespachoDocumento">
+        <MappingFragment StoreEntitySet="DespachoDocumento">
+          <ScalarProperty Name="DespachoDocID" ColumnName="DespachoDocID" />
+          <ScalarProperty Name="FechaDespacho" ColumnName="FechaDespacho" />
+          <ScalarProperty Name="TipoDespacho" ColumnName="TipoDespacho" />
+          <ScalarProperty Name="Urgente" ColumnName="Urgente" />
+          <ScalarProperty Name="ConfirmacionEnvio" ColumnName="ConfirmacionEnvio" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DestinatarioDocumento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.DestinatarioDocumento">
+        <MappingFragment StoreEntitySet="DestinatarioDocumento">
+          <ScalarProperty Name="DestinatarioDocID" ColumnName="DestinatarioDocID" />
+          <ScalarProperty Name="DespachoDocID" ColumnName="DespachoDocID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DocumentoColaborador">
+      <EntityTypeMapping TypeName="BDGEDMAModel.DocumentoColaborador">
+        <MappingFragment StoreEntitySet="DocumentoColaborador">
+          <ScalarProperty Name="DocColabID" ColumnName="DocColabID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+          <ScalarProperty Name="PuedeComentar" ColumnName="PuedeComentar" />
+          <ScalarProperty Name="PuedeEditar" ColumnName="PuedeEditar" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DocumentoFavorito">
+      <EntityTypeMapping TypeName="BDGEDMAModel.DocumentoFavorito">
+        <MappingFragment StoreEntitySet="DocumentoFavorito">
+          <ScalarProperty Name="DocFavoritoID" ColumnName="DocFavoritoID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+          <ScalarProperty Name="MarcadoFav" ColumnName="MarcadoFav" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EncuestaSatisfactoria">
+      <EntityTypeMapping TypeName="BDGEDMAModel.EncuestaSatisfactoria">
+        <MappingFragment StoreEntitySet="EncuestaSatisfactoria">
+          <ScalarProperty Name="EncuestaID" ColumnName="EncuestaID" />
+          <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+          <ScalarProperty Name="Puntuacion" ColumnName="Puntuacion" />
+          <ScalarProperty Name="Comentario" ColumnName="Comentario" />
+          <ScalarProperty Name="FechaRepuesta" ColumnName="FechaRepuesta" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EstadoDocumento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.EstadoDocumento">
+        <MappingFragment StoreEntitySet="EstadoDocumento">
+          <ScalarProperty Name="EstadoDocID" ColumnName="EstadoDocID" />
+          <ScalarProperty Name="NomEstado" ColumnName="NomEstado" />
+          <ScalarProperty Name="DescEstado" ColumnName="DescEstado" />
+          <ScalarProperty Name="EsFinal" ColumnName="EsFinal" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EstadoTiquete">
+      <EntityTypeMapping TypeName="BDGEDMAModel.EstadoTiquete">
+        <MappingFragment StoreEntitySet="EstadoTiquete">
+          <ScalarProperty Name="EstTiqueteID" ColumnName="EstTiqueteID" />
+          <ScalarProperty Name="NomEstado" ColumnName="NomEstado" />
+          <ScalarProperty Name="DescEstado" ColumnName="DescEstado" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HistorialTiquete">
+      <EntityTypeMapping TypeName="BDGEDMAModel.HistorialTiquete">
+        <MappingFragment StoreEntitySet="HistorialTiquete">
+          <ScalarProperty Name="HistorialTiqueteID" ColumnName="HistorialTiqueteID" />
+          <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+          <ScalarProperty Name="EstTiqueteID" ColumnName="EstTiqueteID" />
+          <ScalarProperty Name="Comentario" ColumnName="Comentario" />
+          <ScalarProperty Name="FechaCambio" ColumnName="FechaCambio" />
+          <ScalarProperty Name="HoraCambio" ColumnName="HoraCambio" />
+          <ScalarProperty Name="ResponsableID" ColumnName="ResponsableID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IntegracionAPI">
+      <EntityTypeMapping TypeName="BDGEDMAModel.IntegracionAPI">
+        <MappingFragment StoreEntitySet="IntegracionAPI">
+          <ScalarProperty Name="IntegracionID" ColumnName="IntegracionID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="TipoAPI" ColumnName="TipoAPI" />
+          <ScalarProperty Name="CedulaConsultada" ColumnName="CedulaConsultada" />
+          <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+          <ScalarProperty Name="Correo" ColumnName="Correo" />
+          <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+          <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+          <ScalarProperty Name="RespuestaAPI" ColumnName="RespuestaAPI" />
+          <ScalarProperty Name="FechaHoraConsultada" ColumnName="FechaHoraConsultada" />
+          <ScalarProperty Name="TipoPersona" ColumnName="TipoPersona" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Notificacion">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Notificacion">
+        <MappingFragment StoreEntitySet="Notificacion">
+          <ScalarProperty Name="NotificacionID" ColumnName="NotificacionID" />
+          <ScalarProperty Name="FechaEnvio" ColumnName="FechaEnvio" />
+          <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+          <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+          <ScalarProperty Name="UsuarioDestinatarioID" ColumnName="UsuarioDestinatarioID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Permiso">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Permiso">
+        <MappingFragment StoreEntitySet="Permiso">
+          <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+          <ScalarProperty Name="NomPermiso" ColumnName="NomPermiso" />
+          <ScalarProperty Name="DescPermiso" ColumnName="DescPermiso" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PermisoDocumento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.PermisoDocumento">
+        <MappingFragment StoreEntitySet="PermisoDocumento">
+          <ScalarProperty Name="PermisoDocID" ColumnName="PermisoDocID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+          <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+          <ScalarProperty Name="FechaAsignacion" ColumnName="FechaAsignacion" />
+          <ScalarProperty Name="AsignadoPor" ColumnName="AsignadoPor" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Prioridad">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Prioridad">
+        <MappingFragment StoreEntitySet="Prioridad">
+          <ScalarProperty Name="PrioridadID" ColumnName="PrioridadID" />
+          <ScalarProperty Name="NomPrioridad" ColumnName="NomPrioridad" />
+          <ScalarProperty Name="TiempoAtencionHoras" ColumnName="TiempoAtencionHoras" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Puesto">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Puesto">
+        <MappingFragment StoreEntitySet="Puesto">
+          <ScalarProperty Name="PuestoID" ColumnName="PuestoID" />
+          <ScalarProperty Name="NomPuesto" ColumnName="NomPuesto" />
+          <ScalarProperty Name="DescrPuesto" ColumnName="DescrPuesto" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Rol">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Rol">
+        <MappingFragment StoreEntitySet="Rol">
+          <ScalarProperty Name="RolID" ColumnName="RolID" />
+          <ScalarProperty Name="NombreRol" ColumnName="NombreRol" />
+          <ScalarProperty Name="DescRol" ColumnName="DescRol" />
+          <ScalarProperty Name="UnidadID" ColumnName="UnidadID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RolPermiso">
+      <EntityTypeMapping TypeName="BDGEDMAModel.RolPermiso">
+        <MappingFragment StoreEntitySet="RolPermiso">
+          <ScalarProperty Name="RolPermisoID" ColumnName="RolPermisoID" />
+          <ScalarProperty Name="RolID" ColumnName="RolID" />
+          <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TipoDocumento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.TipoDocumento">
+        <MappingFragment StoreEntitySet="TipoDocumento">
+          <ScalarProperty Name="TipoDocID" ColumnName="TipoDocID" />
+          <ScalarProperty Name="NomTipo" ColumnName="NomTipo" />
+          <ScalarProperty Name="Activo" ColumnName="Activo" />
+          <ScalarProperty Name="DescTipoDoc" ColumnName="DescTipoDoc" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TipoSolicitud">
+      <EntityTypeMapping TypeName="BDGEDMAModel.TipoSolicitud">
+        <MappingFragment StoreEntitySet="TipoSolicitud">
+          <ScalarProperty Name="TipoSoliID" ColumnName="TipoSoliID" />
+          <ScalarProperty Name="NomTipoSoli" ColumnName="NomTipoSoli" />
+          <ScalarProperty Name="DescSoli" ColumnName="DescSoli" />
+          <ScalarProperty Name="CatTiqueteID" ColumnName="CatTiqueteID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tiquete">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Tiquete">
+        <MappingFragment StoreEntitySet="Tiquete">
+          <ScalarProperty Name="TiqueteID" ColumnName="TiqueteID" />
+          <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+          <ScalarProperty Name="NumSeguimiento" ColumnName="NumSeguimiento" />
+          <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+          <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+          <ScalarProperty Name="FechaCierre" ColumnName="FechaCierre" />
+          <ScalarProperty Name="EstTiqueteID" ColumnName="EstTiqueteID" />
+          <ScalarProperty Name="PrioridadID" ColumnName="PrioridadID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="CatTiqueteID" ColumnName="CatTiqueteID" />
+          <ScalarProperty Name="TipoSoliID" ColumnName="TipoSoliID" />
+          <ScalarProperty Name="FechaEstiResolucion" ColumnName="FechaEstiResolucion" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Unidad">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Unidad">
+        <MappingFragment StoreEntitySet="Unidad">
+          <ScalarProperty Name="UnidadID" ColumnName="UnidadID" />
+          <ScalarProperty Name="NomUnidad" ColumnName="NomUnidad" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UsuarioPermiso">
+      <EntityTypeMapping TypeName="BDGEDMAModel.UsuarioPermiso">
+        <MappingFragment StoreEntitySet="UsuarioPermiso">
+          <ScalarProperty Name="UsuarioPermisoID" ColumnName="UsuarioPermisoID" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+          <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Usuario">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Usuario">
+        <MappingFragment StoreEntitySet="Usuario">
+          <ScalarProperty Name="CorreoMostrar" ColumnName="CorreoMostrar" />
+          <ScalarProperty Name="TipoUsuario" ColumnName="TipoUsuario" />
+          <ScalarProperty Name="TipoEntidad" ColumnName="TipoEntidad" />
+          <ScalarProperty Name="FechaUltiCamContra" ColumnName="FechaUltiCamContra" />
+          <ScalarProperty Name="RequiereCamContra" ColumnName="RequiereCamContra" />
+          <ScalarProperty Name="ContraseniaHash" ColumnName="ContraseniaHash" />
+          <ScalarProperty Name="UltimoDobleFactor" ColumnName="UltimoDobleFactor" />
+          <ScalarProperty Name="DobleFactorActivo" ColumnName="DobleFactorActivo" />
+          <ScalarProperty Name="EstadoUsuario" ColumnName="EstadoUsuario" />
+          <ScalarProperty Name="PuestoID" ColumnName="PuestoID" />
+          <ScalarProperty Name="RolID" ColumnName="RolID" />
+          <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+          <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+          <ScalarProperty Name="Correo" ColumnName="Correo" />
+          <ScalarProperty Name="Cedula" ColumnName="Cedula" />
+          <ScalarProperty Name="NomCompleto" ColumnName="NomCompleto" />
+          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Documento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.Documento">
+        <MappingFragment StoreEntitySet="Documento">
+          <ScalarProperty Name="Archivo" ColumnName="Archivo" />
+          <ScalarProperty Name="Eliminado" ColumnName="Eliminado" />
+          <ScalarProperty Name="Editable" ColumnName="Editable" />
+          <ScalarProperty Name="MotivoRechazo" ColumnName="MotivoRechazo" />
+          <ScalarProperty Name="MotivoEliminacion" ColumnName="MotivoEliminacion" />
+          <ScalarProperty Name="CuerpoDoc" ColumnName="CuerpoDoc" />
+          <ScalarProperty Name="FechaAprobacion" ColumnName="FechaAprobacion" />
+          <ScalarProperty Name="FechaEliminacion" ColumnName="FechaEliminacion" />
+          <ScalarProperty Name="TipoDocID" ColumnName="TipoDocID" />
+          <ScalarProperty Name="Urgente" ColumnName="Urgente" />
+          <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+          <ScalarProperty Name="UsuarioAutorID" ColumnName="UsuarioAutorID" />
+          <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+          <ScalarProperty Name="FormatoDoc" ColumnName="FormatoDoc" />
+          <ScalarProperty Name="EstadoDocID" ColumnName="EstadoDocID" />
+          <ScalarProperty Name="TituloDoc" ColumnName="TituloDoc" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
