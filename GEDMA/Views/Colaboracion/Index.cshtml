@@ -1,0 +1,50 @@
+@model List<GEDMA.Models.Documento>
+@{
+    ViewBag.Title = "Documentos para colaborar";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+<h2 class="ml-2">Documentos para colaborar</h2>
+<p class="ml-2 text-muted">
+    Solo puedes colaborar en documentos en borrador donde tienes permiso asignado.
+</p>
+<div class="container-fluid">
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info ml-2">
+            No tienes documentos en borrador asignados para colaborar.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover ml-2">
+            <thead class="thead-light">
+                <tr>
+                    <th>Título</th>
+                    <th>Formato</th>
+                    <th>Fecha creación</th>
+                    <th>Estado</th>
+                    <th style="width:120px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var doc in Model)
+                {
+                    <tr>
+                        <td>@doc.TituloDoc</td>
+                        <td>@doc.FormatoDoc</td>
+                        <td>@(doc.FechaCreacion != null ? doc.FechaCreacion.ToString("dd/MM/yyyy") : "")</td>
+                        <td>
+                            <span class="badge badge-warning">Borrador</span>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Colaborar", "Colaboracion", new { id = doc.DocumentoID })"
+                               class="btn btn-sm btn-info">
+                                Colaborar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

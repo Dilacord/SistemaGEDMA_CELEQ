@@ -1,10 +1,8 @@
 ﻿using GEDMA.Models;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Data.Entity;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.UI.WebControls;
 
@@ -12,17 +10,16 @@ namespace GEDMA.Controllers
 {
     public class RolController : Controller
     {
-        private readonly BDGEDMAEntities _db = new BDGEDMAEntities();
-        //private IUsuarioDbContext _db;
+        private IUsuarioDbContext _db;
 
-        //// Constructor por defecto (para uso normal en la app)
-        //public RolController() : this(new BDGEDMAEntities()) { }
+        // Constructor por defecto (para uso normal en la app)
+        public RolController() : this(new BDGEDMAEntities()) { }
 
-        //// Constructor para pruebas unitarias (recibe el contexto simulado)
-        //public RolController(IUsuarioDbContext db)
-        //{
-        //    _db = db;
-        //}
+        // Constructor para pruebas unitarias (recibe el contexto simulado)
+        public RolController(IUsuarioDbContext db)
+        {
+            _db = db;
+        }
 
 
         public ActionResult Index()

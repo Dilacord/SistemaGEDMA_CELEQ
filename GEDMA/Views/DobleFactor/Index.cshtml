@@ -1,0 +1,46 @@
+﻿@model GEDMA.Models.DobleFactor
+
+@{
+    ViewBag.Title = "2FA";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h3 style="text-align:center">Código de autenticación</h3>
+
+        @using (Html.BeginForm("Index", "DobleFactor", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3 text-center">
+
+                @Html.TextBoxFor(m => m.FA, new {@class = "form-control text-center", placeholder = "XXXXXX", maxlength = "6", inputmode = "numeric", pattern = "[0-9]*", style = "font-size:22px; letter-spacing:6px; width:180px; margin:auto;" })
+
+                @Html.ValidationMessageFor(m => m.FA, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="mb-3 text-center">
+                <button id="btnEnviar" type="submit" name="accion" value="enviar" class="btn btn-primary" style="width:120px;">Enviar código</button>
+            </div>
+
+            <div class="mb-3 text-center">
+                <button type="submit" name="accion" value="verificar" class="btn btn-success" style="width:120px;">Verificar</button>
+            </div>
+
+        }
+
+    </div>
+
+</div>
+    @section ViewSpecificJavascript {
+        @if (TempData["Mensaje"] != null)
+        {
+            <script>
+            alertas_mensajes_sweet("@Html.Raw(TempData["Mensaje"])", "alert", "@Html.Raw(TempData["Tipo"])");
+            </script>
+        }
+    }

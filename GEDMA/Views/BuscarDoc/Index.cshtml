@@ -1,0 +1,254 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Búsqueda de Documentos</h2>
+
+<div id="buscar-doc-form" style="display:flex;gap:8px;align-items:center;">
+    <div style="flex:1;display:flex;gap:8px;align-items:center;">
+        <label for="q" style="white-space:nowrap;">Buscar:</label>
+        <input type="text" id="q" name="q" style="width:100%;" placeholder="Ej: contrato, informe, tipo:Contrato" />
+    </div>
+
+    <div>
+        <label for="searchMode">Buscar por:</label>
+        <select id="searchMode" name="searchMode">
+            <option value="auto">Automático (texto / tipo:Nombre)</option>
+            <option value="nombre">Nombre de archivo</option>
+            <option value="tipo">Tipo de documento</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="tipoId">Tipo:</label>
+        <select id="tipoId" name="tipoId">
+            <option value="0">-- Todos --</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="sort">Ordenar por:</label>
+        <select id="sort" name="sort">
+            <option value="date">Fecha</option>
+            <option value="relevance">Relevancia</option>
+        </select>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;">
+        <button id="btnBuscar">Buscar</button>
+        <label style="font-size:0.8em;margin-top:4px;"><input type="checkbox" id="infiniteScroll" /> Scroll infinito</label>
+    </div>
+</div>
+
+<div id="resultados-info" style="margin-top:10px;">
+    <span id="totalCount"></span>
+</div>
+
+<div id="resultados" style="margin-top:10px;"></div>
+
+<div id="paginacion" style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+    <button id="prevPage" disabled>Anterior</button>
+    <span id="pageInfo">Página 1</span>
+    <button id="nextPage" disabled>Siguiente</button>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        (function () {
+            var page = 1;
+            var pageSize = 10;
+            var totalCount = 0;
+            var loading = false;
+
+            function formatDate(dateStr) {
+                if (!dateStr) return '';
+                var d = new Date(dateStr);
+                return d.toLocaleDateString() + ' ' + d.toLocaleTimeString();
+            }
+
+            function renderResults(data, append) {
+                totalCount = data.TotalCount || 0;
+                if (!append) {
+                    $('#resultados').empty();
+                }
+
+                $('#totalCount').text('Resultados: ' + data.TotalCount);
+                $('#pageInfo').text('Página ' + data.Page + ' (Tamaño: ' + data.PageSize + ')');
+
+                if (!data.Results || data.Results.length === 0) {
+                    if (!append) $('#resultados').append('<div>No se encontraron documentos.</div>');
+                    return;
+                }
+
+                data.Results.forEach(function (item) {
+                    var card = $('<div class="doc-card" style="border:1px solid #ccc;padding:8px;margin-bottom:8px;"></div>');
+                    var title = $('<h4></h4>').text(item.Titulo || '(Sin título)');
+                    var meta = $('<div style="font-size:0.9em;color:#666;"></div>').text('Fecha: ' + formatDate(item.FechaCreacion) + ' | Tipo: ' + (item.Tipo || '-') + ' | Estado: ' + (item.Estado || '-'));
+                    var desc = $('<p></p>').text(item.DescripcionCorta || '');
+
+                    var btnVer = $('<button>Ver</button>');
+                    if (item.Permiso) {
+                        btnVer.on('click', function () {
+                            window.location.href = '/Documento/Details/' + item.DocumentoID;
+                        });
+                    } else {
+                        btnVer.prop('disabled', true);
+                        btnVer.attr('title', 'No tienes permiso para más acciones sobre este documento');
+                    }
+
+                    card.append(title).append(meta).append(desc).append(btnVer);
+                    $('#resultados').append(card);
+                });
+
+                // Paginación botones
+                $('#prevPage').prop('disabled', data.Page <= 1);
+                var maxPage = Math.ceil((data.TotalCount || 0) / data.PageSize);
+                $('#nextPage').prop('disabled', data.Page >= Math.max(1, maxPage));
+            }
+
+            function parseQuery(q) {
+                if (!q) return { texto: '', nombreArchivo: '', tipoName: null };
+                var tipoName = null;
+                var texto = q.trim();
+                var match = texto.match(/tipo:\s*([^,;]+)/i);
+                if (match) {
+                    tipoName = match[1].trim();
+                    texto = texto.replace(match[0], '').trim();
+                }
+                return { texto: texto, nombreArchivo: texto, tipoName: tipoName };
+            }
+
+            function findTipoIdByName(name) {
+                if (!name) return 0;
+                var found = $('#tipoId option').filter(function () {
+                    return $(this).text().toLowerCase() === name.toLowerCase();
+                }).first();
+                return found.length ? parseInt(found.val() || 0) : 0;
+            }
+
+            function buildPayload(reset) {
+                var q = $('#q').val();
+                var parsed = parseQuery(q);
+                var mode = $('#searchMode').val();
+                var tipoId = 0;
+                var texto = '';
+                var nombreArchivo = '';
+
+                if (mode === 'tipo') {
+                    tipoId = parseInt($('#tipoId').val() || 0);
+                } else if (mode === 'nombre') {
+                    texto = '';
+                    nombreArchivo = parsed.texto;
+                } else { // auto
+                    if (parsed.tipoName) {
+                        tipoId = findTipoIdByName(parsed.tipoName);
+                    }
+                    texto = parsed.texto;
+                    nombreArchivo = parsed.nombreArchivo;
+                }
+
+                return {
+                    texto: texto || null,
+                    nombreArchivo: nombreArchivo || null,
+                    tipoId: tipoId || 0,
+                    page: page,
+                    pageSize: pageSize,
+                    sort: $('#sort').val() || 'date'
+                };
+            }
+
+            function doSearch(reset, append) {
+                if (loading) return;
+                if (reset) page = 1;
+                loading = true;
+                var payload = buildPayload(reset);
+
+                $.ajax({
+                    url: '/BuscarDoc/ConsultarDocumentos',
+                    method: 'POST',
+                    data: payload,
+                    success: function (res) {
+                        renderResults(res, !!append);
+                    },
+                    error: function (xhr) {
+                        console.error('Error en la búsqueda', xhr);
+                        if (!append) $('#resultados').empty().append('<div>Error al buscar documentos.</div>');
+                    },
+                    complete: function () { loading = false; }
+                });
+            }
+
+            // Eventos
+            $('#btnBuscar').on('click', function (e) {
+                e.preventDefault();
+                var infinite = $('#infiniteScroll').is(':checked');
+                page = 1;
+                doSearch(true, false);
+                if (infinite) {
+                    // nothing extra here; scroll handler below will load more
+                }
+            });
+
+            $('#q').on('keypress', function (e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    $('#btnBuscar').trigger('click');
+                }
+            });
+
+            $('#prevPage').on('click', function () {
+                if (page > 1) {
+                    page--;
+                    doSearch(false, false);
+                }
+            });
+
+            $('#nextPage').on('click', function () {
+                page++;
+                doSearch(false, false);
+            });
+
+            // Infinite scroll behavior
+            $(window).on('scroll', function () {
+                if (!$('#infiniteScroll').is(':checked')) return;
+                if (loading) return;
+                var scrollTop = $(window).scrollTop();
+                var windowHeight = $(window).height();
+                var docHeight = $(document).height();
+                if (scrollTop + windowHeight >= docHeight - 200) {
+                    var maxPage = Math.ceil((totalCount || 0) / pageSize);
+                    if (page < maxPage) {
+                        page++;
+                        doSearch(false, true);
+                    }
+                }
+            });
+
+            // Carga inicial: poblar tipos mínimos desde el servidor
+            function loadTipos() {
+                $.ajax({
+                    url: '/TipoDocumento/GetTipos',
+                    method: 'GET',
+                    success: function (res) {
+                        if (Array.isArray(res)) {
+                            res.forEach(function (t) {
+                                $('#tipoId').append($('<option>').val(t.TipoDocID || t.Id || 0).text(t.NomTipo || t.Nombre || t.Text || '--'));
+                            });
+                        }
+                    },
+                    error: function () {
+                        // silencioso
+                    }
+                });
+            }
+
+            loadTipos();
+
+            // Auto-search inicial si hay texto en la barra
+            if ($('#q').val()) {
+                doSearch(true, false);
+            }
+        })();
+    </script>
+}

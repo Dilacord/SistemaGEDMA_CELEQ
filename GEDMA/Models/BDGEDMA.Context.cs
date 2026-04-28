@@ -28,6 +28,20 @@ namespace GEDMA.Models
         IDbSet<Usuario> IUsuarioDbContext.Usuario => this.Usuario;
         IDbSet<Rol> IUsuarioDbContext.Rol => this.Rol;
         IDbSet<Puesto> IUsuarioDbContext.Puesto => this.Puesto;
+        IDbSet<Documento> IUsuarioDbContext.Documento => this.Documento;
+        IDbSet<DocumentosAsignados> IUsuarioDbContext.DocumentosAsignados => this.DocumentosAsignados;
+        IDbSet<Permiso> IUsuarioDbContext.Permiso => this.Permiso;
+        IDbSet<RolPermiso> IUsuarioDbContext.RolPermiso => this.RolPermiso;
+        IDbSet<PuestoRol> IUsuarioDbContext.PuestoRol => this.PuestoRol;
+        IDbSet<EstadoDocumento> IUsuarioDbContext.EstadoDocumento => this.EstadoDocumento;
+        IDbSet<TipoDocumento> IUsuarioDbContext.TipoDocumento => this.TipoDocumento;
+        IDbSet<DocumentoColaborador> IUsuarioDbContext.DocumentoColaborador => this.DocumentoColaborador;
+        IDbSet<Bitacora> IUsuarioDbContext.Bitacora => this.Bitacora;
+        IDbSet<DespachoDocumento> IUsuarioDbContext.DespachoDocumento => this.DespachoDocumento;
+        IDbSet<DestinatarioDocumento> IUsuarioDbContext.DestinatarioDocumento => this.DestinatarioDocumento;
+        IDbSet<Unidad> IUsuarioDbContext.Unidad => this.Unidad;
+        IDbSet<UsuarioPermiso> IUsuarioDbContext.UsuarioPermiso => this.UsuarioPermiso;
+        IDbSet<PermisoDocumento> IUsuarioDbContext.PermisoDocumento => this.PermisoDocumento;
 
         int IUsuarioDbContext.SaveChanges() => base.SaveChanges();
         DbEntityEntry IUsuarioDbContext.Entry(object entity) => base.Entry(entity);
@@ -51,7 +65,6 @@ namespace GEDMA.Models
         public DbSet<IntegracionAPI> IntegracionAPI { get; set; }
         public DbSet<Notificacion> Notificacion { get; set; }
         public DbSet<Permiso> Permiso { get; set; }
-        public DbSet<PermisoDocumento> PermisoDocumento { get; set; }
         public DbSet<Prioridad> Prioridad { get; set; }
         public DbSet<Puesto> Puesto { get; set; }
         public DbSet<Rol> Rol { get; set; }
@@ -63,5 +76,8 @@ namespace GEDMA.Models
         public DbSet<UsuarioPermiso> UsuarioPermiso { get; set; }
         public DbSet<Usuario> Usuario { get; set; }
         public DbSet<Documento> Documento { get; set; }
+        public DbSet<PuestoRol> PuestoRol { get; set; }
+        public DbSet<DocumentosAsignados> DocumentosAsignados { get; set; }
+        public DbSet<PermisoDocumento> PermisoDocumento { get; set; }
     }
 }

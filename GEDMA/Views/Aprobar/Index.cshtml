@@ -1,0 +1,80 @@
+@{
+    ViewBag.Title = "Aprobar documentos";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2 class="ml-2 d-flex">Aprobación de documentos</h2>
+
+<div class="container-fluid">
+    <div class="row">
+        <input type="hidden" id="idDocumento" />
+    </div>
+
+    <div class="row">
+        <div class="form-group col-md-12">
+
+
+            <div class="col-12 mt-4">
+                @Html.Partial("~/Views/Shared/_BuscarDocBar.cshtml")
+            </div>
+
+        </div>
+    </div>
+
+    <br />
+
+    <div class="form-group col-md-12">
+        <div class="form-horizontal col-md-12">
+
+            <div id="buscar-resultados-info" style="margin-top:10px;font-weight:bold;"></div>
+            <div id="buscar-resultados" style="margin-top:10px;"></div>
+
+            <div id="divDocumentos"></div>
+
+        </div>
+    </div>
+</div>
+
+@section ViewSpecificJavascript {
+
+    <script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+
+            switch (urlSolicitado) {
+
+                case 'urlObtenerDocumentos':
+                    url = '@Url.Action("ObtenerDocumentos", "Aprobar")';
+                    break;
+                case 'urlAprobarDocumento':
+                    url = '@Url.Action("AprobarDoc", "Aprobar", new { documentoID = "__id__" })';
+                    break;
+
+                case 'urlIndex':
+                    url = '@Url.Action("Index", "Aprobar")';
+                    break;
+
+                default:
+                    url = '';
+                    break;
+            }
+
+            return url;
+        }
+    </script>
+
+    <script>
+        var usuarioActualId = @((Session["Usuario"] != null)
+            ? ((GEDMA.Models.Usuario)Session["Usuario"]).UsuarioID
+            : 0);
+    </script>
+
+    <script src="~/Content/JS/Js-Vistas/Aprobar/Index.js"></script>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <script>
+            alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
+    }
+}

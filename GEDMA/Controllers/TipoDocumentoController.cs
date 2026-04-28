@@ -1,40 +1,34 @@
-﻿using System.Data;
+﻿using GEDMA.Models;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
-using GEDMA.Models;
 
 namespace GEDMA.Controllers
 {
     public class TipoDocumentoController : Controller
     {
-        private BDGEDMAEntities db = new BDGEDMAEntities();
+        private IUsuarioDbContext db;
+
+        // Constructor por defecto (para uso normal en la app)
+        public TipoDocumentoController() : this(new BDGEDMAEntities()) { }
+
+        // Constructor para pruebas unitarias (recibe el contexto simulado)
+        public TipoDocumentoController(IUsuarioDbContext context)
+        {
+            db = context;
+        }
 
         // GET: TipoDocumento
         public ActionResult Index()
         {
-            // Muestra todos los tipos de documento
+            ViewBag.Mensaje = TempData["Mensaje"];
+            ViewBag.Tipo = TempData["Tipo"];
             var tipos = db.TipoDocumento.ToList();
             return View(tipos);
         }
 
-        // GET: TipoDocumento/Details/5
-        public ActionResult Details(int? id)
-        {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            TipoDocumento tipoDocumento = db.TipoDocumento.Find(id);
-            if (tipoDocumento == null)
-            {
-                return HttpNotFound();
-            }
-
-            return View(tipoDocumento);
-        }
 
         // GET: TipoDocumento/Create
         public ActionResult Create()
@@ -51,7 +45,8 @@ namespace GEDMA.Controllers
             {
                 db.TipoDocumento.Add(tipoDocumento);
                 db.SaveChanges();
-                TempData["Mensaje"] = "✅ Tipo de documento agregado correctamente.";
+                TempData["Mensaje"] = "Tipo de documento agregado correctamente.";
+                TempData["Tipo"] = "success";
                 return RedirectToAction("Index");
             }
 
@@ -84,40 +79,41 @@ namespace GEDMA.Controllers
             {
                 db.Entry(tipoDocumento).State = EntityState.Modified;
                 db.SaveChanges();
-                TempData["Mensaje"] = "✏️ Tipo de documento actualizado correctamente.";
+                TempData["Mensaje"] = "Tipo de documento actualizado correctamente.";
+                TempData["Tipo"] = "success";
                 return RedirectToAction("Index");
             }
 
             return View(tipoDocumento);
         }
 
-        // GET: TipoDocumento/Delete/5
-        public ActionResult Delete(int? id)
+        public ActionResult Eliminar(int idTipoDoc)
         {
-            if (id == null)
+            try
             {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                if (!db.Documento.ToList().Any(documento => documento.TipoDocID == idTipoDoc))
+                {
+
+                    TipoDocumento tipoDocumento = db.TipoDocumento.First(t => t.TipoDocID == idTipoDoc);
+                    db.TipoDocumento.Remove(tipoDocumento);
+                    db.SaveChanges();
+
+                    TempData["Mensaje"] = "Tipo de documento eliminado correctamente.";
+                    TempData["Tipo"] = "success";
+                }
+                else
+                {
+                    TempData["Mensaje"] = "El tipo de documento no puede ser eliminado debido a que es usado como categoría en un documento.";
+                    TempData["Tipo"] = "warning";
+                }
+            }
+            catch
+            {
+                TempData["Mensaje"] = "Algo salió mal, inténtelo nuevamente.";
+                TempData["Tipo"] = "warning";
             }
 
-            TipoDocumento tipoDocumento = db.TipoDocumento.Find(id);
-            if (tipoDocumento == null)
-            {
-                return HttpNotFound();
-            }
-
-            return View(tipoDocumento);
-        }
-
-        // POST: TipoDocumento/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
-        {
-            TipoDocumento tipoDocumento = db.TipoDocumento.Find(id);
-            db.TipoDocumento.Remove(tipoDocumento);
-            db.SaveChanges();
-            TempData["Mensaje"] = "🗑️ Tipo de documento eliminado correctamente.";
-            return RedirectToAction("Index");
+            return this.RedirectToAction("Index", "TipoDocumento");
         }
 
         protected override void Dispose(bool disposing)
@@ -127,6 +123,33 @@ namespace GEDMA.Controllers
                 db.Dispose();
             }
             base.Dispose(disposing);
+        }
+
+        [HttpPost]
+        public JsonResult ObtenerTipoDocumentos()
+        {
+            try
+            {
+                List<TipoDocumentoListar> tipoDocumentoListar = new List<TipoDocumentoListar>();
+                List<TipoDocumento> tipoDocumentos = db.TipoDocumento.OrderBy(tipoDocumento => tipoDocumento.NomTipo).ToList();
+
+                foreach (TipoDocumento tipoDocumento in tipoDocumentos)
+                {
+                    tipoDocumentoListar.Add(new TipoDocumentoListar()
+                    {
+                        idTipoDoc = tipoDocumento.TipoDocID,
+                        nomTipoDocumento = tipoDocumento.NomTipo,
+                        descTipoDocumento = tipoDocumento.DescTipoDoc,
+                        activo = tipoDocumento.Activo ? "Sí" : "No"
+                    });
+                }
+
+                return Json(tipoDocumentoListar, JsonRequestBehavior.AllowGet);
+            }
+            catch
+            {
+                return Json(new List<TipoDocumentoListar>(), JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }

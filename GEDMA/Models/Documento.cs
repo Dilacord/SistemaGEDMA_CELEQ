@@ -21,7 +21,7 @@ namespace GEDMA.Models
             this.DestinatarioDocumento = new HashSet<DestinatarioDocumento>();
             this.DocumentoColaborador = new HashSet<DocumentoColaborador>();
             this.DocumentoFavorito = new HashSet<DocumentoFavorito>();
-            this.PermisoDocumento = new HashSet<PermisoDocumento>();
+            this.DocumentosAsignados = new HashSet<DocumentosAsignados>();
         }
     
         public int DocumentoID { get; set; }
@@ -48,8 +48,8 @@ namespace GEDMA.Models
         public virtual ICollection<DocumentoColaborador> DocumentoColaborador { get; set; }
         public virtual ICollection<DocumentoFavorito> DocumentoFavorito { get; set; }
         public virtual EstadoDocumento EstadoDocumento { get; set; }
-        public virtual ICollection<PermisoDocumento> PermisoDocumento { get; set; }
         public virtual TipoDocumento TipoDocumento { get; set; }
         public virtual Usuario Usuario { get; set; }
+        public virtual ICollection<DocumentosAsignados> DocumentosAsignados { get; set; }
     }
 }

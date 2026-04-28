@@ -1,13 +1,10 @@
 ﻿using GEDMA.Models;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
-using System.Security.Cryptography;
-using System.Text;
 using System.Web.Mvc;
 
 
@@ -57,7 +54,7 @@ namespace GEDMA.Controllers
                 //para asignar valores iniciales
                 string tempContrasenia = GenerarContraseniaTemporal();
                 NotificarCorreo(usuario.Correo.ToLower(), tempContrasenia);
-                usuario.ContraseniaHash = HashContrasenia(tempContrasenia);
+                usuario.ContraseniaHash = GEDMA.Helpers.HashHelper.GenerarSHA256(tempContrasenia);
                 usuario.RequiereCamContra = true;
                 usuario.FechaUltiCamContra = DateTime.Now;
                 usuario.DobleFactorActivo = true;
@@ -66,9 +63,10 @@ namespace GEDMA.Controllers
 
 
                 //valores iniciales por defecto (luego obligatorios)
+                //valores iniciales por defecto (luego obligatorios)
                 usuario.EstadoUsuario = "Habilitado";
-                usuario.UltimoDobleFactor = DateTime.Now;
-                usuario.TipoEntidad = "F�sica";
+                usuario.UltimoDobleFactor = System.DateTime.Now ;
+                usuario.TipoEntidad = "Física";
                 usuario.TipoUsuario = "Interno";
 
                 _db.Usuario.Add(usuario);
@@ -126,14 +124,6 @@ namespace GEDMA.Controllers
             return Guid.NewGuid().ToString().Substring(0, 8) + "!";
         }
 
-        private string HashContrasenia(string contrasenia)
-        {
-            using (var sha256 = SHA256.Create())
-            {
-                var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(contrasenia));
-                return Convert.ToBase64String(bytes);
-            }
-        }
 
         //Parte de administrar usuario HU-018
 
@@ -437,7 +427,7 @@ namespace GEDMA.Controllers
                 usuario.Cedula = model.Cedula;
                 usuario.Correo = model.Correo;
                 usuario.CorreoMostrar = model.Correo;
-                if (!string.IsNullOrEmpty(model.Contrasenia)) usuario.ContraseniaHash = model.Contrasenia;
+                if (!string.IsNullOrEmpty(model.Contrasenia)) usuario.ContraseniaHash = GEDMA.Helpers.HashHelper.GenerarSHA256(model.Contrasenia);
                 usuario.Telefono = model.Telefono;
                 usuario.Direccion = model.Direccion;
 
@@ -475,7 +465,7 @@ namespace GEDMA.Controllers
             {
                 usuario.Correo = model.Correo;
                 usuario.CorreoMostrar = model.Correo;
-                if (!string.IsNullOrEmpty(model.Contrasenia)) usuario.ContraseniaHash = model.Contrasenia;
+                if (!string.IsNullOrEmpty(model.Contrasenia)) usuario.ContraseniaHash = GEDMA.Helpers.HashHelper.GenerarSHA256(model.Contrasenia);
                 usuario.Telefono = model.Telefono;
                 usuario.Direccion = model.Direccion;
             }
@@ -552,11 +542,16 @@ namespace GEDMA.Controllers
                     return View(usuario);
                 }
 
-                usuario.EstadoUsuario = "Activo";
+                string tempContrasenia = GenerarContraseniaTemporal();
+                usuario.ContraseniaHash = GEDMA.Helpers.HashHelper.GenerarSHA256(tempContrasenia);
+                usuario.EstadoUsuario = "Habilitado";
                 usuario.FechaUltiCamContra = System.DateTime.Now;
+                usuario.RequiereCamContra = true;
 
                 _db.Usuario.Add(usuario);
                 _db.SaveChanges();
+
+                NotificarCorreo(usuario.Correo.ToLower(), tempContrasenia);
                 return RedirectToAction("Index");
             }
 

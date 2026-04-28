@@ -1,42 +1,62 @@
 ﻿@model IEnumerable<GEDMA.Models.TipoDocumento>
 @{
-    ViewBag.Title = "Tipos de Documento";
+    ViewBag.Title = "Tipos de documentos";
 }
 
-<h2>Tipos de Documento</h2>
+<h2 class="ml-2 d-flex">Tipos de documentos</h2>
 
-@if (TempData["Mensaje"] != null)
+@*@if (TempData["Mensaje"] != null)
 {
     <div class="alert alert-success">@TempData["Mensaje"]</div>
-}
+}*@
 
-<p>
-    @Html.ActionLink("➕ Agregar Nuevo Tipo", "Create", null, new { @class = "btn btn-primary" })
-</p>
+<div class="container-fluid">
+    <div class="row">
+        <div class="row">
+            <div class="form-group col-md-12">
+                <div class="col-md-3 ml-2">
+                    <br />
+                    <p>
+                        @Html.ActionLink("Agregar", "Create", null, new { @class = "btn btn-success" })
+                    </p>
+                </div>
+            </div>
+            <br />
+            <div class="form-group col-md-12">
+                <div class="form-horizontal col-md-12">
+                    <div id="divTipoDocumento"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.NomTipo)</th>
-            <th>@Html.DisplayNameFor(model => model.Activo)</th>
-            <th>@Html.DisplayNameFor(model => model.DescTipoDoc)</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.NomTipo</td>
-                <td>@(item.Activo ? "Sí" : "No")</td>
-                <td>@item.DescTipoDoc</td>
-                <td>
-                    @Html.ActionLink("✏️ Editar", "Edit", new { id = item.TipoDocID }, new { @class = "btn btn-sm btn-warning" })
-                    @Html.ActionLink("🔍 Detalles", "Details", new { id = item.TipoDocID }, new { @class = "btn btn-sm btn-info" })
-                    @Html.ActionLink("🗑️ Eliminar", "Delete", new { id = item.TipoDocID }, new { @class = "btn btn-sm btn-danger" })
-                </td>
-            </tr>
+
+@section ViewSpecificJavascript {
+    <script src="~/Content/JS/Js-Vistas/TipoDocumento/Index.js"></script>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <script>
+            alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
+    }
+
+    <script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+            switch (urlSolicitado) {
+                case "urlObtenerTipoDocumentos":
+                    url = '@Url.Action("ObtenerTipoDocumentos", "TipoDocumento")';
+                    break;
+                case "urlAdministrar":
+                    url = '@Url.Action("Edit", "TipoDocumento", new { id = "__id__" })'
+                    break;
+                case "urlEliminar":
+                    url = '@Url.Action("Eliminar", "TipoDocumento", new { idTipoDoc = "__id__" })'
+                    break;
+            }
+            return url;
         }
-    </tbody>
-</table>
-
+    </script>
+}

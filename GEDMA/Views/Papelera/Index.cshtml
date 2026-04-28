@@ -1,0 +1,71 @@
+﻿@{
+    ViewBag.Title = "Papelera de documentos";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2 class="ml-2 d-flex">
+    @*<i class="fas fa-trash-alt mr-2" style="color: #6c757d;"></i>*@
+    Papelera de documentos
+</h2>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-warning"></i>
+                <strong>Política de retención:</strong> Los documentos permanecen en la papelera por un mínimo de 5 años desde su fecha de creación.
+                Puedes restaurar documentos en cualquier momento, pero solo podrás eliminarlos definitivamente después de cumplir este período.
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="form-group col-md-12">
+            <div class="col-md-12">
+                <button id="btnVaciarPapelera" class="btn btn-danger btn-sm">
+                    <i class="fas fa-trash"></i> Vaciar papelera
+                </button>
+            </div>
+            <br/>
+            <div class="form-horizontal col-md-12">
+                <div id="divDocumentosPapelera">
+                    <div class="text-center p-5">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p>Cargando documentos...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section ViewSpecificJavascript {
+    <script src="~/Content/JS/Js-Vistas/Papelera/Index.js"></script>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <script>
+        alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
+    }
+    <script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+            switch (urlSolicitado) {
+                case 'urlObtenerDocumentosEliminados':
+                    url = '@Url.Action("ObtenerDocumentosEliminados", "Papelera")';
+                    break;
+                case 'urlRestaurarDocumento':
+                    url = '@Url.Action("RestaurarDocumento", "Papelera", new { documentoID = "__id__" })';
+                    break;
+                case 'urlEliminarDefinitivamente':
+                    url = '@Url.Action("EliminarDefinitivamente", "Papelera", new { documentoID = "__id__" })';
+                    break;
+                case 'urlVaciarPapelera':
+                    url = '@Url.Action("VaciarPapelera", "Papelera")';
+                    break;
+            }
+            return url;
+        }
+    </script>
+}

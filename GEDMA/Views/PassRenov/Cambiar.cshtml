@@ -92,13 +92,20 @@
             $("form").submit(function () {
                 var nuevaContrasenia = $("#NuevaContrasenia").val();
 
-                // Validar que tenga al menos una mayúscula, una minúscula y un número
+                // Validar longitud (8-11)
+                if (nuevaContrasenia.length < 8 || nuevaContrasenia.length > 11) {
+                    alertas_mensajes_sweet("La contraseña debe tener entre 8 y 11 caracteres.", "alert", "error");
+                    return false;
+                }
+
+                // Validar que tenga al menos una mayúscula, una minúscula, un número y un carácter especial
                 var tieneMayuscula = /[A-Z]/.test(nuevaContrasenia);
                 var tieneMinuscula = /[a-z]/.test(nuevaContrasenia);
                 var tieneNumero = /[0-9]/.test(nuevaContrasenia);
+                var tieneEspecial = /[^A-Za-z0-9]/.test(nuevaContrasenia);
 
-                if (!tieneMayuscula || !tieneMinuscula || !tieneNumero) {
-                    alert("La contraseña debe contener al menos una letra mayúscula, una minúscula y un número.");
+                if (!tieneMayuscula || !tieneMinuscula || !tieneNumero || !tieneEspecial) {
+                    alertas_mensajes_sweet("La contraseña debe contener al menos una letra mayúscula, una minúscula, un número y un carácter especial.", "alert", "error");
                     return false;
                 }
 

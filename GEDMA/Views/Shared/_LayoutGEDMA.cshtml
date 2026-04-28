@@ -30,6 +30,32 @@
         .footer-content {
             text-align: center;
         }
+
+        /* Hide DevExtreme column-filter/search icons inside the documentos grid */
+        #divDocumentos .dx-datagrid .dx-header-filter,
+        #divDocumentos .dx-datagrid .dx-filter-row,
+        #divDocumentos .dx-datagrid .dx-icon-search,
+        #divDocumentos .dx-datagrid .dx-texteditor .dx-icon-search,
+        #divDocumentos .dx-datagrid .dx-datagrid-search-panel,
+        #divDocumentos .dx-datagrid .dx-searchbox-icon,
+        #divDocumentos .dx-datagrid .dx-datagrid-headers .dx-column-indicators,
+        #divDocumentos .dx-datagrid .dx-datagrid-headers .dx-icon,
+        #divDocumentos .dx-datagrid .dx-texteditor-buttons-container,
+        #divDocumentos .dx-datagrid .dx-icon-filter,
+        #divDocumentos .dx-datagrid .dx-datagrid-headers .dx-filter-menu {
+            display: none !important;
+        }
+
+        /* Additionally hide DevExtreme header icons globally to be safe */
+        .dx-datagrid .dx-datagrid-headers .dx-icon,
+        .dx-datagrid .dx-column-indicators,
+        .dx-datagrid .dx-header-filter,
+        .dx-datagrid .dx-filter-row,
+        .dx-datagrid .dx-searchbox-icon,
+        .dx-datagrid .dx-icon-filter,
+        .dx-datagrid .dx-datagrid-search-panel {
+            display: none !important;
+        }
     </style>
 </head>
 <body class="hold-transition sidebar-mini">
@@ -51,17 +77,63 @@
         @Html.Partial("_NavBar")
         @Html.Partial("_SideBar")
         <div class="content-wrapper">
+            @* Conditionally render the search bar for Documento Index to ensure visibility on the documents list page *@
+            @{
+                var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+                var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+                if (string.Equals(currentController, "Documento", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase))
+                {
+                    @Html.Partial("~/Views/Shared/_BuscarDocBar.cshtml")
+                }
+            }
+
             @RenderBody()
             @{string anoActual = DateTime.Now.Year.ToString();}
         </div>
         <aside class="control-sidebar control-sidebar-dark">
         </aside>
         @*<footer class="main-footer" style="margin-left:0px;">
-            <div class="footer-content">
-                <strong>©@anoActual Centro de Electroquímica y Energía Química</strong>
-            </div>
-        </footer>*@
+                <div class="footer-content">
+                    <strong>©@anoActual Centro de Electroquímica y Energía Química</strong>
+                </div>
+            </footer>*@
     </div>
+
+    @Html.Partial("~/Views/Shared/_PreviewModal.cshtml")
+    <script>
+        function showPreview(id, filename, format) {
+            var url = '@Url.Action("PreviewFile","DocumentoPreview")';
+            var fullUrl = url + '/' + id;
+            if (filename) {
+                var safeName = filename.toString().replace(/[\\/\?%\*:|"<>]/g, '_').trim();
+                if (format) {
+                    var ext = format.toString().trim().toLowerCase();
+                    if (ext && ext[0] !== '.') ext = '.' + ext;
+                    if (ext && safeName.toLowerCase().indexOf(ext) !== safeName.toLowerCase().length - ext.length) {
+                        safeName += ext;
+                    }
+                }
+                safeName = safeName.replace(/\s+/g, '-');
+                fullUrl += '/' + encodeURIComponent(safeName);
+            }
+            var iframe = document.getElementById('documentPreviewIframe');
+            var download = document.getElementById('documentPreviewDownload');
+            if (iframe) iframe.src = fullUrl;
+            if (download) download.href = fullUrl;
+            var modalEl = document.getElementById('documentPreviewModal');
+            if (modalEl) {
+                try {
+                    var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                    modal.show();
+                } catch (e) {
+                    try { $(modalEl).modal('show'); } catch (ex) { window.open(fullUrl, '_blank'); }
+                }
+            } else {
+                window.open(fullUrl, '_blank');
+            }
+        }
+    </script>
 
     @Scripts.Render("~/bundles/js")
     @Scripts.Render("~/bundles/jqueryval")
@@ -73,3 +145,36 @@
     @RenderSection("scripts", required: false)
 </body>
 </html>
+
+<script>
+
+    // Función global para actualizar la papelera desde cualquier página
+window.actualizarPapelera = function() {
+    console.log('Actualizando papelera desde ventana actual');
+    $.ajax({
+        url: '@Url.Action("VerificarDocumentosEnPapelera", "Papelera")',
+        type: 'GET',
+        dataType: 'json',
+        success: function(response) {
+            if (response.tieneDocumentos) {
+                $('#papeleraMenuItem').show();
+                if (response.cantidad > 0) {
+                    $('#papeleraCount').text(response.cantidad).show();
+                }
+                console.log('Papelera visible con ' + response.cantidad + ' documentos');
+            } else {
+                $('#papeleraMenuItem').hide();
+                console.log('Papelera oculta');
+            }
+        },
+        error: function() {
+            console.log('Error al verificar papelera');
+        }
+    });
+};
+
+// También exponer la función para iframes/padres
+if (window.parent !== window) {
+    window.parent.actualizarPapelera = window.actualizarPapelera;
+}
+</script>

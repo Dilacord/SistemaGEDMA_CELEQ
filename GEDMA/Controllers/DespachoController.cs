@@ -11,7 +11,14 @@ namespace GEDMA.Controllers
 {
     public class DespachoController:Controller
     {
-        private BDGEDMAEntities db = new BDGEDMAEntities();
+        private IUsuarioDbContext db;
+
+        public DespachoController() : this(new BDGEDMAEntities()) { }
+
+        public DespachoController(IUsuarioDbContext context)
+        {
+            db = context;
+        }
 
         // Acción GET: muestra el formulario de despacho
         public ActionResult Despachar(string documentoId)

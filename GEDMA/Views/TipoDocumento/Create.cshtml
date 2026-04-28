@@ -1,9 +1,9 @@
 @model GEDMA.Models.TipoDocumento
 @{
-    ViewBag.Title = "Agregar Tipo de Documento";
+    ViewBag.Title = "Agregar tipo de documento";
 }
 
-<h2 class="text-center">Tipo de Documento</h2>
+<h2 class="text-center">Tipo de documento</h2>
 
 <div class="container">
     <div class="row">
@@ -15,7 +15,7 @@
                 <div class="form-horizontal">
                     <hr />
                     <div class="form-group">
-                        @Html.LabelFor(model => model.NomTipo, htmlAttributes: new { @class = "control-label col-md-2" })
+                        @Html.LabelFor(model => model.NomTipo, "Tipo de documento", htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.EditorFor(model => model.NomTipo, new { htmlAttributes = new { @class = "form-control" } })
                             @Html.ValidationMessageFor(model => model.NomTipo, "", new { @class = "text-danger" })

@@ -14,16 +14,14 @@ namespace GEDMA.Models
     
     public partial class PermisoDocumento
     {
-        public int PermisoDocID { get; set; }
-        public int UsuarioID { get; set; }
-        public int DocumentoID { get; set; }
-        public int PermisoID { get; set; }
-        public System.DateTime FechaAsignacion { get; set; }
-        public int AsignadoPor { get; set; }
+        public PermisoDocumento()
+        {
+            this.DocumentosAsignados = new HashSet<DocumentosAsignados>();
+        }
     
-        public virtual Permiso Permiso { get; set; }
-        public virtual Usuario Usuario { get; set; }
-        public virtual Usuario Usuario1 { get; set; }
-        public virtual Documento Documento { get; set; }
+        public int PermisoDocID { get; set; }
+        public string NombrePermisoDoc { get; set; }
+    
+        public virtual ICollection<DocumentosAsignados> DocumentosAsignados { get; set; }
     }
 }

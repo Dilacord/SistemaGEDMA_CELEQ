@@ -180,18 +180,6 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="PermisoDocumento">
-      <EntityTypeMapping TypeName="BDGEDMAModel.PermisoDocumento">
-        <MappingFragment StoreEntitySet="PermisoDocumento">
-          <ScalarProperty Name="PermisoDocID" ColumnName="PermisoDocID" />
-          <ScalarProperty Name="UsuarioID" ColumnName="UsuarioID" />
-          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
-          <ScalarProperty Name="PermisoID" ColumnName="PermisoID" />
-          <ScalarProperty Name="FechaAsignacion" ColumnName="FechaAsignacion" />
-          <ScalarProperty Name="AsignadoPor" ColumnName="AsignadoPor" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
     <EntitySetMapping Name="Prioridad">
       <EntityTypeMapping TypeName="BDGEDMAModel.Prioridad">
         <MappingFragment StoreEntitySet="Prioridad">
@@ -327,6 +315,35 @@
           <ScalarProperty Name="EstadoDocID" ColumnName="EstadoDocID" />
           <ScalarProperty Name="TituloDoc" ColumnName="TituloDoc" />
           <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PuestoRol">
+      <EntityTypeMapping TypeName="BDGEDMAModel.PuestoRol">
+        <MappingFragment StoreEntitySet="PuestoRol">
+          <ScalarProperty Name="RolID" ColumnName="RolID" />
+          <ScalarProperty Name="PuestoID" ColumnName="PuestoID" />
+          <ScalarProperty Name="PuestoRolID" ColumnName="PuestoRolID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DocumentosAsignados">
+      <EntityTypeMapping TypeName="BDGEDMAModel.DocumentosAsignados">
+        <MappingFragment StoreEntitySet="DocumentosAsignados">
+          <ScalarProperty Name="FechaAsignacion" ColumnName="FechaAsignacion" />
+          <ScalarProperty Name="PermisoDocID" ColumnName="PermisoDocID" />
+          <ScalarProperty Name="DocumentoID" ColumnName="DocumentoID" />
+          <ScalarProperty Name="UsuarioPropietarioID" ColumnName="UsuarioPropietarioID" />
+          <ScalarProperty Name="UsuarioAsignadoID" ColumnName="UsuarioAsignadoID" />
+          <ScalarProperty Name="DocAsignadosID" ColumnName="DocAsignadosID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PermisoDocumento">
+      <EntityTypeMapping TypeName="BDGEDMAModel.PermisoDocumento">
+        <MappingFragment StoreEntitySet="PermisoDocumento">
+          <ScalarProperty Name="NombrePermisoDoc" ColumnName="NombrePermisoDoc" />
+          <ScalarProperty Name="PermisoDocID" ColumnName="PermisoDocID" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>

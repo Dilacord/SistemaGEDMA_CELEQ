@@ -136,3 +136,7 @@ main.flex-grow-1 {
 .select2-custom-height {
     height: 3.45rem !important;
 }
+
+.button-group-item{
+    color: white !important
+}

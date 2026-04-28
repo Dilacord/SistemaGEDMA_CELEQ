@@ -1,34 +1,59 @@
 @model IEnumerable<GEDMA.Models.Puesto>
 
 @{
-    ViewBag.Title = "Lista de Puestos";
+    ViewBag.Title = "Lista de puestos";
     Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
 }
 
 
-<h2>Lista de Puestos</h2>
+<h2 class="ml-2 d-flex">Lista de puestos</h2>
 
-<p>
-    @Html.ActionLink("Crear Nuevo Puesto", "Create", null, new { @class = "btn btn-primary" })
-</p>
+<div class="container-fluid">
+    <div class="row">
+        <div class="row">
+            <div class="form-group col-md-12">
+                <div class="col-md-3 ml-2">
+                    <br />
+                    <p>
+                        @Html.ActionLink("Agregar", "Create", null, new { @class = "btn btn-success" })
+                    </p>
+                </div>
+            </div>
+            <br />
+            <div class="form-group col-md-12">
+                <div class="form-horizontal col-md-12">
+                    <div id="divPuestos"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-<table class="table table-bordered table-striped">
-    <tr>
-        <th>Nombre del Puesto</th>
-        <th>Descripción</th>
-        <th>Acciones</th>
-    </tr>
+@section ViewSpecificJavascript {
+    <script src="~/Content/JS/Js-Vistas/Puesto/Index.js"></script>
 
-    @foreach (var item in Model)
+    @if (ViewBag.Mensaje != null)
     {
-        <tr>
-            <td>@item.NomPuesto</td>
-            <td>@item.DescrPuesto</td>
-            <td>
-                @Html.ActionLink("Editar", "Edit", new { id = item.PuestoID }, new { @class = "btn btn-warning btn-sm" }) |
-                @Html.ActionLink("Detalles", "Details", new { id = item.PuestoID }, new { @class = "btn btn-info btn-sm" }) |
-                @Html.ActionLink("Eliminar", "Delete", new { id = item.PuestoID }, new { @class = "btn btn-danger btn-sm" })
-            </td>
-        </tr>
+        <script>
+            alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
+        </script>
     }
-</table>
+
+    <script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+            switch (urlSolicitado) {
+                case "urlObtenerPuestos":
+                    url = '@Url.Action("ObtenerPuestos", "Puesto")';
+                    break;
+                case "urlEditar":
+                    url = '@Url.Action("Edit", "Puesto", new { id = "__id__" })'
+                    break;
+                case "urlEliminar":
+                    url = '@Url.Action("Eliminar", "Puesto", new { idPuesto = "__id__" })'
+                    break;
+            }
+            return url;
+        }
+    </script>
+}

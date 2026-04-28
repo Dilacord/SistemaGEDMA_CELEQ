@@ -23,11 +23,11 @@ namespace GEDMA.Models
             this.HistorialTiquete = new HashSet<HistorialTiquete>();
             this.IntegracionAPI = new HashSet<IntegracionAPI>();
             this.Notificacion = new HashSet<Notificacion>();
-            this.PermisoDocumento = new HashSet<PermisoDocumento>();
-            this.PermisoDocumento1 = new HashSet<PermisoDocumento>();
             this.Tiquete = new HashSet<Tiquete>();
             this.UsuarioPermiso = new HashSet<UsuarioPermiso>();
             this.Documento = new HashSet<Documento>();
+            this.DocumentosAsignados = new HashSet<DocumentosAsignados>();
+            this.DocumentosAsignados1 = new HashSet<DocumentosAsignados>();
         }
     
         public int UsuarioID { get; set; }
@@ -47,7 +47,8 @@ namespace GEDMA.Models
         public string TipoEntidad { get; set; }
         public string TipoUsuario { get; set; }
         public string CorreoMostrar { get; set; }
-    
+        //public string FAHash { get; set; }
+
         public virtual ICollection<CodigoDobleFactor> CodigoDobleFactor { get; set; }
         public virtual ICollection<ComentarioEnDocumento> ComentarioEnDocumento { get; set; }
         public virtual ICollection<DocumentoColaborador> DocumentoColaborador { get; set; }
@@ -55,12 +56,12 @@ namespace GEDMA.Models
         public virtual ICollection<HistorialTiquete> HistorialTiquete { get; set; }
         public virtual ICollection<IntegracionAPI> IntegracionAPI { get; set; }
         public virtual ICollection<Notificacion> Notificacion { get; set; }
-        public virtual ICollection<PermisoDocumento> PermisoDocumento { get; set; }
-        public virtual ICollection<PermisoDocumento> PermisoDocumento1 { get; set; }
         public virtual Puesto Puesto { get; set; }
         public virtual Rol Rol { get; set; }
         public virtual ICollection<Tiquete> Tiquete { get; set; }
         public virtual ICollection<UsuarioPermiso> UsuarioPermiso { get; set; }
         public virtual ICollection<Documento> Documento { get; set; }
+        public virtual ICollection<DocumentosAsignados> DocumentosAsignados { get; set; }
+        public virtual ICollection<DocumentosAsignados> DocumentosAsignados1 { get; set; }
     }
 }

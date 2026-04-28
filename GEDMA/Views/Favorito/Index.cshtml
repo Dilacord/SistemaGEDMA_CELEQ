@@ -1,0 +1,39 @@
+@model List<GEDMA.Models.Documento>
+
+@{
+    ViewBag.Title = "Favoritos";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
+}
+
+<h2>Documentos favoritos</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">
+        No tienes documentos favoritos.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Formato</th>
+                <th>Fecha creación</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr>
+                    <td>@doc.TituloDoc</td>
+                    <td>@doc.FormatoDoc</td>
+                    <td>@(doc.FechaCreacion != null ? doc.FechaCreacion.ToString("dd/MM/yyyy") : "")</td>
+                    <td>@(doc.EstadoDocumento != null ? doc.EstadoDocumento.NomEstado : "")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

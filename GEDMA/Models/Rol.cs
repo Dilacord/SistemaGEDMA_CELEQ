@@ -18,6 +18,7 @@ namespace GEDMA.Models
         {
             this.RolPermiso = new HashSet<RolPermiso>();
             this.Usuario = new HashSet<Usuario>();
+            this.PuestoRol = new HashSet<PuestoRol>();
         }
     
         public int RolID { get; set; }
@@ -28,5 +29,6 @@ namespace GEDMA.Models
         public virtual ICollection<RolPermiso> RolPermiso { get; set; }
         public virtual Unidad Unidad { get; set; }
         public virtual ICollection<Usuario> Usuario { get; set; }
+        public virtual ICollection<PuestoRol> PuestoRol { get; set; }
     }
 }

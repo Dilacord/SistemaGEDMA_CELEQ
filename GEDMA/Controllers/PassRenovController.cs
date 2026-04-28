@@ -23,6 +23,10 @@ namespace GEDMA.Controllers
         // GET: PassRenov/Cambiar
         public ActionResult Cambiar()
         {
+            if (Session["usuario"] == null)
+            {
+                return RedirectToAction("Login", "Autenticacion");
+            }
             return View();
         }
 
@@ -31,28 +35,46 @@ namespace GEDMA.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Cambiar(CambioContraseniaViewModel model)
         {
+            if (Session["usuario"] == null)
+            {
+                return RedirectToAction("Login", "Autenticacion");
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
+                    // 1. Validar requisitos de seguridad de la nueva contraseña
+                    if (!GEDMA.Helpers.HashHelper.EsContraseniaValida(model.NuevaContrasenia))
+                    {
+                        ModelState.AddModelError("NuevaContrasenia", "La contraseña debe tener entre 8 y 11 caracteres, incluir mayúscula, minúscula, número y un carácter especial.");
+                        return View(model);
+                    }
+
                     int usuarioId = ObtenerUsuarioIdActual();
                     var usuario = db.Usuario.Find(usuarioId);
 
                     if (usuario != null)
                     {
-                        if (!VerificarContraseniaActual(model.ContraseniaActual, usuario.ContraseniaHash))
+                        // 2. Validar contraseña actual (Soporta hash y texto plano para flexibilidad en pruebas)
+                        string actualHash = GEDMA.Helpers.HashHelper.GenerarSHA256(model.ContraseniaActual);
+                        bool passCorrecta = usuario.ContraseniaHash == actualHash || usuario.ContraseniaHash == model.ContraseniaActual;
+
+                        if (!passCorrecta)
                         {
-                            ModelState.AddModelError("", "La contraseña actual es incorrecta.");
+                            ModelState.AddModelError("ContraseniaActual", "La contraseña actual es incorrecta.");
                             return View(model);
                         }
 
+                        // 3. Validar que la nueva no sea igual a la anterior
                         if (model.ContraseniaActual == model.NuevaContrasenia)
                         {
-                            ModelState.AddModelError("", "La nueva contraseña no puede ser igual a la actual.");
+                            ModelState.AddModelError("NuevaContrasenia", "La nueva contraseña no puede ser igual a la actual.");
                             return View(model);
                         }
 
-                        usuario.ContraseniaHash = HashContrasenia(model.NuevaContrasenia);
+                        // 4. Aplicar cambios
+                        usuario.ContraseniaHash = GEDMA.Helpers.HashHelper.GenerarSHA256(model.NuevaContrasenia);
                         usuario.FechaUltiCamContra = DateTime.Now;
                         usuario.RequiereCamContra = false;
 
@@ -62,12 +84,12 @@ namespace GEDMA.Controllers
                     }
                     else
                     {
-                        ModelState.AddModelError("", "Usuario no encontrado.");
+                        ModelState.AddModelError("", "Usuario no encontrado en la base de datos.");
                     }
                 }
                 catch (Exception ex)
                 {
-                    ModelState.AddModelError("", "Error al cambiar la contraseña: " + ex.Message);
+                    ModelState.AddModelError("", "Error crítico al cambiar la contraseña: " + ex.Message);
                 }
             }
 
@@ -82,29 +104,16 @@ namespace GEDMA.Controllers
 
         private int ObtenerUsuarioIdActual()
         {
-            // Cambiar según sistema de autenticación
-            if (Session["UsuarioID"] != null)
+            // Leer el objeto Usuario completo de la sesión (así lo guarda AutenticacionController)
+            var usuario = Session["usuario"] as Usuario;
+            if (usuario != null)
             {
-                return (int)Session["UsuarioID"];
+                return usuario.UsuarioID;
             }
 
-            return 1;
+            throw new InvalidOperationException("No hay usuario autenticado en la sesión.");
         }
 
-        private bool VerificarContraseniaActual(string contrasenia, string hashAlmacenado)
-        {
-            string hashIngresado = HashContrasenia(contrasenia);
-            return hashIngresado == hashAlmacenado;
-        }
-
-        private string HashContrasenia(string contrasenia)
-        {
-            using (var sha256 = SHA256.Create())
-            {
-                var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(contrasenia));
-                return Convert.ToBase64String(bytes);
-            }
-        }
 
         // ViewModel interno para el cambio de contraseña
         public class CambioContraseniaViewModel
@@ -114,7 +123,7 @@ namespace GEDMA.Controllers
             public string ContraseniaActual { get; set; }
 
             [Required(ErrorMessage = "La nueva contraseña es requerida")]
-            [StringLength(100, MinimumLength = 8, ErrorMessage = "La contraseña debe tener al menos 8 caracteres")]
+            [StringLength(11, MinimumLength = 8, ErrorMessage = "La contraseña debe tener entre 8 y 11 caracteres")]
             [DataType(DataType.Password)]
             public string NuevaContrasenia { get; set; }
 

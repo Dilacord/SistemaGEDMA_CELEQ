@@ -1,0 +1,110 @@
+@* Partial: barra de búsqueda inline para incluir en la página de listado *@
+<div id="buscar-inline" class="mb-3">
+    <div class="row">
+        <div class="col-md-10">
+            <div class="input-group input-group-lg">
+                <input type="text" id="q_inline" class="form-control form-control-lg" style="font-size:1.25rem; padding:0.75rem 1rem;" placeholder="Buscar (texto, nombre de archivo, o tipo:NombreTipo)" />
+            </div>
+        </div>
+        <div class="col-md-2 d-flex align-items-start">
+            <button id="btnBuscarInline" class="btn btn-primary btn-lg rounded-pill w-100 ms-2" style="padding:0.6rem 1rem; font-size:1.1rem;">Buscar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var page = 1;
+        var pageSize = 10;
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            var d = new Date(dateStr);
+            return d.toLocaleDateString() + ' ' + d.toLocaleTimeString();
+        }
+
+        function renderResultsInline(data) {
+            var container = $('#divDocumentos');
+            container.empty();
+
+            if (!data.Results || data.Results.length === 0) {
+                container.append('<div class="alert alert-info">No se encontraron documentos.</div>');
+                return;
+            }
+
+            var table = $('<table class="table table-striped table-hover"></table>');
+            var thead = $('<thead><tr><th></th><th>Título</th><th>Tipo</th><th>Estado</th><th>Fecha Creación</th><th>Descripción</th></tr></thead>');
+            table.append(thead);
+            var tbody = $('<tbody></tbody>');
+
+            data.Results.forEach(function (item) {
+                var tr = $('<tr></tr>');
+                var checkboxTd = $('<td><input type="checkbox" /></td>');
+                var titleTd = $('<td></td>').html('<strong><i class="fa-solid fa-file me-2 text-primary"></i>' + (item.Titulo || '(Sin título)') + '</strong>');
+                var tipoTd = $('<td></td>').text(item.Tipo || '-');
+                var estadoTd = $('<td></td>').text(item.Estado || '-');
+                var fechaTd = $('<td></td>').text(item.FechaCreacion ? new Date(item.FechaCreacion).toLocaleString() : '');
+                var descTd = $('<td></td>').text(item.DescripcionCorta || '');
+
+                tr.append(checkboxTd).append(titleTd).append(tipoTd).append(estadoTd).append(fechaTd).append(descTd);
+                tbody.append(tr);
+            });
+
+            table.append(tbody);
+            container.append(table);
+        }
+
+        function parseQuery(q) {
+            if (!q) return { texto: '', nombreArchivo: '', tipoName: null };
+            var tipoName = null;
+            var texto = q.trim();
+            var match = texto.match(/tipo:\s*([^,;]+)/i);
+            if (match) {
+                tipoName = match[1].trim();
+                texto = texto.replace(match[0], '').trim();
+            }
+            return { texto: texto, nombreArchivo: texto, tipoName: tipoName };
+        }
+
+        function doSearchInline(reset) {
+            if (reset) page = 1;
+            var q = $('#q_inline').val();
+            var parsed = parseQuery(q);
+
+            var payload = {
+                texto: parsed.texto,
+                nombreArchivo: parsed.nombreArchivo,
+                tipoId: 0,
+                page: page,
+                pageSize: pageSize,
+                sort: 'date'
+            };
+
+            $.ajax({
+                url: '/BuscarDoc/ConsultarDocumentos',
+                method: 'POST',
+                data: payload,
+                success: function (res) {
+                    renderResultsInline(res);
+                },
+                error: function (xhr) {
+                    console.error('Error en la búsqueda', xhr);
+                    $('#divDocumentos').html('<div class="alert alert-danger">Error al realizar la búsqueda.</div>');
+                }
+            });
+        }
+
+        $('#btnBuscarInline').on('click', function (e) {
+            e.preventDefault();
+            doSearchInline(true);
+        });
+
+        $('#q_inline').on('keypress', function (e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                doSearchInline(true);
+            }
+        });
+
+    })();
+</script>

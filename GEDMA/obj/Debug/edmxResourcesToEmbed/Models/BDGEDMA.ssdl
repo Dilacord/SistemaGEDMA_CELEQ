@@ -112,6 +112,17 @@
     <Property Name="DocumentoID" Type="int" Nullable="false" />
     <Property Name="MarcadoFav" Type="bit" />
   </EntityType>
+  <EntityType Name="DocumentosAsignados">
+    <Key>
+      <PropertyRef Name="DocAsignadosID" />
+    </Key>
+    <Property Name="DocAsignadosID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UsuarioAsignadoID" Type="int" Nullable="false" />
+    <Property Name="UsuarioPropietarioID" Type="int" Nullable="false" />
+    <Property Name="DocumentoID" Type="int" Nullable="false" />
+    <Property Name="PermisoDocID" Type="int" Nullable="false" />
+    <Property Name="FechaAsignacion" Type="datetime" Nullable="false" />
+  </EntityType>
   <EntityType Name="EncuestaSatisfactoria">
     <Key>
       <PropertyRef Name="EncuestaID" />
@@ -190,11 +201,7 @@
       <PropertyRef Name="PermisoDocID" />
     </Key>
     <Property Name="PermisoDocID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-    <Property Name="UsuarioID" Type="int" Nullable="false" />
-    <Property Name="DocumentoID" Type="int" Nullable="false" />
-    <Property Name="PermisoID" Type="int" Nullable="false" />
-    <Property Name="FechaAsignacion" Type="datetime" Nullable="false" />
-    <Property Name="AsignadoPor" Type="int" Nullable="false" />
+    <Property Name="NombrePermisoDoc" Type="varchar" MaxLength="30" Nullable="false" />
   </EntityType>
   <EntityType Name="Prioridad">
     <Key>
@@ -211,6 +218,14 @@
     <Property Name="PuestoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="NomPuesto" Type="varchar" MaxLength="100" Nullable="false" />
     <Property Name="DescrPuesto" Type="varchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="PuestoRol">
+    <Key>
+      <PropertyRef Name="PuestoRolID" />
+    </Key>
+    <Property Name="PuestoRolID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PuestoID" Type="int" Nullable="false" />
+    <Property Name="RolID" Type="int" Nullable="false" />
   </EntityType>
   <EntityType Name="Rol">
     <Key>
@@ -269,7 +284,7 @@
       <PropertyRef Name="UnidadID" />
     </Key>
     <Property Name="UnidadID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-    <Property Name="NomUnidad" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="NomUnidad" Type="varchar" MaxLength="150" />
   </EntityType>
   <EntityType Name="Usuario">
     <Key>
@@ -382,6 +397,18 @@
         <PropertyRef Name="DocumentoID" />
       </Principal>
       <Dependent Role="ComentarioEnDocumento">
+        <PropertyRef Name="DocumentoID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FKDocumentoAsignado">
+    <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
+    <End Role="DocumentosAsignados" Type="Self.DocumentosAsignados" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Documento">
+        <PropertyRef Name="DocumentoID" />
+      </Principal>
+      <Dependent Role="DocumentosAsignados">
         <PropertyRef Name="DocumentoID" />
       </Dependent>
     </ReferentialConstraint>
@@ -530,51 +557,39 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FKPermisoDocumentoAsignadoPor">
-    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
-    <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+  <Association Name="FKPermisoDocumento">
+    <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="1" />
+    <End Role="DocumentosAsignados" Type="Self.DocumentosAsignados" Multiplicity="*" />
     <ReferentialConstraint>
-      <Principal Role="Usuario">
-        <PropertyRef Name="UsuarioID" />
+      <Principal Role="PermisoDocumento">
+        <PropertyRef Name="PermisoDocID" />
       </Principal>
-      <Dependent Role="PermisoDocumento">
-        <PropertyRef Name="AsignadoPor" />
+      <Dependent Role="DocumentosAsignados">
+        <PropertyRef Name="PermisoDocID" />
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FKPermisoDocumentoDocumento">
-    <End Role="Documento" Type="Self.Documento" Multiplicity="1" />
-    <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+  <Association Name="FKPuesto">
+    <End Role="Puesto" Type="Self.Puesto" Multiplicity="1" />
+    <End Role="PuestoRol" Type="Self.PuestoRol" Multiplicity="*" />
     <ReferentialConstraint>
-      <Principal Role="Documento">
-        <PropertyRef Name="DocumentoID" />
+      <Principal Role="Puesto">
+        <PropertyRef Name="PuestoID" />
       </Principal>
-      <Dependent Role="PermisoDocumento">
-        <PropertyRef Name="DocumentoID" />
+      <Dependent Role="PuestoRol">
+        <PropertyRef Name="PuestoID" />
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FKPermisoDocumentoPermiso">
-    <End Role="Permiso" Type="Self.Permiso" Multiplicity="1" />
-    <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
+  <Association Name="FKRol">
+    <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+    <End Role="PuestoRol" Type="Self.PuestoRol" Multiplicity="*" />
     <ReferentialConstraint>
-      <Principal Role="Permiso">
-        <PropertyRef Name="PermisoID" />
+      <Principal Role="Rol">
+        <PropertyRef Name="RolID" />
       </Principal>
-      <Dependent Role="PermisoDocumento">
-        <PropertyRef Name="PermisoID" />
-      </Dependent>
-    </ReferentialConstraint>
-  </Association>
-  <Association Name="FKPermisoDocumentoUsuario">
-    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
-    <End Role="PermisoDocumento" Type="Self.PermisoDocumento" Multiplicity="*" />
-    <ReferentialConstraint>
-      <Principal Role="Usuario">
-        <PropertyRef Name="UsuarioID" />
-      </Principal>
-      <Dependent Role="PermisoDocumento">
-        <PropertyRef Name="UsuarioID" />
+      <Dependent Role="PuestoRol">
+        <PropertyRef Name="RolID" />
       </Dependent>
     </ReferentialConstraint>
   </Association>
@@ -698,6 +713,18 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
+  <Association Name="FKUsuarioAsignado">
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+    <End Role="DocumentosAsignados" Type="Self.DocumentosAsignados" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuario">
+        <PropertyRef Name="UsuarioID" />
+      </Principal>
+      <Dependent Role="DocumentosAsignados">
+        <PropertyRef Name="UsuarioAsignadoID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
   <Association Name="FKUsuarioAutor">
     <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
     <End Role="Documento" Type="Self.Documento" Multiplicity="*" />
@@ -731,6 +758,18 @@
       </Principal>
       <Dependent Role="UsuarioPermiso">
         <PropertyRef Name="UsuarioID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FKUsuarioPropietario">
+    <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+    <End Role="DocumentosAsignados" Type="Self.DocumentosAsignados" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuario">
+        <PropertyRef Name="UsuarioID" />
+      </Principal>
+      <Dependent Role="DocumentosAsignados">
+        <PropertyRef Name="UsuarioPropietarioID" />
       </Dependent>
     </ReferentialConstraint>
   </Association>
@@ -769,6 +808,7 @@
     <EntitySet Name="Documento" EntityType="Self.Documento" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="DocumentoColaborador" EntityType="Self.DocumentoColaborador" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="DocumentoFavorito" EntityType="Self.DocumentoFavorito" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DocumentosAsignados" EntityType="Self.DocumentosAsignados" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="EncuestaSatisfactoria" EntityType="Self.EncuestaSatisfactoria" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="EstadoDocumento" EntityType="Self.EstadoDocumento" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="EstadoTiquete" EntityType="Self.EstadoTiquete" Schema="dbo" store:Type="Tables" />
@@ -779,6 +819,7 @@
     <EntitySet Name="PermisoDocumento" EntityType="Self.PermisoDocumento" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Prioridad" EntityType="Self.Prioridad" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Puesto" EntityType="Self.Puesto" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PuestoRol" EntityType="Self.PuestoRol" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Rol" EntityType="Self.Rol" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="RolPermiso" EntityType="Self.RolPermiso" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TipoDocumento" EntityType="Self.TipoDocumento" Schema="dbo" store:Type="Tables" />
@@ -814,6 +855,10 @@
     <AssociationSet Name="FKDocumento" Association="Self.FKDocumento">
       <End Role="Documento" EntitySet="Documento" />
       <End Role="ComentarioEnDocumento" EntitySet="ComentarioEnDocumento" />
+    </AssociationSet>
+    <AssociationSet Name="FKDocumentoAsignado" Association="Self.FKDocumentoAsignado">
+      <End Role="Documento" EntitySet="Documento" />
+      <End Role="DocumentosAsignados" EntitySet="DocumentosAsignados" />
     </AssociationSet>
     <AssociationSet Name="FKDocumentoColaboradorDocumento" Association="Self.FKDocumentoColaboradorDocumento">
       <End Role="Documento" EntitySet="Documento" />
@@ -863,21 +908,17 @@
       <End Role="Usuario" EntitySet="Usuario" />
       <End Role="Notificacion" EntitySet="Notificacion" />
     </AssociationSet>
-    <AssociationSet Name="FKPermisoDocumentoAsignadoPor" Association="Self.FKPermisoDocumentoAsignadoPor">
-      <End Role="Usuario" EntitySet="Usuario" />
+    <AssociationSet Name="FKPermisoDocumento" Association="Self.FKPermisoDocumento">
       <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+      <End Role="DocumentosAsignados" EntitySet="DocumentosAsignados" />
     </AssociationSet>
-    <AssociationSet Name="FKPermisoDocumentoDocumento" Association="Self.FKPermisoDocumentoDocumento">
-      <End Role="Documento" EntitySet="Documento" />
-      <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+    <AssociationSet Name="FKPuesto" Association="Self.FKPuesto">
+      <End Role="Puesto" EntitySet="Puesto" />
+      <End Role="PuestoRol" EntitySet="PuestoRol" />
     </AssociationSet>
-    <AssociationSet Name="FKPermisoDocumentoPermiso" Association="Self.FKPermisoDocumentoPermiso">
-      <End Role="Permiso" EntitySet="Permiso" />
-      <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
-    </AssociationSet>
-    <AssociationSet Name="FKPermisoDocumentoUsuario" Association="Self.FKPermisoDocumentoUsuario">
-      <End Role="Usuario" EntitySet="Usuario" />
-      <End Role="PermisoDocumento" EntitySet="PermisoDocumento" />
+    <AssociationSet Name="FKRol" Association="Self.FKRol">
+      <End Role="Rol" EntitySet="Rol" />
+      <End Role="PuestoRol" EntitySet="PuestoRol" />
     </AssociationSet>
     <AssociationSet Name="FKRolPermisoPermiso" Association="Self.FKRolPermisoPermiso">
       <End Role="Permiso" EntitySet="Permiso" />
@@ -919,6 +960,10 @@
       <End Role="Usuario" EntitySet="Usuario" />
       <End Role="ComentarioEnDocumento" EntitySet="ComentarioEnDocumento" />
     </AssociationSet>
+    <AssociationSet Name="FKUsuarioAsignado" Association="Self.FKUsuarioAsignado">
+      <End Role="Usuario" EntitySet="Usuario" />
+      <End Role="DocumentosAsignados" EntitySet="DocumentosAsignados" />
+    </AssociationSet>
     <AssociationSet Name="FKUsuarioAutor" Association="Self.FKUsuarioAutor">
       <End Role="Usuario" EntitySet="Usuario" />
       <End Role="Documento" EntitySet="Documento" />
@@ -930,6 +975,10 @@
     <AssociationSet Name="FKUsuarioPermisoUsuario" Association="Self.FKUsuarioPermisoUsuario">
       <End Role="Usuario" EntitySet="Usuario" />
       <End Role="UsuarioPermiso" EntitySet="UsuarioPermiso" />
+    </AssociationSet>
+    <AssociationSet Name="FKUsuarioPropietario" Association="Self.FKUsuarioPropietario">
+      <End Role="Usuario" EntitySet="Usuario" />
+      <End Role="DocumentosAsignados" EntitySet="DocumentosAsignados" />
     </AssociationSet>
     <AssociationSet Name="FKUsuarioPuesto" Association="Self.FKUsuarioPuesto">
       <End Role="Puesto" EntitySet="Puesto" />

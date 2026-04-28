@@ -9,6 +9,8 @@ Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "BDGEDMA", "..\BDGEDMA\BDGED
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTestProject1", "..\UnitTestProject1\UnitTestProject1.csproj", "{8596EC86-BB75-4429-8BCF-0FA6590883CD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GEDMA.FunctionalTests", "..\GEDMA.FunctionalTests\GEDMA.FunctionalTests.csproj", "{2D49BFE1-6802-441E-94D1-9A5A05578E54}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,6 +31,10 @@ Global
 		{8596EC86-BB75-4429-8BCF-0FA6590883CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8596EC86-BB75-4429-8BCF-0FA6590883CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8596EC86-BB75-4429-8BCF-0FA6590883CD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D49BFE1-6802-441E-94D1-9A5A05578E54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D49BFE1-6802-441E-94D1-9A5A05578E54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D49BFE1-6802-441E-94D1-9A5A05578E54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D49BFE1-6802-441E-94D1-9A5A05578E54}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

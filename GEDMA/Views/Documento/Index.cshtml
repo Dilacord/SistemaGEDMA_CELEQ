@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<GEDMA.Models.Documento>
+@using System.Web
 
 @{
     ViewBag.Title = "Index";
@@ -43,9 +44,19 @@
                         <a href="/Documento/Create" class="btn btn-primary">
                             <i class="fa-solid fa-plus me-2"></i> Nuevo Documento
                         </a>
+                        <a href='@Url.Action("Index", "BuscarDoc")' class="btn btn-secondary ms-2">
+                            <i class="fa-solid fa-search me-2"></i> Buscar documentos
+                        </a>
                     </div>
                 </div>
                 <div class="card-body">
+
+                    @* Insert search bar partial so it's visible on the document list page *@
+                    @Html.Partial("~/Views/Shared/_BuscarDocBar.cshtml")
+
+                    <div id="buscar-resultados-info" style="margin-top:10px;font-weight:bold;"></div>
+                    <div id="buscar-resultados" style="margin-top:10px;"></div>
+
                     <!-- Mensajes -->
                     @if (TempData["Mensaje"] != null)
                     {
@@ -55,86 +66,259 @@
                         </div>
                     }
 
-                    @if (!Model.Any())
-                    {
-                        <div class="text-center py-5">
-                            <i class="fa-solid fa-file-lines text-muted" style="font-size: 64px; margin-bottom: 20px;"></i>
-                            <h4>No hay documentos</h4>
-                            <p class="text-muted">Comience creando su primer documento</p>
-                            <a href="/Documento/Create" class="btn btn-success btn-lg">
-                                <i class="fa-solid fa-plus me-2"></i> Crear Primer Documento
-                            </a>
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead-light">
-    <tr>
-                                        <th>Título</th>
-                                        <th>Tipo</th>
-                                        <th>Estado</th>
-        <th>Fecha Creación</th>
-                                        <th>Descripción</th>
-    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (var doc in Model)
-    {
-        <tr>
-                                            <td>
-                                                <strong>
-                                                    <i class="fa-solid fa-file me-2 text-primary"></i>
-                                                    @doc.TituloDoc
-                                                </strong>
-                                            </td>
-                                            <td>
-                                                @if (doc.TipoDocumento != null)
-                                                {
-                                                    <span class="badge bg-info">@doc.TipoDocumento.NomTipo</span>
-                                                }
-                                                else if (ViewBag.TiposDocumento != null && ViewBag.TiposDocumento.ContainsKey(doc.TipoDocID))
-                                                {
-                                                    <span class="badge bg-info">@ViewBag.TiposDocumento[doc.TipoDocID]</span>
-                                                }
-                                                else
-                                                {
-                                                    <span class="badge bg-secondary">N/A</span>
-                                                }
-                                            </td>
-                                            <td>
-                                                <span class="badge bg-warning">
-                                                    <i class="fa-solid fa-pencil me-1"></i> Borrador
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <small>@doc.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</small>
-                                            </td>
-            <td>
-                                                @if (!string.IsNullOrEmpty(doc.CuerpoDoc))
-                                                {
-                                                    <span class="text-truncate" style="max-width: 200px; display: inline-block;">
-                                                        @doc.CuerpoDoc
+                    <div id="documentos-table-wrapper">
+                        @if (!Model.Any())
+                        {
+                            <div class="text-center py-5">
+                                <i class="fa-solid fa-file-lines text-muted" style="font-size: 64px; margin-bottom: 20px;"></i>
+                                <h4>No hay documentos</h4>
+                                <p class="text-muted">Comience creando su primer documento</p>
+                                <a href="/Documento/Create" class="btn btn-success btn-lg">
+                                    <i class="fa-solid fa-plus me-2"></i> Crear Primer Documento
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Título</th>
+                                            <th>Tipo</th>
+                                            <th>Estado</th>
+                                            <th>Fecha Creación</th>
+                                            <th>Descripción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var doc in Model)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <strong>
+                                                        <i class="fa-solid fa-file me-2 text-primary"></i>
+                                                        @doc.TituloDoc
+                                                        <a href="javascript:void(0)" class="btn btn-sm btn-outline-primary mt-1" onclick="showPreview(@doc.DocumentoID, '@(HttpUtility.JavaScriptStringEncode(doc.TituloDoc ?? string.Empty))', '@(HttpUtility.JavaScriptStringEncode(doc.FormatoDoc ?? string.Empty))')">Previsualizar</a>
+                                                    </strong>
+                                                </td>
+                                                <td>
+                                                    @if (doc.TipoDocumento != null)
+                                                    {
+                                                        <span class="badge bg-info">@doc.TipoDocumento.NomTipo</span>
+                                                    }
+                                                    else if (ViewBag.TiposDocumento != null && ViewBag.TiposDocumento.ContainsKey(doc.TipoDocID))
+                                                    {
+                                                        <span class="badge bg-info">@ViewBag.TiposDocumento[doc.TipoDocID]</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-secondary">N/A</span>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-warning">
+                                                        <i class="fa-solid fa-pencil me-1"></i> Borrador
                                                     </span>
-                                                }
-                                                else
-                                                {
-                                                    <span class="text-muted">
-                                                        <i>Sin descripción</i>
-                                                    </span>
-                                                }
-            </td>
-        </tr>
-    }
-                                </tbody>
-                            </table>
-                        </div>
-                    }
+                                                </td>
+                                                <td>
+                                                    <small>@doc.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</small>
+                                                </td>
+                                                <td>
+                                                    @if (!string.IsNullOrEmpty(doc.CuerpoDoc))
+                                                    {
+                                                        <span class="text-truncate" style="max-width: 200px; display: inline-block;">
+                                                            @doc.CuerpoDoc
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-muted"><i>Sin descripción</i></span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-</table>
+@section scripts {
+    <script>
+        console.log('Documento Index: search script loaded');
+        (function () {
+            var page = 1;
+            var pageSize = 10;
+            var totalCount = 0;
+            var loading = false;
+
+            function parseQuery(q) {
+                if (!q) return { texto: '', nombreArchivo: '', tipoName: null };
+                var tipoName = null;
+                var texto = q.trim();
+                var match = texto.match(/tipo:\s*([^,;]+)/i);
+                if (match) {
+                    tipoName = match[1].trim();
+                    texto = texto.replace(match[0], '').trim();
+                }
+                return { texto: texto, nombreArchivo: texto, tipoName: tipoName };
+            }
+
+            function findTipoIdByName(name) {
+                if (!name) return 0;
+                var found = $('#tipoId_buscar option').filter(function () {
+                    return $(this).text().toLowerCase() === name.toLowerCase();
+                }).first();
+                return found.length ? parseInt(found.val() || 0) : 0;
+            }
+
+            function buildPayload() {
+                var q = $('#q_buscar').val();
+                var parsed = parseQuery(q);
+                var mode = $('#searchMode').val();
+                var tipoId = 0;
+                var texto = null;
+                var nombreArchivo = null;
+
+                if (mode === 'tipo') {
+                    tipoId = parseInt($('#tipoId_buscar').val() || 0);
+                } else if (mode === 'nombre') {
+                    nombreArchivo = parsed.texto || null;
+                } else {
+                    if (parsed.tipoName) {
+                        tipoId = findTipoIdByName(parsed.tipoName);
+                    }
+                    texto = parsed.texto || null;
+                    nombreArchivo = parsed.nombreArchivo || null;
+                }
+
+                return {
+                    texto: texto,
+                    nombreArchivo: nombreArchivo,
+                    tipoId: tipoId || 0,
+                    page: page,
+                    pageSize: pageSize,
+                    sort: $('#sort_buscar').val() || 'date'
+                };
+            }
+
+            function renderResults(res, append) {
+                console.log('renderResults', res);
+                var container = $('#buscar-resultados');
+                if (!container.length) { console.log('No container #buscar-resultados found'); return; }
+
+                if (!append) container.empty();
+
+                $('#buscar-resultados-info').text('Resultados: ' + (res.TotalCount || 0));
+                var items = res.Results || [];
+                if (!items.length && !append) {
+                    container.append('<div>No se encontraron documentos.</div>');
+                    $('#documentos-table-wrapper').show();
+                    return;
+                }
+
+                $('#documentos-table-wrapper').hide();
+
+                items.forEach(function (item) {
+                    var card = $('<div class="doc-card" style="border:1px solid #ccc;padding:8px;margin-bottom:8px;"></div>');
+                    var title = $('<h5></h5>').text(item.Titulo || '(Sin título)');
+                    var meta = $('<div style="font-size:0.9em;color:#666;"></div>').text('Fecha: ' + (new Date(item.FechaCreacion)).toLocaleString() + ' | Tipo: ' + (item.Tipo || '-') + ' | Estado: ' + (item.Estado || '-'));
+                    var desc = $('<p></p>').text(item.DescripcionCorta || '');
+
+                    var btnVer = $('<button class="btn btn-sm btn-secondary me-2">Ver</button>');
+                    if (item.Permiso) {
+                        btnVer.on('click', function () { window.location.href = '/Documento/Details/' + item.DocumentoID; });
+                        var btnPreview = $('<button class="btn btn-sm btn-primary me-2">Previsualizar</button>');
+                        btnPreview.on('click', function () {
+                            var titulo = item.Titulo || item.TituloDoc || '';
+                            var formato = item.Formato || item.FormatoDoc || '';
+                            if (window.showPreview) {
+                                showPreview(item.DocumentoID, titulo, formato);
+                            } else {
+                                var fallbackUrl = '/DocumentoPreview/PreviewFile/' + item.DocumentoID;
+                                if (titulo) {
+                                    var safeName = titulo.replace(/[\\/\?%\*:|"<>]/g, '_').trim();
+                                    if (formato) {
+                                        var ext = formato.toString().trim().toLowerCase();
+                                        if (ext && ext[0] !== '.') ext = '.' + ext;
+                                        if (ext && safeName.toLowerCase().indexOf(ext) !== safeName.toLowerCase().length - ext.length) {
+                                            safeName += ext;
+                                        }
+                                    }
+                                    safeName = safeName.replace(/\s+/g, '-');
+                                    fallbackUrl += '/' + encodeURIComponent(safeName);
+                                }
+                                window.open(fallbackUrl, '_blank');
+                            }
+                        });
+                    } else {
+                        btnVer.prop('disabled', true).attr('title', 'No tienes permiso para más acciones sobre este documento');
+                    }
+
+                    card.append(title).append(meta).append(desc).append(btnPreview).append(btnVer);
+                    container.append(card);
+                });
+
+                totalCount = res.TotalCount || 0;
+            }
+
+            function doSearch(reset, append) {
+                if (loading) return;
+                if (reset) page = 1;
+                loading = true;
+                var payload = buildPayload();
+
+                console.log('doSearch payload', payload);
+
+                $.ajax({
+                    url: '/BuscarDoc/ConsultarDocumentos',
+                    method: 'POST',
+                    data: payload,
+                    success: function (res) {
+                        renderResults(res, append);
+                    },
+                    error: function () { console.error('Error en búsqueda'); },
+                    complete: function () { loading = false; }
+                });
+            }
+
+            function loadTipos() {
+                $.ajax({
+                    url: '/TipoDocumento/GetTipos',
+                    method: 'GET',
+                    success: function (res) {
+                        if (Array.isArray(res)) {
+                            res.forEach(function (t) {
+                                $('#tipoId_buscar').append($('<option>').val(t.TipoDocID || t.Id || 0).text(t.NomTipo || t.Nombre || t.Text || '--'));
+                            });
+                        }
+                    }
+                });
+            }
+
+            $('#btnBuscar_bar').on('click', function (e) { e.preventDefault(); page = 1; doSearch(true, false); });
+            $('#q_buscar').on('keypress', function (e) { if (e.which === 13) { e.preventDefault(); $('#btnBuscar_bar').trigger('click'); } });
+
+            $(window).on('scroll', function () {
+                if (!$('#infiniteScroll_bar').is(':checked')) return;
+                if (loading) return;
+                var scrollTop = $(window).scrollTop();
+                var windowHeight = $(window).height();
+                var docHeight = $(document).height();
+                if (scrollTop + windowHeight >= docHeight - 200) {
+                    var maxPage = Math.ceil((totalCount || 0) / pageSize);
+                    if (page < maxPage) { page++; doSearch(false, true); }
+                }
+            });
+
+            loadTipos();
+
+        })();
+    </script>
+}

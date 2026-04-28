@@ -21,7 +21,6 @@
         <EntityTypeShape EntityType="BDGEDMAModel.IntegracionAPI" Width="1.5" PointX="10.5" PointY="36.5" IsExpanded="true" />
         <EntityTypeShape EntityType="BDGEDMAModel.Notificacion" Width="1.5" PointX="13.5" PointY="17" IsExpanded="true" />
         <EntityTypeShape EntityType="BDGEDMAModel.Permiso" Width="1.5" PointX="3" PointY="18.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="BDGEDMAModel.PermisoDocumento" Width="1.5" PointX="20.75" PointY="26.75" IsExpanded="true" />
         <EntityTypeShape EntityType="BDGEDMAModel.Prioridad" Width="1.5" PointX="14.25" PointY="30.625" IsExpanded="true" />
         <EntityTypeShape EntityType="BDGEDMAModel.Puesto" Width="1.5" PointX="6" PointY="19.375" IsExpanded="true" />
         <EntityTypeShape EntityType="BDGEDMAModel.Rol" Width="1.5" PointX="3" PointY="22" IsExpanded="true" />
@@ -40,7 +39,6 @@
         <AssociationConnector Association="BDGEDMAModel.FKTiqueteEstadoTiquete" ManuallyRouted="false" />
         <AssociationConnector Association="BDGEDMAModel.FKHistorialTiqueteTiquete" ManuallyRouted="false" />
         <AssociationConnector Association="BDGEDMAModel.FKNotificacionTiquete" ManuallyRouted="false" />
-        <AssociationConnector Association="BDGEDMAModel.FKPermisoDocumentoPermiso" ManuallyRouted="false" />
         <AssociationConnector Association="BDGEDMAModel.FKRolPermisoPermiso" ManuallyRouted="false" />
         <AssociationConnector Association="BDGEDMAModel.FKUsuarioPermisoPermiso" ManuallyRouted="false" />
         <AssociationConnector Association="BDGEDMAModel.FKTiquetePrioridad" ManuallyRouted="false" />
@@ -55,8 +53,6 @@
         <AssociationConnector Association="BDGEDMAModel.FKHistorialTiqueteUsuaario" />
         <AssociationConnector Association="BDGEDMAModel.FKIntegracionAPIUsuario" />
         <AssociationConnector Association="BDGEDMAModel.FKNotificacionUsuario" />
-        <AssociationConnector Association="BDGEDMAModel.FKPermisoDocumentoAsignadoPor" />
-        <AssociationConnector Association="BDGEDMAModel.FKPermisoDocumentoUsuario" />
         <AssociationConnector Association="BDGEDMAModel.FKUsuarioPuesto" />
         <AssociationConnector Association="BDGEDMAModel.FKUsuarioRol" />
         <AssociationConnector Association="BDGEDMAModel.FKTiqueteUsuario" />
@@ -68,9 +64,17 @@
         <AssociationConnector Association="BDGEDMAModel.FKDocumentoColaboradorDocumento" />
         <AssociationConnector Association="BDGEDMAModel.FKDocumentoFavoritoDocumento" />
         <AssociationConnector Association="BDGEDMAModel.FKEstadoDoc" />
-        <AssociationConnector Association="BDGEDMAModel.FKPermisoDocumentoDocumento" />
         <AssociationConnector Association="BDGEDMAModel.FKTipoDocumento" />
         <AssociationConnector Association="BDGEDMAModel.FKUsuarioAutor" />
+        <EntityTypeShape EntityType="BDGEDMAModel.PuestoRol" Width="1.5" PointX="8.25" PointY="15" />
+        <AssociationConnector Association="BDGEDMAModel.FKPuesto" />
+        <AssociationConnector Association="BDGEDMAModel.FKRol" />
+        <EntityTypeShape EntityType="BDGEDMAModel.DocumentosAsignados" Width="1.5" PointX="21.75" PointY="20.875" />
+        <EntityTypeShape EntityType="BDGEDMAModel.PermisoDocumento" Width="1.5" PointX="19.5" PointY="14.5" />
+        <AssociationConnector Association="BDGEDMAModel.FKDocumentoAsignado" />
+        <AssociationConnector Association="BDGEDMAModel.FKPermisoDocumento" />
+        <AssociationConnector Association="BDGEDMAModel.FKUsuarioAsignado" />
+        <AssociationConnector Association="BDGEDMAModel.FKUsuarioPropietario" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

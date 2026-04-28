@@ -16,8 +16,9 @@
     <div class="sidebar">
         <!-- Sidebar Menu -->
         @{
-            var tipoUsuario = Session["TipoUsuario"] != null ? Session["TipoUsuario"].ToString() : null;
-            var recursosDisponibles = Session["listadoRecursos"] as List<int>;
+            var permisosDisponibles = Session["permisos"] as List<string>;
+
+
         }
         <nav class="mt-2">
             <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
@@ -26,36 +27,67 @@
                         <i class="fa-solid fa-house me-2"></i><span class="sidebar-text">Inicio</span>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center" href="@Url.Action("ListaUsuarios", "Usuario")">
-                        <i class="fa-solid fa-user me-2"></i><span class="sidebar-text">Usuarios</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Puesto")">
-                        <i class="fa-solid fa-user-tie me-2"></i><span class="sidebar-text">Puestos</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Rol")">
-                        <i class="fa-solid fa-user-tie me-2"></i><span class="sidebar-text">Roles</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "TipoDocumento")">
-                        <i class="fa-solid fa-file-lines me-2"></i><span class="sidebar-text">Tipos de Documentos </span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "RedactarDocumento")">
-                        <i class="fa-solid fa-file-lines me-2"></i><span class="sidebar-text">Documentos</span>
-                    </a>
-                </li>
-                @*<li class="nav-item">
-                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Tiquete")">
-                        <i class="fa-solid fa-ticket me-2"></i><span class="sidebar-text">Tiquetes</span>
-                    </a>
-                </li>*@
+                @if (Session["usuario"] != null && permisosDisponibles != null)
+                {
+                    if (permisosDisponibles.Contains("Administración de usuarios"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center" href="@Url.Action("ListaUsuarios", "Usuario")">
+                                <i class="fa-solid fa-user me-2"></i><span class="sidebar-text">Usuarios</span>
+                            </a>
+                        </li>
+                    }
+                    if (permisosDisponibles.Contains("Administración de puestos"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Puesto")">
+                                <i class="fa-solid fa-user-tie me-2"></i><span class="sidebar-text">Puestos</span>
+                            </a>
+                        </li>
+                    }
+                    if (permisosDisponibles.Contains("Administración de roles"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Rol")">
+                                <i class="fa-solid fa-user-tie me-2"></i><span class="sidebar-text">Roles</span>
+                            </a>
+                        </li>
+                    }
+                    if (permisosDisponibles.Contains("Administración de tipo de documento"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "TipoDocumento")">
+                                <i class="fa-solid fa-file-lines me-2"></i><span class="sidebar-text">Tipos de Documentos </span>
+                            </a>
+                        </li>
+                    }
+                    if (permisosDisponibles.Contains("Administración de documentos"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "RedactarDocumento")">
+                                <i class="fa-solid fa-file-lines me-2"></i><span class="sidebar-text">Documentos</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item" id="papeleraMenuItem" style="display:none;">
+                            <a class="nav-link d-flex align-items-center" href="@Url.Action("Index","Papelera")">
+                                <i class="fa-solid fa-trash-alt me-2"></i>
+                                <span class="sidebar-text">Papelera</span>
+                                <span class="badge badge-warning badge-pill ml-2" id="papeleraCount" style="
+                                      background-color:#C74D3E; color:white;">0</span>
+                                </a>
+                            </li>
+                    }
+                    if (permisosDisponibles.Contains("Aprobación de documentos"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Aprobar")">
+                                <i class="fa-regular fa-circle-check me-2"></i><span class="sidebar-text">Aprobar</span>
+                            </a>
+                        </li>
+                    }
+                }
+                    
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
@@ -73,5 +105,49 @@
             // Alterna la clase para colapsar o expandir el sidebar
             $('body').toggleClass('sidebar-collapse');
         });
+
+        verificarPapelera();
     });
+
+    function verificarPapelera() {
+        $.ajax({
+            url: '@Url.Action("VerificarDocumentosEnPapelera", "Papelera")',
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                if (response.tieneDocumentos) {
+                    $('#papeleraMenuItem').show();
+                    if (response.cantidad > 0) {
+                        $('#papeleraCount').text(response.cantidad).show();
+                    } else {
+                        $('#papeleraCount').hide();
+                    }
+                } else {
+                    $('#papeleraMenuItem').hide();
+                }
+            },
+            error: function() {
+                $('#papeleraMenuItem').hide();
+            }
+        });
+    }
+
+    setInterval(verificarPapelera, 30000);
+
+
+    // Escuchar cuando se completa una acción que afecta la papelera
+$(document).ready(function() {
+    // Verificar al cargar la página
+    verificarPapelera();
+    
+    // Verificar cada 10 segundos (más frecuente que antes)
+    setInterval(verificarPapelera, 10000);
+});
+
+// Exponer la función globalmente para que pueda ser llamada desde otros controllers
+window.actualizarPapelera = function() {
+    verificarPapelera();
+};
+
 </script>
+

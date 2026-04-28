@@ -5,150 +5,138 @@
     bool esExterno = ViewBag.TipoUsuario == "Externo";
     bool esInterno = ViewBag.TipoUsuario == "Interno";
     bool esAdmin = ViewBag.EsAdmin == true;
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
 }
 
+<h3 class="text-center mb-4" style="color: #41ADE7; font-weight:600;">Perfil</h3>
 
-<style>
-    .perfil-container {
-        max-width: 500px;
-        margin: 40px auto;
-        background: #fff;
-        padding: 30px 40px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        text-align: center;
-    }
-
-    .perfil-label {
-        font-weight: bold;
-        margin-bottom: 5px;
-        display: block;
-        text-align: left;
-    }
-
-    .perfil-input {
-        width: 100%;
-        margin-bottom: 18px;
-        padding: 8px 12px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        font-size: 16px;
-        background: #f7f7f7;
-    }
-
-        .perfil-input[readonly] {
-            background: #eaeaea;
-            color: #555;
-        }
-
-    .perfil-btn {
-        width: 45%;
-        padding: 10px 0;
-        border: none;
-        border-radius: 5px;
-        font-size: 16px;
-        margin: 10px 2%;
-        cursor: pointer;
-    }
-
-    .btn-guardar {
-        background: #4CAF50;
-        color: #fff;
-    }
-
-    .btn-cambiar {
-        background: #FFA726;
-        color: #fff;
-    }
-
-    .perfil-titulo {
-        font-size: 1.6em;
-        color: #1976D2;
-        font-weight: bold;
-        margin-bottom: 25px;
-    }
-</style>
-
-<div class="perfil-container">
-    <div class="perfil-titulo">Perfil</div>
-    @using (Html.BeginForm("EditarUsuario", "Usuario", FormMethod.Post))
-    {
-        @Html.AntiForgeryToken()
-        @Html.HiddenFor(m => m.UsuarioID)
-
-        <label class="perfil-label">Nombre completo</label>
-        if (esAdmin)
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4 register-card" style="width: 50%;">
+         
+        @using (Html.BeginForm("EditarUsuario", "Usuario", FormMethod.Post, new { @class = "needs-validation", role = "form" }))
         {
-            @Html.TextBoxFor(m => m.NomCompleto, new { @class = "perfil-input" })
-        }
-        else
-        {
-            @Html.TextBoxFor(m => m.NomCompleto, new { @class = "perfil-input", @readonly = "readonly" })
-        }
+            @Html.AntiForgeryToken()
+            @*@Html.HiddenFor(m => m.UsuarioID)*@
 
-        <label class="perfil-label">Cédula</label>
-        if (esAdmin)
-        {
-            @Html.TextBoxFor(m => m.Cedula, new { @class = "perfil-input" })
-        }
-        else
-        {
-            @Html.TextBoxFor(m => m.Cedula, new { @class = "perfil-input", @readonly = "readonly" })
-        }
+            <!-- Nombre completo -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nombre completo</label>
+                @if (esAdmin)
+                {
+                @Html.TextBoxFor(m => m.NomCompleto, new { @class = "form-control w-100" })
+                }
+                else
+                {
+                @Html.TextBoxFor(m => m.NomCompleto, new { @class = "form-control w-100", @readonly = "readonly" })
+                }
 
-        <label class="perfil-label">Correo electrónico</label>
-        if (esAdmin || esExterno)
-        {
-            @Html.TextBoxFor(m => m.Correo, new { @class = "perfil-input" })
-        }
-        else
-        {
-            @Html.TextBoxFor(m => m.Correo, new { @class = "perfil-input", @readonly = "readonly" })
-        }
+            </div>
 
-        <label class="perfil-label">Teléfono</label>
-        if (esAdmin || esExterno || esInterno)
-        {
-            @Html.TextBoxFor(m => m.Telefono, new { @class = "perfil-input" })
-        }
-        else
-        {
-            @Html.TextBoxFor(m => m.Telefono, new { @class = "perfil-input", @readonly = "readonly" })
-        }
+            <!-- Cédula -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Cédula</label>
+                @if (esAdmin)
+                {
+                    @Html.TextBoxFor(m => m.Cedula, new { @class = "form-control w-100" })
+                }
+                else
+                {
+                    @Html.TextBoxFor(m => m.Cedula, new { @class = "form-control w-100", @readonly = "readonly" })
+                }
+            </div>
 
-        <label class="perfil-label">Dirección</label>
-        if (esAdmin || esExterno)
-        {
-            @Html.TextBoxFor(m => m.Direccion, new { @class = "perfil-input" })
-        }
-        else
-        {
-            @Html.TextBoxFor(m => m.Direccion, new { @class = "perfil-input", @readonly = "readonly" })
-        }
+            <!-- Correo -->
+            <div class="mb-3">
 
-        <label class="perfil-label">Rol</label>
-        if (esAdmin)
-        {
-            @Html.DropDownListFor(m => m.RolID, (SelectList)ViewBag.Roles, "Seleccionar...", new { @class = "perfil-input" })
-        }
-        else
-        {
-            <input class="perfil-input" type="text" value="@(ViewBag.RolName ?? "")" readonly />
-        }
+                <label class="form-label fw-bold">Correo electrónico</label>
+                @if (esAdmin || esExterno)
+                {
+                @Html.TextBoxFor(m => m.Correo, new { @class = "form-control w-100" })
+                }
+                else
+                {
+                @Html.TextBoxFor(m => m.Correo, new { @class = "form-control w-100", @readonly = "readonly" })
+                }
+            </div>
+            
+            <!-- Teléfono -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Teléfono</label>
+                @if (esAdmin || esExterno || esInterno)
+                {
+                    @Html.TextBoxFor(m => m.Telefono, new { @class = "form-control w-100" })
+                }
+                else
+                {
+                    @Html.TextBoxFor(m => m.Telefono, new { @class = "form-control w-100", @readonly = "readonly" })
+                }
+            </div>
 
-        <label class="perfil-label">Puesto</label>
-        if (esAdmin)
-        {
-            @Html.DropDownListFor(m => m.PuestoID, (SelectList)ViewBag.Puestos, "Seleccionar...", new { @class = "perfil-input" })
-        }
-        else
-        {
-            <input class="perfil-input" type="text" value="@(ViewBag.PuestoName ?? "")" readonly />
-        }
+            <!-- Dirección -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Dirección</label>
+                @if (esAdmin || esExterno)
+                {
+                    @Html.TextBoxFor(m => m.Direccion, new { @class = "form-control w-100" })
+                }
+                else
+                {
+                    @Html.TextBoxFor(m => m.Direccion, new { @class = "form-control w-100", @readonly = "readonly" })
+                }
+            </div>
 
-        <div>
-            <button type="button" class="perfil-btn btn-cambiar" onclick="location.href='@Url.Action("Cambiar", "PassRenov", new { id = Model.UsuarioID })'">Cambiar contraseña</button>
-            <button type="submit" class="perfil-btn btn-guardar">Guardar cambios</button>
-        </div>
-    }
+            <!-- Rol -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Rol</label>
+                @if (esAdmin)
+                {
+                @Html.DropDownListFor(m => m.RolID,
+                    (IEnumerable<SelectListItem>)ViewBag.Roles,
+                    "-- Seleccione un rol --",
+                    new { @class = "form-control w-100" })
+                @Html.ValidationMessageFor(m => m.RolID, "", new { @class = "text-danger" })
+                }
+                else
+                {
+                <!-- Mostrar nombre del rol -->
+                <input type="text"
+                       class="form-control w-100"
+                       value="@(ViewBag.RolName ?? "")"
+                       readonly />
+
+                <!-- Mantener el RolID para el POST -->
+                @Html.HiddenFor(m => m.RolID)
+                }
+            </div>
+
+            <!-- Puesto -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Puesto</label>
+                @if (esAdmin)
+                {
+                @Html.DropDownListFor(m => m.PuestoID,
+                    (IEnumerable<SelectListItem>)ViewBag.Puestos,
+                    "-- Seleccione un puesto --",
+                    new { @class = "form-control w-100" })
+                @Html.ValidationMessageFor(m => m.PuestoID, "", new { @class = "text-danger" })
+                }
+                else
+                {
+                <!-- Mostrar nombre del puesto -->
+                <input type="text"
+                       class="form-control w-100"
+                       value="@(ViewBag.PuestoName ?? "")"
+                       readonly />
+
+                <!-- Mantener el PuestoID -->
+                @Html.HiddenFor(m => m.PuestoID)
+                }
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <button type="button" class="perfil-btn btn-cambiar" onclick="location.href='@Url.Action("Cambiar", "PassRenov", new { id = Model.UsuarioID })'">Cambiar contraseña</button>
+                <button type="submit" class="perfil-btn btn-guardar" style="background-color: #41ADE7; color: white;">Guardar cambios</button>
+            </div>
+        }
+    </div>
 </div>

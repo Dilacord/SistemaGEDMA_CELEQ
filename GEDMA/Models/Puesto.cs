@@ -17,6 +17,7 @@ namespace GEDMA.Models
         public Puesto()
         {
             this.Usuario = new HashSet<Usuario>();
+            this.PuestoRol = new HashSet<PuestoRol>();
         }
     
         public int PuestoID { get; set; }
@@ -24,5 +25,6 @@ namespace GEDMA.Models
         public string DescrPuesto { get; set; }
     
         public virtual ICollection<Usuario> Usuario { get; set; }
+        public virtual ICollection<PuestoRol> PuestoRol { get; set; }
     }
 }

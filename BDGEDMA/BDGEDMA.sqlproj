@@ -88,5 +88,7 @@
     <Build Include="dbo\Tables\CategoriaTiquete.sql" />
     <Build Include="dbo\Tables\Bitacora.sql" />
     <Build Include="dbo\Tables\AdjuntoTiquete.sql" />
+    <Build Include="dbo\Tables\PuestoRol.sql" />
+    <Build Include="dbo\Tables\DocumentosAsignados.sql" />
   </ItemGroup>
 </Project>

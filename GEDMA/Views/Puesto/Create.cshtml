@@ -1,44 +1,107 @@
+@model GEDMA.Models.Puesto
 
+@{
+    ViewBag.Title = "Crear puesto";
+    Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
 
-        @model GEDMA.Models.Puesto
+    var rolesList = ViewBag.Roles as IEnumerable<SelectListItem>;
+    bool hayRoles = rolesList != null && rolesList.Any();
+}
 
-        @{
-            ViewBag.Title = "Crear Puesto";
-            Layout = "~/Views/Shared/_LayoutGEDMA.cshtml";
-        }
+<h2 class="text-center mb-4">Crear puesto</h2>
 
-        <h2 class="text-center mb-4">Crear Puesto</h2>
+@using (Html.BeginForm("Create", "Puesto", FormMethod.Post, new { id = "formPuesto" }))
+{
+    @Html.AntiForgeryToken()
 
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-6">
-                    @using (Html.BeginForm("Create", "Puesto", FormMethod.Post, new { @class = "form-horizontal" }))
-                    {
-                        @Html.AntiForgeryToken()
-
-                        <div class="form-group row">
-                            @Html.LabelFor(m => m.NomPuesto, htmlAttributes: new { @class = "col-sm-4 col-form-label font-weight-bold" })
-                            <div class="col-sm-8">
-                                @Html.TextBoxFor(m => m.NomPuesto, new { @class = "form-control" })
-                                @Html.ValidationMessageFor(m => m.NomPuesto, "", new { @class = "text-danger" })
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12 mt-3 d-flex justify-content-center">
+                    <div class="card card-secondary" style="width: 70rem;">
+                        <div class="card-header">
+                            <h3 class="card-title">Registro de puesto</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    @Html.LabelFor(m => m.NomPuesto, "Nombre puesto", htmlAttributes: new { @class = "control-label" })
+                                    @Html.TextBoxFor(m => m.NomPuesto, new { @class = "form-control", required = "required", maxlength = "50", autocomplete = "off", placeholder = "Nombre del puesto" })
+                                    @Html.ValidationMessageFor(m => m.NomPuesto, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    @Html.LabelFor(m => m.DescrPuesto, "Descripción", htmlAttributes: new { @class = "control-label" })
+                                    @Html.TextAreaFor(m => m.DescrPuesto, new { @class = "form-control", rows = 1, required = "required", maxlength = "200", autocomplete = "off", placeholder = "Descripción del puesto" })
+                                    @Html.ValidationMessageFor(m => m.DescrPuesto, "", new { @class = "text-danger" })
+                                </div>
                             </div>
+
+                            <div class="row">
+                                <div class="col-md-5 form-group">
+                                    @Html.Label("Roles", "Roles", htmlAttributes: new { @class = "control-label" })
+                                    <select id="ddlRoles" name="ddlRoles" multiple="multiple" class="form-control">
+                                        @if (hayRoles)
+                                        {
+                                            foreach (var rol in rolesList)
+                                            {
+                                                <option value="@rol.Value" selected="@rol.Selected">
+                                                    @rol.Text
+                                                </option>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <option value="" disabled>No hay roles disponibles</option>
+                                        }
+                                    </select>
+
+                                    @if (!hayRoles)
+                                    {
+                                        <small class="text-muted">No se encontraron roles. Debes crear roles primero en la pantalla de Roles.</small>
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Botones adicionales para manejar la selección de roles -->
+                            @if (hayRoles)
+                            {
+                                <div class="row mt-2">
+                                    <div class="col-md-12">
+                                        <button type="button" class="btn btn-sm btn-info" onclick="SeleccionarTodosLosRoles()">Seleccionar todos</button>
+                                        <button type="button" class="btn btn-sm btn-warning" onclick="DeseleccionarTodosLosRoles()">Deseleccionar todos</button>
+                                    </div>
+                                </div>
+                            }
                         </div>
 
-                        <div class="form-group row">
-                            @Html.LabelFor(m => m.DescrPuesto, htmlAttributes: new { @class = "col-sm-4 col-form-label font-weight-bold" })
-                            <div class="col-sm-8">
-                                @Html.TextAreaFor(m => m.DescrPuesto, new { @class = "form-control", rows = 6 })
-                                @Html.ValidationMessageFor(m => m.DescrPuesto, "", new { @class = "text-danger" })
-                            </div>
+                        <div class="card-footer text-right">
+                            <button type="button" id="btnGuardar" class="btn btn-success" onclick="GuardarPuesto()">
+                                Guardar
+                            </button>
+                            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
                         </div>
-
-                        <div class="form-group row">
-                            <div class="col-sm-8 offset-sm-4">
-                                <button type="submit" class="btn btn-success">Guardar</button>
-                                @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-light ml-2" })
-                            </div>
-                        </div>
-                    }
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Content/JS/Js-Vistas/Puesto/AdministrarPuesto.js"></script>
+
+    @if (!hayRoles)
+    {
+        <script>
+            $(document).ready(function () {
+                $("#btnGuardar").prop("disabled", true);
+                if (typeof alertas_mensajes_sweet === 'function') {
+                    alertas_mensajes_sweet("No hay roles disponibles. Debe crear roles antes de crear un puesto.", "alert", "warning");
+                } else {
+                    alert("No hay roles disponibles. Debe crear roles antes de crear un puesto.");
+                }
+            });
+        </script>
+    }
+}

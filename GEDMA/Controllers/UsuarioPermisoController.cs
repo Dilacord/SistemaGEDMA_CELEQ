@@ -8,7 +8,16 @@ namespace GEDMA.Controllers
 {
     public class UsuarioPermisoController : Controller
     {
-        private BDGEDMAEntities db = new BDGEDMAEntities();
+        private IUsuarioDbContext db;
+
+        // Constructor por defecto (para uso normal en la app)
+        public UsuarioPermisoController() : this(new BDGEDMAEntities()) { }
+
+        // Constructor para pruebas unitarias (recibe el contexto simulado)
+        public UsuarioPermisoController(IUsuarioDbContext context)
+        {
+            db = context;
+        }
 
         // GET: UsuarioPermisos
         public ActionResult Index()

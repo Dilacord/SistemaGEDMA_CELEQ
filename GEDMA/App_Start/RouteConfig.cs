@@ -14,6 +14,12 @@ namespace GEDMA
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
             routes.MapRoute(
+                name: "DocumentoPreview",
+                url: "DocumentoPreview/PreviewFile/{id}/{*filename}",
+                defaults: new { controller = "DocumentoPreview", action = "PreviewFile", filename = UrlParameter.Optional }
+            );
+
+            routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
                 defaults: new { controller = "Autenticacion", action = "Login", id = UrlParameter.Optional }

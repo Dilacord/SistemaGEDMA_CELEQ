@@ -1,10 +1,20 @@
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\bin\Debug\BDGEDMA.dacpac
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\bin\Debug\BDGEDMA.dll
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\bin\Debug\BDGEDMA.pdb
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\obj\Debug\BDGEDMA.sqlproj.AssemblyReference.cache
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\obj\Debug\Model.xml
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\obj\Debug\refactor.xml
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\obj\Debug\postdeploy.sql
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\obj\Debug\predeploy.sql
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\obj\Debug\BDGEDMA.dll
-C:\Users\HP\Desktop\SistemaGEDMA\BDGEDMA\obj\Debug\BDGEDMA.pdb
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\bin\Debug\BDGEDMA.dacpac
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\bin\Debug\BDGEDMA.dll
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\bin\Debug\BDGEDMA.pdb
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\obj\Debug\BDGEDMA.sqlproj.AssemblyReference.cache
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\obj\Debug\Model.xml
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\obj\Debug\refactor.xml
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\obj\Debug\postdeploy.sql
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\obj\Debug\predeploy.sql
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\obj\Debug\BDGEDMA.dll
+C:\Users\dilac\OneDrive\Desktop\SISTEMA GEDMA\BDGEDMA\obj\Debug\BDGEDMA.pdb
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\bin\Debug\BDGEDMA.dacpac
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\bin\Debug\BDGEDMA.dll
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\bin\Debug\BDGEDMA.pdb
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\obj\Debug\BDGEDMA.sqlproj.AssemblyReference.cache
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\obj\Debug\Model.xml
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\obj\Debug\refactor.xml
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\obj\Debug\postdeploy.sql
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\obj\Debug\predeploy.sql
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\obj\Debug\BDGEDMA.dll
+C:\Users\dilac\Downloads\SISTEMA GEDMA\BDGEDMA\obj\Debug\BDGEDMA.pdb

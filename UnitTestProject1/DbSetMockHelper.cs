@@ -22,6 +22,10 @@ namespace UnitTestProject1.Helpers
 
     public class RedactarDocumentoControllerTestable : RedactarDocumentoController
     {
+        public RedactarDocumentoControllerTestable() : base() { }
+
+        public RedactarDocumentoControllerTestable(IUsuarioDbContext context) : base(context) { }
+
         protected override IEnumerable<SelectListItem> ObtengaDdlTiposDocumento()
         {
             // Devuelve lista vacía para no tocar la BD

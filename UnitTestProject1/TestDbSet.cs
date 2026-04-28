@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Reflection;
 
 public class TestDbSet<T> : IDbSet<T> where T : class
 {
@@ -31,12 +32,33 @@ public class TestDbSet<T> : IDbSet<T> where T : class
 
     public virtual T Find(params object[] keyValues)
     {
-        if (typeof(T).Name == "Usuario" && keyValues.Length == 1)
+        if (keyValues.Length != 1) return null;
+        var id = keyValues[0];
+
+        // Busca por convención: propiedades que terminen en "ID"
+        var type = typeof(T);
+        var idProps = new[]
         {
-            var id = (int)keyValues[0];
-            return _data.FirstOrDefault(e => (int)e.GetType().GetProperty("UsuarioID").GetValue(e) == id);
+            type.Name + "ID",
+            type.Name + "Id",
+            "ID",
+            "Id"
+        };
+
+        foreach (var propName in idProps)
+        {
+            var prop = type.GetProperty(propName, BindingFlags.Public | BindingFlags.Instance);
+            if (prop != null)
+            {
+                return _data.FirstOrDefault(e =>
+                {
+                    var val = prop.GetValue(e);
+                    if (val == null) return false;
+                    return Convert.ToInt32(val) == Convert.ToInt32(id);
+                });
+            }
         }
-        // Puedes agregar más casos para otras entidades si lo necesitas
+
         return null;
     }
 

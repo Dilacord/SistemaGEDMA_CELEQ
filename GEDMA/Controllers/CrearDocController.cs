@@ -13,7 +13,15 @@ namespace GEDMA.Controllers
 {
     public class DocumentoController : Controller
     {
+        private readonly IUsuarioDbContext db;
         private readonly string _carpetaBase = @"C:\Temp\GEDMA\Documentos\";
+
+        public DocumentoController() : this(new BDGEDMAEntities()) { }
+
+        public DocumentoController(IUsuarioDbContext context)
+        {
+            db = context;
+        }
 
         // GET: /Documento
         public ActionResult Index()

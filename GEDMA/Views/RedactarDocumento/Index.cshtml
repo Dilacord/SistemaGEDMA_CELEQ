@@ -6,6 +6,9 @@
 <h2 class="ml-2 d-flex">Lista de documentos</h2>
 <div class="container-fluid">
     <div class="row">
+        <input type="hidden" id="idDocumento" />
+    </div>
+    <div class="row">
         <div class="row">
             <div class="form-group col-md-12">
                 <div class="col-md-3 ml-2">
@@ -16,37 +19,145 @@
                 </div>
                 <div class="ml-2 mt-3">
                     <button id="btn-despachar-documentos" class="btn btn-primary">Despachar</button>
+                    <button id="btn-descargar-documento" class="btn btn-success">Descargar</button>
+                    <button type="button" id="btn-colaborar-documento" class="btn btn-warning">Colaborar</button>
+                    @Html.ActionLink("Mis favoritos", "Index", "Favorito", null, new { @class = "btn btn-warning ml-2" })
                 </div>
+
+                @* Insertar barra de búsqueda aquí para que siempre esté visible en esta página *@
+                <div class="col-12 mt-4">
+                    @Html.Partial("~/Views/Shared/_BuscarDocBar.cshtml")
+                </div>
+
             </div>
 
         </div>
-            <br />
-            <div class="form-group col-md-12">
-                <div class="form-horizontal col-md-12">
-                    <!--<div class="row mb-3">
-                        <input type="text" id="filtroTexto" placeholder="Buscar por contenido o título" class="form-control col-md-2" />
-                        <select id="filtroTipo" class="form-control col-md-2">--><!-- Opciones de tipo --><!--</select>
-                        <input type="date" id="filtroFechaDesde" class="form-control col-md-2" />
-                        <input type="date" id="filtroFechaHasta" class="form-control col-md-2" />
-                        <select id="filtroEstado" class="form-control col-md-2">--><!-- Opciones de estado --><!--</select>
-                        <button id="btnFiltrar" class="btn btn-primary col-md-2">Buscar</button>
-                    </div>-->
-                    <div id="divDocumentos"></div>
-                    @*<div class="form-group col-md-12">
-                        <div class="text-center mt-5">
-                            <button id="btn-despachar-documentos" class="btn btn-primary">Despachar</button>
-                        </div>
+        <br />
+        <div class="form-group col-md-12">
+            <div class="form-horizontal col-md-12">
+                <div id="buscar-resultados-info" style="margin-top:10px;font-weight:bold;"></div>
+                <div id="buscar-resultados" style="margin-top:10px;"></div>
 
-                    </div>*@
+                <div id="divDocumentos"></div>
+            </div>
+        </div>
+        <button id="btnAbrirModal" style="display:none" type="button" data-toggle="modal" data-target="#modalAsignar" />
+    </div>
+</div>
+
+<div class="modal fade" id="modalAsignar" tabindex="-1" aria-labelledby="lblAsignar" aria-hidden="true">
+    <div class="modal-dialog" style="left: 0 !important; max-width: 40vw; width:40vw;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="lblAsignar">Asignar documento</h3>
+                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close" id="cerrarModal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="control-label">Usuario: </label>
+                            <br />
+                            <select id="ddlUsuarios" name="ddlUsuarios" class="form-control" style="width:28rem;"></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="control-label">Permisos: </label>
+                            <br />
+                            <select id="ddlPermisos" name="ddlPermisos" multiple="multiple" required="required" class="form-control" style="width:28rem;">
+                            </select>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <button class="btn btn-success" id="agregarUsuario" type="button" aria-pressed="true" onclick="agregarUsuario()">+</button>
+                        </div>
+                    </div>
+                    <div class="col-md-12 form-group">
+                        <table id="tablaUsuariosPermisos" class="table" border="1">
+                            <thead>
+                                <tr>
+                                    <th style="display: none">IdUsuario</th>
+                                    <th style="display: none">Permiso</th>
+                                    <th>Usuario</th>
+                                    <th>Permisos</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Las filas serán agregadas dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" onclick="GuardarAsignacionDocumento()">Aceptar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Volver</button>
             </div>
         </div>
     </div>
 </div>
 
-
-
 @section ViewSpecificJavascript {
+    @* Provide ObtenerUrl mappings BEFORE loading Index.js so it can call it on document.ready *@
+<script>
+        function ObtenerUrl(urlSolicitado) {
+            let url = '';
+            switch (urlSolicitado) {
+                case 'urlObtenerDocumentos':
+                    url = '@Url.Action("ObtengaDocumentosPorUsuario", "RedactarDocumento")';
+                    break;
+                case 'urlObtengaDdlUsuarios':
+                    url = '@Url.Action("ObtengaDdlUsuarios", "RedactarDocumento")';
+                    break;
+                case 'urlObtengaDdlPermisosDocumentos':
+                    url = '@Url.Action("ObtengaDdlPermisosDocumentos", "RedactarDocumento")';
+                    break;
+                case 'urlAsigneUsuariosDocumentos':
+                    url = '@Url.Action("AsigneUsuariosDocumentos", "RedactarDocumento")';
+                    break;
+                case 'urlIndex':
+                    url = '@Url.Action("Index", "RedactarDocumento")';
+                    break;
+                case 'urlObtengaUsuariosPermisosDocumento':
+                    url = '@Url.Action("ObtengaUsuariosPermisosDocumento", "RedactarDocumento")';
+                    break;
+                case 'urlAnular':
+                    url = '@Url.Action("AnularDocumento", "RedactarDocumento", new { documentoID = "__id__" })';
+                    break;
+                case 'urlEliminar':
+                    url = '@Url.Action("EliminarDocumento", "RedactarDocumento", new { documentoID = "__id__", motivo = "__motivo__" })';
+                    break;
+                    //--------------------------------------------------
+                case "urlDescargarDocumento":
+                     url = '@Url.Action("DescargarDocumento", "RedactarDocumento")';
+                    break;
+                //--------------------------------------
+                case "urlColaborar":
+                      url = '@Url.Action("Colaborar", "Colaboracion")';
+                      break;
+                default:
+                    url = '';
+                    break;
+                //---------------------------------------------------
+                case "urlToggleFavorito":
+                     url = '@Url.Action("ToggleFavorito", "Favorito")';
+                      break;
+                 case "urlEsFavorito":
+                      url = '@Url.Action("EsFavorito", "Favorito")';
+                    break;
+            //-----------------------------------------------------------
+            }
+            return url;
+        }
+</script>
+
+    <script>
+        // Exponer id del usuario logueado (soporta ambas claves de sesión)
+        var usuarioActualId = @((Session["Usuario"] != null) ? ((GEDMA.Models.Usuario)Session["Usuario"]).UsuarioID : (Session["usuario"] != null ? ((GEDMA.Models.Usuario)Session["usuario"]).UsuarioID : 0));
+    </script>
+
     <script src="~/Content/JS/Js-Vistas/RedactarDocumento/Index.js"></script>
 
     @if (ViewBag.Mensaje != null)
@@ -55,16 +166,13 @@
             alertas_mensajes_sweet("@Html.Raw(ViewBag.Mensaje)", "alert", "@Html.Raw(ViewBag.Tipo)");
         </script>
     }
-
-    <script>
-        function ObtenerUrl(urlSolicitado) {
-            let url = '';
-            switch (urlSolicitado) {
-                case "urlObtenerDocumentos":
-                    url = '@Url.Action("ObtengaDocumentosPorUsuario", "RedactarDocumento")';
-                    break;
-            }
-            return url;
-        }
-    </script>
 }
+
+<script>
+    // Forzar actualización de la papelera en el SideBar
+    if (typeof window.parent.actualizarPapelera === 'function') {
+        window.parent.actualizarPapelera();
+    } else if (typeof window.actualizarPapelera === 'function') {
+        window.actualizarPapelera();
+    }
+</script>

@@ -157,11 +157,11 @@ namespace UnitTestProject1
             };
 
             // Act
-            var result = controller.Descargar("archivo_inexistente.doc") as HttpNotFoundResult;
+            var result = controller.Descargar("archivo_inexistente.doc") as RedirectToRouteResult;
 
             // Assert
             Assert.That(result, Is.Not.Null);
-            Assert.That(result.StatusDescription, Is.EqualTo("El archivo no existe."));
+            Assert.That(result.RouteValues["action"], Is.EqualTo("Redactar"));
         }
 
         [Test]

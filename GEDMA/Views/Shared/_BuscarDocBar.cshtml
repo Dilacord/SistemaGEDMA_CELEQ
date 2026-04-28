@@ -1,0 +1,164 @@
+@* Search bar: input, filter select with default 'General' which searches title and description *@
+<style>
+    /* Small caret for select to indicate dropdown */
+    .select-with-caret {
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        padding-right: 34px; /* ensure space for caret */
+    }
+</style>
+<div id="buscar-doc-bar" style="margin:12px 0; display:flex; justify-content:center;">
+    <form id="buscar-doc-form" onsubmit="return false;" style="display:flex; align-items:center; gap:8px; max-width:900px; width:100%; flex-wrap:nowrap;">
+        <input type="text" id="q_buscar" name="q" class="form-control" placeholder="Ej: contrato, informe, tipo:Contrato" style="flex:1 1 300px; min-width:220px;" />
+
+        <select id="searchMode" name="searchMode" class="form-control select-with-caret" style="flex:0 0 180px; min-width:140px;">
+            <option value="general" selected>General</option>
+            <option value="titulo">Título</option>
+            <option value="descripcion">Descripción</option>
+            <option value="formato">Formato</option>
+            <option value="fecha">Fecha de creación (dd/mm/yyyy)</option>
+            <option value="asignados">Asignados</option>
+        </select>
+
+        <button id="btnBuscar_bar" type="button" class="btn btn-primary" style="flex:0 0 auto;">Buscar</button>
+    </form>
+</div>
+
+<script>
+    (function () {
+        function renderInlineResults(res) {
+            var container = document.getElementById('buscar-resultados');
+            if (!container) return;
+            container.innerHTML = '';
+            var info = document.getElementById('buscar-resultados-info');
+            if (info) info.textContent = 'Resultados: ' + (res.TotalCount || 0);
+            var items = res.Results || [];
+            if (!items.length) { container.innerHTML = '<div>No se encontraron documentos.</div>'; document.getElementById('divDocumentos').style.display = ''; return; }
+            document.getElementById('divDocumentos').style.display = 'none';
+            items.forEach(function (item) {
+                var card = document.createElement('div');
+                card.className = 'doc-card';
+                card.style = 'border:1px solid #ccc;padding:8px;margin-bottom:8px;';
+                var title = document.createElement('h5'); title.textContent = item.Titulo || '(Sin título)';
+                var meta = document.createElement('div'); meta.style = 'font-size:0.9em;color:#666;'; meta.textContent = 'Fecha: ' + (item.FechaCreacion ? new Date(item.FechaCreacion).toLocaleString() : '') + ' | Tipo: ' + (item.Tipo || '-') + ' | Estado: ' + (item.Estado || '-');
+                var desc = document.createElement('p'); desc.textContent = item.DescripcionCorta || '';
+                var btnVer = document.createElement('button'); btnVer.className = 'btn btn-sm btn-secondary'; btnVer.textContent = 'Ver';
+                if (item.Permiso) btnVer.addEventListener('click', function () { window.location.href = '/Documento/Details/' + item.DocumentoID; }); else { btnVer.disabled = true; btnVer.title = 'No tienes permiso'; }
+                card.appendChild(title); card.appendChild(meta); card.appendChild(desc); card.appendChild(btnVer);
+                container.appendChild(card);
+            });
+        }
+
+        function showWarning(msg) {
+            if (window.Swal) Swal.fire({ icon: 'warning', title: 'Atención', text: msg });
+            else alert(msg);
+        }
+
+        var allowedFormats = ['pdf','docx','xlsx','png','jpg','jpeg','xml','ppt','pptx'];
+
+        function validateFormato(texto) {
+            if (!texto) return false;
+            var t = texto.trim().toLowerCase();
+            if (t[0] === '.') t = t.substring(1);
+            return allowedFormats.indexOf(t) >= 0;
+        }
+
+        function validateFecha(texto) {
+            if (!texto) return false;
+            // Try dd/MM/yyyy or dd-MM-yyyy or yyyy-MM-dd
+            var patterns = [/^\d{1,2}\/\d{1,2}\/\d{4}$/, /^\d{1,2}-\d{1,2}-\d{4}$/, /^\d{4}-\d{1,2}-\d{1,2}$/];
+            for (var i=0;i<patterns.length;i++) if (patterns[i].test(texto.trim())) return true;
+            return false;
+        }
+
+        var btn = document.getElementById('btnBuscar_bar');
+        if (!btn) return;
+        // ensure visible and clickable
+        btn.style.zIndex = 1000;
+        btn.style.pointerEvents = 'auto';
+
+        btn.addEventListener('click', function (e) {
+            console.log('inline btn clicked');
+            e.preventDefault();
+            try {
+                var filtro = document.getElementById('searchMode').value || '';
+                var texto = document.getElementById('q_buscar').value || '';
+
+                if (!filtro) { showWarning('Por favor elija un filtro antes de buscar.'); return; }
+
+                if (!texto || !texto.trim()) { showWarning('Por favor ingrese un término de búsqueda.'); return; }
+
+                // Client-side validations
+                if (filtro === 'formato') {
+                    if (!validateFormato(texto)) {
+                        showWarning('Digite un formato: .pdf, .docx, .xlsx, .png, .jpg, .xml, .ppt');
+                        return;
+                    }
+                }
+
+                if (filtro === 'fecha') {
+                    if (!validateFecha(texto)) {
+                        showWarning('Digita una fecha válida en formato dd/MM/yyyy');
+                        return;
+                    }
+                }
+
+                var data = { filter: filtro, value: texto };
+
+                function handleResponse(res) {
+                    // If a page provides a global handler, use it to render inside the main view
+                    if (window.HandleSearchResults && typeof window.HandleSearchResults === 'function') {
+                        try { window.HandleSearchResults(res); return; } catch (ex) { console.error('HandleSearchResults error', ex); }
+                    }
+                    // Fallback to inline results
+                    renderInlineResults(res);
+                }
+
+                // Use fetch if available
+                if (window.fetch) {
+                    fetch('/BuscarDoc/ConsultarDocumentos', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                        body: Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&')
+                    }).then(function (r) { return r.json(); }).then(function (res) {
+                        if (res && res.Error) { showWarning(res.Error); return; }
+                        handleResponse(res);
+                    }).catch(function (err) { console.error('Fetch search error', err); showWarning('Error al realizar la búsqueda.'); });
+                } else if (window.jQuery) {
+                    $.post('/BuscarDoc/ConsultarDocumentos', data, function (res) {
+                        if (res && res.Error) { showWarning(res.Error); return; }
+                        handleResponse(res);
+                    }).fail(function () { showWarning('Error al realizar la búsqueda.'); });
+                } else {
+                    showWarning('La búsqueda no está disponible (no hay soporte JS).');
+                }
+            } catch (ex) { console.error('Inline search error', ex); showWarning('Ocurrió un error al buscar.'); }
+        }, false);
+
+        // allow Enter in input
+        var input = document.getElementById('q_buscar');
+        if (input) input.addEventListener('keypress', function (e) { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } });
+
+        // when the user clears the input, restore the original documents list
+        if (input) input.addEventListener('input', function (e) {
+            try {
+                var v = (e.target.value || '').trim();
+                if (v === '') {
+                    // clear inline results and show the full documents container
+                    var container = document.getElementById('buscar-resultados');
+                    if (container) container.innerHTML = ''; 
+                    var info = document.getElementById('buscar-resultados-info');
+                    if (info) info.textContent = '';
+                    var divDocs = document.getElementById('divDocumentos');
+                    if (divDocs) divDocs.style.display = '';
+                    // If page provides a function to reload original list, call it
+                    try { if (window.ObtenerDocumentos && typeof window.ObtenerDocumentos === 'function') window.ObtenerDocumentos(); } catch (ex) { console.error('Error calling ObtenerDocumentos', ex); }
+                }
+            } catch (ex) { console.error('restore list on clear error', ex); }
+        });
+    })();
+</script>
